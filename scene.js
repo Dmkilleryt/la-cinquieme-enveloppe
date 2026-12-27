@@ -1,9 +1,13 @@
-// Decor 3D du site. Trois plateaux partagent la meme scene : la route, le garage et le casino.
+// Decor 3D du site. Cinq plateaux partagent la meme scene : la route, le garage et le casino ici, la banque et l'atelier dans decors.js.
 // La section visible choisit le plateau et le cadrage ; on ne dessine rien quand une section opaque couvre tout.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { decors, GAP } from "./decors.js";
+
+// Les lettres peintes dans le decor ont besoin de la police du site.
+await Promise.race([Promise.allSettled([document.fonts.load("700 60px 'Barlow Condensed'"), document.fonts.load("600 30px Barlow")]), new Promise(r => setTimeout(r, 1500))]);
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = s => document.querySelector(s);
@@ -131,9 +135,10 @@ const envelopes = [[-1.6, 8.2, 31], [-4.6, 5.9, 26], [-7.6, 8.6, 30], [-10.4, 6.
 });
 
 const BILLS = 260;
-const bills = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.62, 0.3), new THREE.MeshStandardMaterial({
+const billMat = new THREE.MeshStandardMaterial({
   side: THREE.DoubleSide, roughness: 0.8, map: paint(128, 62, (g, w, h) => { g.fillStyle = "#8fc79a"; g.fillRect(0, 0, w, h); g.strokeStyle = "#1f5a38"; g.lineWidth = 6; g.strokeRect(5, 5, w - 10, h - 10); g.fillStyle = "#1f5a38"; g.font = "700 40px Arial"; g.textAlign = "center"; g.fillText("$", w / 2, 45); })
-}), BILLS);
+});
+const bills = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.62, 0.3), billMat, BILLS);
 bills.frustumCulled = false;
 const bill = Array.from({ length: BILLS }, () => ({ p: new THREE.Vector3(0, -50, 0), v: new THREE.Vector3(), r: new THREE.Vector3(), w: new THREE.Vector3(), life: 0 }));
 let nextBill = 0;
@@ -170,14 +175,14 @@ function burst(at, many) {
 }
 
 let audio = null, loud = false;
-function boom() {
+function boom(power = 0.5, hz = 52, long = 1.1) {
   if (!loud) return;
   audio ||= new AudioContext();
-  const n = audio.sampleRate * 1.1, buffer = audio.createBuffer(1, n, audio.sampleRate), d = buffer.getChannelData(0);
+  const n = Math.floor(audio.sampleRate * long), buffer = audio.createBuffer(1, n, audio.sampleRate), d = buffer.getChannelData(0);
   let low = 0;
-  for (let i = 0; i < n; i++) { low += ((Math.random() * 2 - 1) - low) * 0.09; d[i] = (low * 3 + Math.sin(i / audio.sampleRate * 6.28 * 52) * 0.6) * Math.exp(-i / n * 6); }
+  for (let i = 0; i < n; i++) { low += ((Math.random() * 2 - 1) - low) * 0.09; d[i] = (low * 3 + Math.sin(i / audio.sampleRate * 6.28 * hz) * 0.6) * Math.exp(-i / n * 6); }
   const source = audio.createBufferSource(), gain = audio.createGain();
-  gain.gain.value = 0.5;
+  gain.gain.value = power;
   source.buffer = buffer;
   source.connect(gain).connect(audio.destination);
   source.start();
@@ -286,25 +291,36 @@ function play(name, once) {
 }
 addEventListener("gaston", () => play("Parler", true));
 
+const plus = decors({ part, flat, paint, ease, rnd, calm, billMat, boom });
+
 // ---- Cadrages ----
-// a : angle autour du sujet, r : distance, h : hauteur, y : hauteur visee, sx/sy : place du sujet a l'ecran.
+// x : position du sujet, a : angle autour, r : distance, h : hauteur, y : hauteur visee, sx/sy : place a l'ecran.
 
 const D = Math.PI / 180;
-const stages = { route: road, garage, casino };
+const stages = { route: road, garage, casino, banque: plus.banque, atelier: plus.atelier };
 const shots = {
   accueil: { stage: "route", a: 158 * D, r: 13.6, h: 4.4, y: 3.1, z: 3.2, sx: 0.16, sy: 0.03 },
   josephine: { stage: "route", a: 322 * D, r: 14.8, h: 2.5, y: 1.8, z: 0, sx: -0.26, sy: 0.02 },
   garage: { stage: "garage", a: 8 * D, r: 8.6, h: 2.3, y: 0.85, z: 0, sx: 0.19, sy: 0.05 },
   gaston: { stage: "casino", a: -14 * D, r: 5.3, h: 1.75, y: 1.36, z: 0.2, sx: -0.27, sy: 0.04 },
-  telecharger: { stage: "route", a: 360 * D, r: 16.5, h: 1.7, y: 1.9, z: 0, sx: 0, sy: -0.24 }
+  telecharger: { stage: "route", a: 360 * D, r: 16.5, h: 1.7, y: 1.9, z: 0, sx: 0, sy: -0.24 },
+  banque: { stage: "banque", a: -15 * D, r: 16, h: 3.1, y: 3.1, z: 0, sx: 0.17, sy: -0.02 },
+  pas1: { stage: "atelier", a: -9 * D, r: 12.8, h: 3.3, y: 1.75, z: 0, sx: 0.22, sy: 0.03 },
+  pas2: { stage: "atelier", x: GAP, a: 11 * D, r: 12.2, h: 3.1, y: 1.95, z: 0, sx: -0.22, sy: 0.03 },
+  pas3: { stage: "atelier", x: GAP * 2, a: -6 * D, r: 13.4, h: 3.5, y: 1.95, z: 0, sx: 0.2, sy: 0.03 },
+  pas4: { stage: "atelier", x: GAP * 3, a: 9 * D, r: 16.4, h: 3, y: 2.2, z: 0, sx: -0.27, sy: 0.03 }
 };
+const TRACK = ["x", "a", "r", "h", "y", "z", "sx", "sy"];
+for (const s of Object.values(shots)) s.x ||= 0;
 Object.values(stages).forEach(g => { g.visible = false; scene.add(g); });
 let stage = null, wantedStage = null, dark = 1;
-const lens = { a: 0, r: 10, h: 2, y: 1, z: 0, sx: 0, sy: 0 };
+const lens = { x: 0, a: 0, r: 10, h: 2, y: 1, z: 0, sx: 0, sy: 0 };
 const looks = {
   route: { hemi: [0xffdcae, 0x1f4a35, 1.15], key: [0xffb56b, 4.2, [-10, 13, 20]], env: 0.45, fog: [0xd98a55, 55, 260], pop: 0, bg: 0x123 },
   garage: { hemi: [0xfff1d6, 0x16362a, 0.7], key: [0xfff0d2, 3.4, [5, 13, 8]], env: 0.75, fog: [0x10291f, 14, 42], pop: 26, at: [-5, 5, 4], bg: 0x10291f },
-  casino: { hemi: [0xffcf9a, 0x3a0f0b, 0.55], key: [0xffdfb0, 3.2, [2.5, 8, 5]], env: 0.4, fog: [0x2a0b08, 8, 24], pop: 9, at: [0, 3.1, 1.2], bg: 0x2a0b08 }
+  casino: { hemi: [0xffcf9a, 0x3a0f0b, 0.55], key: [0xffdfb0, 3.2, [2.5, 8, 5]], env: 0.4, fog: [0x2a0b08, 8, 24], pop: 9, at: [0, 3.1, 1.2], bg: 0x2a0b08 },
+  banque: { hemi: [0xfff0cf, 0x16362a, 0.5], key: [0xffe6bd, 2.4, [-5, 9, 10]], env: 0.5, fog: [0x0d2219, 17, 46], pop: 6, at: [0, 3, -1.4], bg: 0x0d2219 },
+  atelier: { hemi: [0xfff1d6, 0x1c4635, 0.5], key: [0xffe3b0, 2.3, [-5, 13, 9]], env: 0.32, fog: [0x0e261c, 20, 52], pop: 16, at: [3, 6, 5], bg: 0x0e261c }
 };
 function enter(name) {
   stage = name;
@@ -333,8 +349,10 @@ function frameFor() {
   wanted = { ...own };
   const other = boxes[boxes.indexOf(now) + (p > now.mid ? 1 : -1)], shot = other && shots[other.s.dataset.plan];
   if (shot?.stage === own.stage) {
-    const t = ease((p - now.mid) / (other.mid - now.mid));
-    for (const k of ["a", "r", "h", "y", "z", "sx", "sy"]) wanted[k] = mix(own[k], shot[k], t);
+    const far = (p - now.mid) / (other.mid - now.mid);
+    // Dans l'atelier la camera reste posee sur chaque etape, puis file vers la suivante.
+    const t = own.stage === "atelier" ? ease((far - 0.24) / 0.52) : ease(far);
+    for (const k of TRACK) wanted[k] = mix(own[k], shot[k], t);
   }
 }
 
@@ -360,6 +378,7 @@ addEventListener("son", e => { loud = e.detail; });
 
 // ---- Image par image ----
 
+let intro = calm ? 1 : 0;
 let clock = 0, travelled = 0, sway = 0, dust = 0;
 const v = new THREE.Vector3(), dummy = new THREE.Object3D(), eye = new THREE.Vector3();
 
@@ -489,22 +508,36 @@ function tick(ms) {
     dark = calm ? 1 : Math.min(1, dark + dt * 5);
     if (dark >= 1) enter(wantedStage);
   } else if (tank.turret) dark = Math.max(0, dark - dt * 3);
-  veil.style.opacity = dark;
+  // Passage d'un plateau a l'autre : un iris qui se ferme, comme au cinema.
+  const hole = (1 - dark) * 78;
+  veil.style.opacity = dark > 0.002 ? 1 : 0;
+  veil.style.background = dark > 0.998 ? "#091c15" : `radial-gradient(circle at ${50 + lens.sx * 100}% 45%, #091c1500 ${hole}vmax, #091c15 ${hole + 0.4}vmax)`;
   if (!stage) return;
 
   for (const k of Object.keys(lens)) lens[k] = near(lens[k], wanted[k], calm ? 60 : 7, dt);
   sway = near(sway, calm ? 0 : mouse.x, 2.5, dt);
   shake = near(shake, 0, 7, dt);
-  if (stage === "route") driveRoad(dt); else if (stage === "garage") driveGarage(dt); else driveCasino(dt);
+  if (stage === "route") driveRoad(dt); else if (stage === "garage") driveGarage(dt); else if (stage === "casino") driveCasino(dt);
+  else if (stage === "banque") pop.userData.base = plus.driveBanque(dt, clock, plan === "banque");
+  else {
+    plus.driveAtelier(dt, clock, ["pas1", "pas2", "pas3", "pas4"].indexOf(plan));
+    pop.position.x = lens.x + 3;
+  }
+  key.position.x = looks[stage].key[2][0] + lens.x;
+  key.target.position.x = lens.x;
 
   const tall = camera.aspect < 0.9;
-  let r = lens.r * (tall ? (stage === "garage" ? 2 : 1.55) : clamp(1.7 / camera.aspect, 1, 1.35));
+  let r = lens.r * (tall ? ({ garage: 2, banque: 1.6, atelier: 1.72 }[stage] || 1.55) : clamp(1.7 / camera.aspect, 1, 1.35));
   if (stage === "garage") r *= mix(0.62, 1, clamp((cars[car].long - 2.4) / 2.3, 0, 1));
-  const a = lens.a + sway * 0.05;
-  eye.set(Math.sin(a) * r, lens.h * (tall ? 1.2 : 1), Math.cos(a) * r + lens.z * 0.3);
+  // Plongee d'ouverture : la camera descend du ciel jusqu'au char.
+  intro = stage === "route" && scrollY < innerHeight * 0.4 ? window.FIGE?.intro ?? Math.min(1, intro + dt / 3.6) : 1;
+  const dive = 1 - ease(intro);
+  const a = lens.a + sway * 0.05 + dive * 1.5;
+  r *= 1 + dive * 1.7;
+  eye.set(lens.x + Math.sin(a) * r, lens.h * (tall ? 1.2 : 1) + dive * 15, Math.cos(a) * r + lens.z * 0.3);
   camera.position.copy(eye).add(v.set(rnd(-1, 1), rnd(-1, 1), 0).multiplyScalar(shake * 0.07));
-  camera.lookAt(0, lens.y, lens.z);
-  const w = innerWidth, h = innerHeight, sx = tall ? 0 : lens.sx, sy = tall ? (stage === "casino" ? -0.25 : lens.sy < -0.1 ? -0.16 : -0.19) : lens.sy;
+  camera.lookAt(lens.x, lens.y, lens.z);
+  const w = innerWidth, h = innerHeight, sx = tall ? 0 : lens.sx * (1 - dive), sy = tall ? (stage === "casino" || stage === "atelier" ? -0.25 : lens.sy < -0.1 ? -0.16 : -0.19) : lens.sy;
   camera.setViewOffset(w, h, -sx * w, -sy * h, w, h);
 
   pop.userData.flash = near(pop.userData.flash || 0, 0, 13, dt);
@@ -521,7 +554,6 @@ const load = name => loader.loadAsync(`modeles/${name}.glb`).then(g => {
 });
 const find = (root, name) => { let out; root.traverse(o => { if (!out && o.name.startsWith(name)) out = o; }); return out; };
 
-await Promise.allSettled([document.fonts.load("700 60px 'Barlow Condensed'")]);
 const j = await load("josephine");
 tank.root.add(j.scene);
 tank.turret = find(j.scene, "Tourelle");
@@ -531,13 +563,16 @@ tank.mouth = find(j.scene, "Bouche_Canon") || tank.gun;
 document.documentElement.classList.add("pret");
 requestAnimationFrame(tick);
 
-for (const c of cars) load(c.file).then(g => {
+const later = cars.map(c => load(c.file).then(g => {
   c.root.add(g.scene);
   g.scene.traverse(o => { if (o.isMesh && o.name.startsWith("Roue")) c.wheels.push(o); });
-});
-load("gaston").then(g => {
+  if (c.file === "micro") plus.park(g.scene);
+}));
+later.push(load("gaston").then(g => {
   gaston.root.add(g.scene);
   gaston.mixer = new THREE.AnimationMixer(g.scene);
   for (const c of g.animations) gaston.clips[c.name] = gaston.mixer.clipAction(c);
   play("Blackjack");
-});
+}));
+// Tout est prepare d'avance pour que l'entree dans un plateau ne saccade pas.
+Promise.allSettled(later).then(() => renderer.compileAsync(scene, camera)).catch(() => {});

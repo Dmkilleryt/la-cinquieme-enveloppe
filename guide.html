@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Guide d'installation</title>
 <link rel="icon" type="image/svg+xml" href="img/icone.svg">
-<meta name="claude:search" content="Site d'installation du mod La cinquième enveloppe et Les Sept Larmes pour Schedule I sur Windows. On y trouve la vidéo, les liens de MelonLoader 0.7.3 et de S1API 3.3.0, les étapes à cocher, les commandes et le dépannage. Grandes captures du jeu, fond vert sapin, bandes jaune pâle et rouge.">
+<meta name="claude:search" content="Site d'installation du mod La cinquième enveloppe et Les Sept Larmes pour Schedule I sur Windows. On y trouve le pack complet, les étapes à cocher, les commandes et le dépannage. Grandes captures du jeu, fond vert sapin, bandes jaune pâle et rouge.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -34,8 +34,6 @@ nav a{flex:none;padding:14px 0;text-decoration:none;font-weight:600}nav a:hover{
 .gets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px;margin-top:28px}
 .gets>div{display:flex;flex-direction:column;gap:8px;align-items:start;border-top:3px solid var(--ink);padding-top:14px}
 .gets .btn{margin-top:auto}
-.film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:36px;align-items:center}
-.film video{width:100%;aspect-ratio:16/9;background:#000}
 ol.steps{list-style:none;margin:30px 0 0;padding:0}
 .steps>li{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);gap:8px 24px;padding:26px 0;border-top:1px solid var(--line)}
 .steps input{width:32px;height:32px;margin:0;accent-color:var(--red)}
@@ -54,75 +52,71 @@ ol.steps{list-style:none;margin:30px 0 0;padding:0}
 details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:600;font-size:18px;padding:13px 0}details>*:not(summary){margin-bottom:14px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
 footer{background:var(--deep);color:var(--paper);padding:34px max(5vw,16px);font-size:15px}
-@media(max-width:760px){.film,.two{grid-template-columns:minmax(0,1fr)}.steps>li{grid-template-columns:40px minmax(0,1fr)}.steps>li>div+div{grid-column:2}.shots figure:nth-child(n){grid-column:span 6}.cmd{flex-direction:column;align-items:stretch}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.steps>li{grid-template-columns:40px minmax(0,1fr)}.steps>li>div+div{grid-column:2}.shots figure:nth-child(n){grid-column:span 6}.cmd{flex-direction:column;align-items:stretch}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<nav aria-label="Sections"><div><a href="index.html">Accueil</a><a href="#fichiers">Fichiers</a><a href="#video">Vidéo</a><a href="#installer">Installer</a><a href="#jeu">Le mod</a><a href="#touches">Commandes</a><a href="#aide">Aide</a></div></nav>
+<nav aria-label="Sections"><div><a href="index.html">Accueil</a><a href="#fichiers">Fichiers</a><a href="index.html#installer">En 3D</a><a href="#installer">Installer</a><a href="#jeu">Le mod</a><a href="#touches">Commandes</a><a href="#aide">Aide</a></div></nav>
 
 <header class="hero band"><div class="in">
 <h1>La cinquième enveloppe</h1>
-<p>Treize missions, trois fins, puis une suite en char d'assaut : Les Sept Larmes. Un mod solo en français pour Schedule I, sur Windows.</p>
-<div class="btns"><a class="btn" href="#installer">Installer le mod</a><a class="btn alt" href="#video">Voir la vidéo</a></div>
+<p>Treize missions, trois fins, puis une suite en char d'assaut : Les Sept Larmes. Un mod solo en français pour Schedule I, sur Windows.</p>
+<div class="btns"><a class="btn" href="#installer">Installer le mod</a><a class="btn alt" href="index.html#installer">Voir l'installation en 3D</a></div>
 </div></header>
 
 <main>
 <section class="band sand" id="fichiers"><div class="in">
-<h2>Les quatre fichiers à télécharger</h2>
+<h2>Les deux fichiers à télécharger</h2>
 <div class="gets">
-<div><h3>.NET 6, version x64</h3><p>Le moteur de Microsoft dont MelonLoader a besoin. S'il est déjà là, l'installateur te le dit.</p><a class="btn" href="https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.36-windows-x64-installer">Télécharger .NET 6</a></div>
-<div><h3>MelonLoader 0.7.3</h3><p>Il charge les mods. Prends bien la 0.7.3 : c'est la version utilisée pour les essais, pas la plus récente.</p><a class="btn" href="https://github.com/LavaGang/MelonLoader/releases/download/v0.7.3/MelonLoader.Installer.exe">Télécharger MelonLoader</a><a href="https://github.com/LavaGang/MelonLoader/releases/tag/v0.7.3">Page officielle</a></div>
-<div><h3>S1API 3.3.0</h3><p>La bibliothèque qui relie le mod à Schedule I, créée par ifBars.</p><a class="btn" href="https://github.com/ifBars/S1API/releases/download/v3.3.0/S1API-Forked-3.3.0.zip">Télécharger S1API</a><a href="https://thunderstore.io/c/schedule-i/p/ifBars/S1API_Forked/">Page Thunderstore</a></div>
-<div><h3>Le mod 0.7.0</h3><p>Une archive ZIP d'environ 90 Mo qui contient la campagne et sa suite.</p><span id="mod"></span></div>
-</div></div></section>
-
-<section class="band pine" id="video"><div class="in film">
-<div><h2>L'installation en moins d'une minute</h2><p style="margin-top:14px">La vidéo est sans son : tout est écrit à l'écran. Mets-la sur pause à chaque étape si tu préfères suivre en même temps.</p></div>
-<video controls playsinline preload="metadata" poster="img/affiche.jpg" src="installation.mp4"></video>
+<div><h3>Le pack 0.7.0</h3><p>Un ZIP d'environ 110 Mo. Il contient le mod, MelonLoader 0.7.3 et S1API Forked 3.3.0.</p><span id="mod"></span></div>
+<div><h3>.NET 6, version x64</h3><p>Le programme gratuit de Microsoft dont MelonLoader a besoin. S'il est déjà là, l'installateur te le dit.</p><a class="btn" href="https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.36-windows-x64-installer">Obtenir .NET 6</a></div>
+</div>
+<details style="margin-top:34px"><summary>Tu utilises déjà des mods ?</summary><p>N'extrais pas tout le pack : il remplacerait ta version de MelonLoader et de S1API. Ouvre le ZIP et copie seulement <code>Mods\CinquiemeEnveloppe.dll</code> dans ton dossier Mods.</p><p>Le mod a été essayé avec <a href="https://github.com/LavaGang/MelonLoader/releases/tag/v0.7.3">MelonLoader 0.7.3</a> et <a href="https://github.com/ifBars/S1API/releases/tag/v3.3.0">S1API Forked 3.3.0</a>.</p></details>
 </div></section>
 
 <section class="band" id="installer"><div class="in">
 <h2>Installe-le étape par étape</h2>
 <p style="margin-top:12px">Coche au fur et à mesure, ta progression reste dans ce navigateur. Il te faut Schedule I sur Steam, version 0.4.8f10, sur la branche normale du jeu.</p>
 <ol class="steps">
-<li><input type="checkbox" id="e1" aria-labelledby="t1"><div><h3 id="t1">Copie tes sauvegardes</h3><p>Ferme le jeu. Appuie sur Windows + R, colle l'adresse, puis copie le dossier Saves sur ton bureau.</p></div><div><div class="cmd"><code>%USERPROFILE%\AppData\LocalLow\TVGS\Schedule I</code><button>Copier</button></div></div></li>
-<li><input type="checkbox" id="e2" aria-labelledby="t2"><div><h3 id="t2">Installe .NET 6</h3><p>Ouvre le fichier téléchargé et suis les boutons.</p></div><div></div></li>
-<li><input type="checkbox" id="e3" aria-labelledby="t3"><div><h3 id="t3">Installe MelonLoader</h3><p>Ouvre MelonLoader.Installer.exe, choisis Schedule I, sélectionne la version 0.7.3, puis clique sur Install.</p><p>Lance ensuite le jeu une fois. Ce premier démarrage est long. Attends le menu principal, puis ferme le jeu.</p></div><div><p class="note">Une console noire s'ouvre avec le jeu : c'est MelonLoader, laisse-la ouverte.</p></div></li>
-<li><input type="checkbox" id="e4" aria-labelledby="t4"><div><h3 id="t4">Ouvre le dossier du jeu</h3><p>Dans Steam, clic droit sur Schedule I, puis Gérer et Parcourir les fichiers locaux. Garde cette fenêtre ouverte.</p></div><div><p>Emplacement habituel :</p><div class="cmd"><code>C:\Program Files (x86)\Steam\steamapps\common\Schedule I</code><button>Copier</button></div></div></li>
-<li><input type="checkbox" id="e5" aria-labelledby="t5"><div><h3 id="t5">Ajoute S1API</h3><p>Extrais le ZIP. Glisse ses trois dossiers, Mods, Plugins et UserLibs, dans le dossier du jeu. Accepte la fusion.</p></div><div></div></li>
-<li><input type="checkbox" id="e6" aria-labelledby="t6"><div><h3 id="t6">Ajoute le mod</h3><p>Extrais le ZIP du mod. Dans son dossier <code>module</code>, prends <code>CinquiemeEnveloppe.dll</code> et dépose-le dans le dossier Mods du jeu.</p></div><div><pre class="tree" tabindex="0" aria-label="Dossier du jeu une fois terminé">Schedule I
-├ MelonLoader
+<li><input type="checkbox" id="p1" aria-labelledby="t1"><div><h3 id="t1">Copie tes sauvegardes</h3><p>Ferme le jeu. Appuie sur Windows + R, colle l'adresse, puis copie le dossier Saves sur ton bureau.</p></div><div><div class="cmd"><code>%USERPROFILE%\AppData\LocalLow\TVGS\Schedule I</code><button>Copier</button></div></div></li>
+<li><input type="checkbox" id="p2" aria-labelledby="t2"><div><h3 id="t2">Installe .NET 6</h3><p>Ouvre le fichier téléchargé et suis les boutons.</p></div><div><p class="note">Une version plus récente de .NET ne le remplace pas.</p></div></li>
+<li><input type="checkbox" id="p3" aria-labelledby="t3"><div><h3 id="t3">Ouvre le dossier du jeu</h3><p>Dans Steam, clic droit sur Schedule I, puis Gérer et Parcourir les fichiers locaux. Garde cette fenêtre ouverte.</p></div><div><p>Emplacement habituel :</p><div class="cmd"><code>C:\Program Files (x86)\Steam\steamapps\common\Schedule I</code><button>Copier</button></div></div></li>
+<li><input type="checkbox" id="p4" aria-labelledby="t4"><div><h3 id="t4">Glisse le pack dans ce dossier</h3><p>Ouvre le ZIP, sélectionne tout avec Ctrl + A, puis glisse-le à côté de Schedule I.exe. Accepte la fusion.</p><p>Vérifie que <code>version.dll</code> est bien à côté de <code>Schedule I.exe</code>, et non dans un sous-dossier.</p></div><div><pre class="tree" tabindex="0" aria-label="Dossier du jeu une fois terminé">Schedule I
+├ Schedule I.exe
+├ <b>version.dll</b>
+├ <b>MelonLoader</b>
 ├ <b>Mods</b>
 │  ├ <b>CinquiemeEnveloppe.dll</b>
 │  └ S1API.Il2Cpp.MelonLoader.dll
-├ Plugins
+├ <b>Plugins</b>
 │  └ S1APILoader.MelonLoader.dll
-└ UserLibs
+└ <b>UserLibs</b>
    └ S1Interop.Runtime.dll</pre></div></li>
-<li><input type="checkbox" id="e7" aria-labelledby="t7"><div><h3 id="t7">Commence une nouvelle partie</h3><p>Lance le jeu depuis Steam et crée une nouvelle partie dans un emplacement libre. Termine l'accueil en ville, puis va au motel, près des premières chambres. Surveille ton téléphone.</p></div><div><p class="note">N'utilise pas ta partie principale pour ton premier essai.</p></div></li>
+<li><input type="checkbox" id="p5" aria-labelledby="t5"><div><h3 id="t5">Lance le jeu depuis Steam</h3><p>Reste connecté à Internet. Le premier démarrage est long, attends le menu principal.</p></div><div><p class="note">Une console noire s'ouvre avec le jeu : c'est MelonLoader, laisse-la ouverte.</p></div></li>
+<li><input type="checkbox" id="p6" aria-labelledby="t6"><div><h3 id="t6">Commence une nouvelle partie</h3><p>Choisis un emplacement libre. Termine l'accueil en ville, puis va au motel, près des premières chambres. Surveille ton téléphone.</p></div><div><p class="note">N'utilise pas ta partie principale pour ton premier essai.</p></div></li>
 </ol></div></section>
 
 <section class="band sand" id="jeu"><div class="in">
 <h2>Du motel au manoir de Corvo</h2>
-<p style="margin-top:12px">Tout part d'une vente au motel : une banque à percer, des voitures à livrer, une barge pleine d'engins et un vieux militaire au casino. La suite s'ouvre après le choix final.</p>
+<p style="margin-top:12px">Tout part d'une vente au motel : une banque à percer, des voitures à livrer, une barge pleine d'engins et un vieux militaire au casino. La suite s'ouvre après le choix final.</p>
 <div class="shots" id="shots"></div></div></section>
 
 <section class="band pine" id="touches"><div class="in"><h2>Les commandes utiles</h2><dl class="keys" id="keys"></dl></div></section>
 
 <section class="band" id="aide"><div class="in two">
 <div><h2 style="margin-bottom:20px">Si ça bloque</h2>
-<details open><summary>Aucune console noire au lancement</summary><p>MelonLoader n'est pas installé au bon endroit. Refais l'étape 3 et choisis bien Schedule I. Un antivirus peut aussi avoir retiré <code>version.dll</code> du dossier du jeu.</p></details>
+<details open><summary>Aucune console noire au lancement</summary><p>Le pack n'est pas au bon endroit : <code>version.dll</code> doit être à côté de <code>Schedule I.exe</code>. Refais l'étape 4. Un antivirus peut aussi avoir retiré ce fichier.</p></details>
 <details><summary>MelonLoader réclame .NET</summary><p>Installe la version x64 du .NET 6, puis redémarre l'ordinateur.</p></details>
 <details><summary>Le jeu s'ouvre, mais rien ne se passe au motel</summary><p>Vérifie que la DLL est directement dans Mods, et non dans un sous-dossier. Vérifie aussi S1API. La campagne démarre dans une nouvelle partie, après l'accueil en ville.</p></details>
 <details><summary>Le mod a cessé de fonctionner après une mise à jour</summary><p>Il vise la version 0.4.8f10 du jeu. Une mise à jour de Schedule I peut le briser jusqu'à l'adaptation du mod.</p></details>
-<details><summary>Où trouver le journal d'erreurs</summary><p>Dans le dossier du jeu : <code>MelonLoader\Latest.log</code>. Joins-le quand tu signales un problème.</p></details>
-<details><summary>Et en coop ?</summary><p>Joue en solo. La coop est expérimentale et n'a pas encore été testée avec deux ordinateurs.</p></details></div>
+<details><summary>Où trouver le journal d'erreurs</summary><p>Dans le dossier du jeu : <code>MelonLoader\Latest.log</code>. Joins-le quand tu signales un problème.</p></details>
+<details><summary>Et en coop ?</summary><p>Joue en solo. La coop est expérimentale et n'a pas encore été testée avec deux ordinateurs.</p></details></div>
 <div><h2 style="margin-bottom:20px">Retirer le mod</h2>
-<p>Reviens en ville à pied, termine l'activité en cours et quitte normalement. Ferme le jeu, puis supprime <code>CinquiemeEnveloppe.dll</code> du dossier Mods.</p>
+<p>Reviens en ville à pied, termine l'activité en cours et quitte normalement. Ferme le jeu, puis supprime <code>CinquiemeEnveloppe.dll</code> du dossier Mods. Pour couper aussi MelonLoader, supprime <code>version.dll</code> du dossier du jeu.</p>
 <p style="margin-top:14px">Ne sauvegarde pas une partie commencée avec le mod une fois celui-ci retiré. Reprends plutôt la copie faite à l'étape 1.</p>
 <h2 style="margin:40px 0 16px">État de la version</h2>
-<p>La 0.7.0 est une version de test. Les missions, les véhicules et les combats ont passé des contrôles automatisés dans le jeu. Une campagne complète à vitesse normale reste à jouer : attends-toi à trouver des défauts.</p></div>
+<p>La 0.7.0 est une version de test. Les missions, les véhicules et les combats ont passé des contrôles automatisés dans le jeu. Une campagne complète à vitesse normale reste à jouer : attends-toi à trouver des défauts.</p></div>
 </div></section>
 </main>
 <footer><div class="in"><p>Mod de fans non officiel. Schedule I appartient à TVGS. MelonLoader est de LavaGang et S1API est de ifBars. Les captures viennent du jeu avec le mod installé.</p></div></footer>
@@ -131,7 +125,7 @@ footer{background:var(--deep);color:var(--paper);padding:34px max(5vw,16px);font
 <script>
 {
 const MOD_URL = window.MOD_URL || "";
-document.getElementById("mod").innerHTML = MOD_URL ? `<a class="btn" href="${MOD_URL}">Télécharger le mod</a>` : `<span class="btn off">Lien à venir</span>`;
+document.getElementById("mod").innerHTML = MOD_URL ? `<a class="btn" href="${MOD_URL}">Télécharger le pack</a>` : `<span class="btn off">Le pack final arrive bientôt</span>`;
 const shots = [["portail","Le portail de Corvo, à bord de Joséphine"],["banque","La Banque Meridian"],["salon","Le salon de la 9e escouade"],["boss","Silas Corvo devant son coffre"],["garage","Clé d'or, le garage de Sacha"]];
 document.getElementById("shots").innerHTML = shots.map(([f,t]) => `<figure><img loading="lazy" src="img/${f}.jpg" alt="${t}"><figcaption>${t}</figcaption></figure>`).join("");
 const keys = [["E","Interagir et parler"],["Espace","Avancer un dialogue"],["F6","Journal de la 9e escouade"],["F8","Suivi des employés"],["Clic gauche","Canon du char"],["Clic droit","Mitrailleuse du char"],["F5","Changer la vue du char"],["B","Acheter le char, puis sortir du garage"],["R","Réparer et recharger au garage"],["T","Arme de prêt à pied"],["H","Se soigner au camp"],["F7","Reprendre au dernier point"],["Espace et Ctrl gauche","Monter et descendre en hélicoptère"]];
