@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Installer La cinquième enveloppe · Guide solo 0.9.1</title>
+<title>Installer La cinquième enveloppe · Guide du solo et de la bêta coop</title>
 <link rel="icon" type="image/svg+xml" href="img/icone.svg">
-<meta name="description" content="Installer, mettre à jour ou retirer le mod solo La cinquième enveloppe et Les Sept Larmes pour Schedule I sur Steam et Windows.">
+<meta name="description" content="Installer, mettre à jour ou retirer le solo ou la bêta coop de La cinquième enveloppe et Les Sept Larmes pour Schedule I sur Steam et Windows.">
 <meta name="theme-color" content="#091c15">
 <link rel="preload" as="image" href="img/accueil.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -107,17 +107,17 @@ h1,h2,h3,.keys dt,.keys dd{overflow-wrap:anywhere}
 .safe :focus-visible{outline-color:var(--sand)}
 .safe .pause{border-left:3px solid var(--sand);margin-top:20px;padding-left:16px}
 .safe .pause strong{color:var(--sand)}
-#controle{margin-top:12px}
-#controle[hidden]{display:none}
-#controle label{display:inline-flex;position:relative;align-items:center;padding:10px 14px;min-height:44px;border:2px solid var(--ink);border-radius:5px;font-weight:600;gap:9px;cursor:pointer;overflow:hidden}
-#controle input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
-#controle label:is(:hover,:focus-within){background:var(--paper)}
-#controle label:focus-within{outline:3px solid var(--red);outline-offset:3px}
-#controle output{display:block;font-weight:600;max-width:53ch;overflow-wrap:anywhere}
-#controle output:not(:empty){margin-top:10px;padding:10px 14px;border-left:4px solid;background:var(--paper)}
-#controle output[data-result="ok"]{color:#165b31}
-#controle output[data-result="stop"]{color:#962318}
-#controle p{font-size:15px;margin-top:7px}
+:is(#controle,#controle-coop){margin-top:12px}
+:is(#controle,#controle-coop)[hidden]{display:none}
+:is(#controle,#controle-coop) label{display:inline-flex;position:relative;align-items:center;padding:10px 14px;min-height:44px;border:2px solid var(--ink);border-radius:5px;font-weight:600;gap:9px;cursor:pointer;overflow:hidden}
+:is(#controle,#controle-coop) input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+:is(#controle,#controle-coop) label:is(:hover,:focus-within){background:var(--paper)}
+:is(#controle,#controle-coop) label:focus-within{outline:3px solid var(--red);outline-offset:3px}
+:is(#controle,#controle-coop) output{display:block;font-weight:600;max-width:53ch;overflow-wrap:anywhere}
+:is(#controle,#controle-coop) output:not(:empty){margin-top:10px;padding:10px 14px;border-left:4px solid;background:var(--paper)}
+:is(#controle,#controle-coop) output[data-result="ok"]{color:#165b31}
+:is(#controle,#controle-coop) output[data-result="stop"]{color:#962318}
+:is(#controle,#controle-coop) p{font-size:15px;margin-top:7px}
 .pic{margin:0;min-width:0}
 .pic a{position:relative;display:block;background:var(--deep);border-radius:9px;overflow:hidden;box-shadow:0 6px 20px #071a1321;border:1px solid var(--line)}
 .pic img{width:100%;height:auto}
@@ -148,7 +148,7 @@ nav a{font-size:16px}
 #grand header{font-size:15px}
 }
 #ouvrir-menu{display:none}
-@media(max-width:980px){
+@media(max-width:1090px){
   #sommaire{mask-image:none;flex-wrap:wrap;gap:0 8px;justify-content:space-between;align-items:center;overflow:auto;max-height:75vh}
   #sommaire a{flex:none;font-size:15px}
   #sommaire.js #ouvrir-menu{display:flex;align-items:center;gap:9px;border:0;cursor:pointer;background:none;font:600 15px Barlow,system-ui,sans-serif;color:var(--sand);min-height:48px;padding:0;order:1}
@@ -169,32 +169,53 @@ nav a{font-size:16px}
   #installer .steps code{white-space:nowrap}
   #installer .steps p code{white-space:normal}
 }
+.coop{background:var(--paper);color:var(--ink)}
+.coop-top,.coop-steps{display:grid;gap:clamp(20px,4vw,60px);align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.coop .serie{color:#775016;margin:0 0 6px}
+.coop .pkg h2{font-family:Shrikhand,Georgia,serif;font-weight:400;font-size:clamp(42px,5.4vw,76px);color:var(--pine)}
+.coop .pkg{display:grid;align-content:start;gap:13px}
+.coop .pkg .btn{gap:12px;max-width:100%;justify-content:center;text-align:center}
+.coop .btn svg{flex:none}
+.coop .pic figcaption{display:block}
+.coop .meta-beta,.beta-check p{font-size:16px}
+.coop .meta-beta{margin-top:-5px}
+.beta-warning{padding:11px 15px;border-left:4px solid #987128;background:#f5dfa05e}
+.beta-check{display:flex;gap:12px 18px;flex-wrap:wrap;align-items:center;margin:22px 0}
+.coop-steps{align-items:start;margin:26px 0 30px;padding-top:26px;border-top:1px solid var(--line);grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,46px)}
+.coop-steps h3{margin-bottom:10px;color:var(--pine);font-size:23px}
+#sommaire a[href="#coop"]{color:var(--sand)}
+#coop p,.coop code{overflow-wrap:anywhere}
+#coop .preuve{min-width:0}
+#empreinte-coop{margin-top:8px}
+@media(max-width:900px){.coop-top,.coop-steps{grid-template-columns:minmax(0,1fr)}.coop .pkg p{max-width:unset}.coop .preuve{max-width:600px}.coop-steps h3{margin-bottom:6px}}
+@media(max-width:480px){.coop .btn{width:100%;padding-inline:12px}.coop{padding-block:32px}}
+
 </style>
 <noscript><style>.progress,.cmd button,#partage{display:none}</style></noscript>
 </head>
 <body>
 <nav aria-label="Guide"><div id="sommaire">
 <button id="ouvrir-menu" aria-expanded="false" aria-controls="sommaire" hidden>Sommaire <span aria-hidden="true">☰</span></button>
-<a href="index.html">← Accueil</a><a href="#fichiers">Fichier</a><a href="#securite">Alertes Windows</a><a href="#installer">Installation</a><a href="#gestion">Mise à jour et retrait</a><a href="#jeu">Campagnes</a><a href="#touches">Commandes</a><a href="#aide">Aide</a>
+<a href="index.html">← Accueil</a><a href="#fichiers">Solo</a><a href="#coop">Bêta coop</a><a href="#securite">Alertes Windows</a><a href="#installer">Installation</a><a href="#gestion">Mise à jour et retrait</a><a href="#jeu">Campagnes</a><a href="#touches">Commandes</a><a href="#aide">Aide</a>
 </div></nav>
 <header class="hero">
 <div class="visuel" role="img" aria-label="Joséphine face au portail du manoir de Corvo"></div>
 <div class="mot">
-<span class="serie">Guide solo · Windows · 0.9.1</span>
+<span class="serie">Windows · Solo et bêta coop</span>
 <h1>La cinquième enveloppe</h1>
 <p>Quatre étapes pour rejoindre CaseOh au motel et débloquer la suite, Les Sept Larmes, après la première campagne.</p>
-<div class="btns"><a class="btn" href="#installer">Les 4 étapes en images</a><a class="btn alt" href="index.html#installer">Voir en 3D</a></div>
+<div class="btns"><a class="btn" href="#fichiers">Installer en solo</a><a class="btn alt" href="#coop">Bêta coop</a><a class="btn alt" href="#installer">Guide illustré</a></div>
 </div>
 </header>
 
 <main>
 <section class="band sand get" id="fichiers"><div class="in">
 <div class="pkg">
-<h2>L'installateur 0.9.1</h2>
+<h2>L'installateur 0.9.1 · Solo</h2>
 <p><strong>Interface R3</strong> · Déjà en 0.9.0 ? <a href="#gestion">Mets à jour ta partie du mod</a> sans recommencer la campagne.</p>
 <p>Prévu pour <strong>Schedule I 0.4.9f5</strong> sur Steam, branche normale IL2CPP, sous Windows 64 bits. Il contient MelonLoader 0.7.3, S1API Forked 3.3.0 et les deux campagnes.</p>
 <p><code>Installer-CinquiemeEnveloppe-0.9.1-r3.exe</code> · 124 Mo environ</p>
-<div><a class="btn" id="mod" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe">Télécharger l’installateur Windows</a></div>
+<div><a class="btn" id="mod" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe">Télécharger le solo pour Windows</a></div>
 <div id="controle" hidden>
 <label for="fichier-local"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6m-14-11 2 2 4-4"/></svg> Vérifier mon fichier<input id="fichier-local" type="file" accept=".exe,.zip" aria-describedby="aide-verif"></label>
 <p id="aide-verif">Choisis l’EXE ou le ZIP déjà téléchargé. Le calcul SHA-256 se fait sur ton appareil, sans envoyer le fichier.</p>
@@ -219,12 +240,40 @@ nav a{font-size:16px}
 </div>
 </div></section>
 
+<section class="band coop" id="coop" aria-labelledby="titre-coop"><div class="in">
+<div class="coop-top">
+<div class="pkg">
+<span class="serie">Windows 64 bits · 0.10.0-beta.1</span>
+<h2 id="titre-coop">Bêta coop</h2>
+<p>Invite un ami dans ta campagne. Sur chaque PC, installez <strong>la même bêta</strong> pour Schedule I 0.4.9f5 sur Steam, branche normale IL2CPP.</p>
+<p class="beta-warning"><strong>Version expérimentale.</strong> Essais sur un PC avec un invité simulé. La synchronisation entre deux joueurs Steam reste à confirmer. Utilise une partie d’essai à part.</p>
+<div><a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.10.0-beta.1/Installer-CinquiemeEnveloppe-0.10.0-beta.1-COOP-PRIVE.exe" data-coop id="mod-coop"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Télécharger la bêta coop</a></div>
+<p class="meta-beta">EXE · 124 Mo · <a href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/tag/v0.10.0-beta.1">Notes de version</a></p>
+</div>
+<div class="preuve">
+<figure class="pic"><a href="img/coop-010-beta1.png" data-title="La coop est activée automatiquement sur chaque PC." aria-label="Agrandir la fenêtre de l’installateur coop"><img width="1248" height="788" src="img/coop-010-beta1.png" alt="Fenêtre Coop prête avec les commandes Retirer la bêta et Lancer Schedule I." loading="lazy"></a><figcaption>« Essai coop privé » désigne le salon entre amis.</figcaption></figure>
+<details id="empreinte-coop" data-size="123866112" data-label="Installateur bêta coop"><summary>Nom du fichier et empreinte SHA-256</summary>
+<p><code>Installer-CinquiemeEnveloppe-0.10.0-beta.1-COOP-PRIVE.exe</code><br>123 866 112 octets. Si l’empreinte diffère, ne lance pas le fichier.</p>
+<div class="cmd"><code>96a677e76b41472ffa623070901b950adf7d35d254aec913952386048e7ad0a8</code><button type="button" aria-label="Copier l’empreinte de la bêta coop">Copier</button></div>
+</details>
+</div></div>
+<div class="beta-check"><div id="controle-coop" hidden><label for="fichier-coop">Vérifier mon EXE coop<input id="fichier-coop" type="file" accept=".exe" aria-describedby="aide-coop"></label><output id="verification-coop" for="fichier-coop" aria-live="polite"></output></div><p id="aide-coop">Le fichier reste sur ton appareil. L’EXE est non signé. <a href="#securite">Comprendre une alerte Windows</a></p></div>
+<div class="coop-steps">
+<div><h3>1. Installez la bêta</h3><p>Fermez le jeu, vérifiez le dossier Steam et choisissez <strong>Installer</strong> ou <strong>Réinstaller ou mettre à jour</strong>. La bêta remplace le solo. Elle copie les sauvegardes, installe MelonLoader et S1API et active la coop.</p></div>
+<div><h3>2. Ouvrez la partie</h3><p>Au premier lancement, laissez la fenêtre noire ouverte. Au menu, quittez puis relancez le jeu depuis Steam. L’hôte crée une nouvelle partie dans un emplacement libre ou charge une copie où la campagne du mod est active. Après l’introduction, rejoignez CaseOh au motel près de la porte 2.</p></div>
+<div><h3>3. Invitez un ami</h3><p>L’hôte envoie une invitation Steam. Attendez <strong>« Campagne commune · groupe synchronisé »</strong> avant un achat. L’invité utilise <kbd>F6</kbd> pour l’objectif, <kbd>F7</kbd> pour l’action proposée et <kbd>F9</kbd> pour acheter chez Frankie.</p></div>
+</div>
+<details id="limites-coop"><summary>Qu’est-ce qui a été testé&nbsp;?</summary><p>Sur un seul PC, les essais couvrent l’installation, le lancement du jeu et le retour au solo. Un invité simulé a servi à vérifier certaines missions. Les achats, les primes et la reconnexion ont été testés en simulation.</p><p>Les invitations Steam, la reconnexion et l’affichage chez l’invité restent à vérifier sur deux PC. L’installation sur un PC sans .NET 6 reste aussi à tester.</p><p>La campagne du mod ne démarre pas automatiquement sur une ancienne sauvegarde créée sans le mod. Pour un premier essai, l’hôte choisit une nouvelle partie.</p></details>
+<details><summary>Comment revenir après une coupure&nbsp;?</summary><p>Si vous êtes encore en ville tous les deux, attendez 20 secondes puis comparez vos objectifs avec <kbd>F6</kbd>. Avant de refaire un achat, vérifiez vos soldes et vos inventaires. Si l’invité a quitté le salon, l’hôte garde la partie ouverte. L’invité peut essayer <strong>Rejoindre la partie</strong> dans la liste d’amis Steam. Si nécessaire, l’hôte renvoie une invitation.</p></details>
+<details id="retour-solo"><summary>Comment revenir au solo&nbsp;?</summary><p>Sur chaque PC, fermez Schedule I et rouvrez l’installateur coop. Cliquez sur <strong>Retirer la bêta</strong>. Réinstallez ensuite le <a href="#fichiers">solo 0.9.1</a> et reprenez la partie solo d’avant l’essai. Gardez votre partie coop à part.</p></details>
+</div></section>
+
 <section class="band pine safe" id="securite" aria-labelledby="titre-windows">
 <div class="in">
 <div>
 <p class="serie">Avant d’ouvrir le fichier</p>
 <h2 id="titre-windows">Pourquoi Windows m’avertit&nbsp;?</h2>
-<p>L’installateur du mod est récent et <strong>sans signature numérique</strong>. Windows peut manquer d’informations sur son origine. Le titre de la fenêtre permet de distinguer trois situations.</p>
+<p>L’installateur du mod est récent et <strong>sans signature numérique</strong>. Windows peut manquer d’informations sur son origine. Le titre de la fenêtre permet de distinguer quatre situations.</p>
 <p class="pause"><strong>En cas de blocage, arrête l’installation.</strong> Garde tes protections actives. Une empreinte identique confirme que tu as le fichier publié, sans garantir son innocuité.</p>
 </div>
 <div>
@@ -246,10 +295,15 @@ nav a{font-size:16px}
 <p>Dans <strong>Sécurité Windows → Historique de protection</strong>, relève le nom de la détection, le fichier et la date. Masque les informations personnelles avant de signaler le problème.</p>
 <p><a href="https://support.microsoft.com/fr-fr/windows/security/windows-security/protection-history-in-the-windows-security-app">Consulter l’historique de protection chez Microsoft</a></p>
 </details>
+<details id="smart-app-control">
+<summary><b>04</b> Contrôle intelligent des applications</summary>
+<p>Sous Windows 11, le contrôle intelligent des applications (Smart App Control) peut bloquer cet installateur non signé sans proposer de bouton pour continuer. Si cela arrive, laisse la protection active et arrête l’installation.</p>
+<p><a href="https://support.microsoft.com/fr-fr/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions">Consulter l’aide de Microsoft sur Smart App Control</a></p>
+</details>
 </div></div></section>
 
 <section class="band" id="installer"><div class="in">
-<h2>Du fichier au motel</h2>
+<h2>Du fichier au motel · Solo</h2>
 <p style="margin-top:12px">Clique sur une image pour l’agrandir et coche les étapes à mesure. <span id="partage">La liste et la visite en 3D partagent ta progression dans ce navigateur.</span></p>
 <div class="progress"><output id="compteur" for="p1 p2 p3 p4" aria-live="polite">0 sur 4</output><progress id="avance" aria-label="Étapes terminées" max="4" value="0"></progress><button type="button" id="effacer" disabled>Tout décocher</button></div>
 <ol class="steps">
@@ -336,7 +390,7 @@ nav a{font-size:16px}
 <details><summary>MelonLoader réclame .NET</summary><p>Rouvre l’installateur et clique sur <strong>Réinstaller ou mettre à jour</strong>. Il recherche le runtime .NET 6 x64 et l’installe s’il manque. Une autre version majeure peut coexister avec lui.</p></details>
 <details><summary>Le jeu a été mis à jour</summary><p>Ce mod a été essayé avec Schedule I 0.4.9f5. Si Steam a changé la version du jeu, attends la confirmation de compatibilité avant de modifier ta partie.</p></details>
 <details><summary>Je veux garder les piles normales</summary><p>Les piles ordinaires montent à 99 dans toutes les parties. Les objets uniques et les limites déjà supérieures restent inchangés. Ferme le jeu, règle <code>TailleDesPiles = 0</code> dans <code>UserData\CinquiemeEnveloppe.cfg</code> puis relance.</p></details>
-<details><summary>Peut-on jouer à deux&nbsp;?</summary><p>La 0.9.1 est prévue pour le solo. Laisse <code>CoopPrivee = false</code>. La coop étendue 0.10.0-beta.1 est en développement dans une copie distincte. Elle reste indisponible au téléchargement et doit encore être essayée sur deux PC.</p></details>
+<details><summary>Peut-on jouer à deux&nbsp;?</summary><p>Oui, avec la <a href="#coop">bêta coop 0.10.0-beta.1</a> sur les deux PC. Gardez vos sauvegardes solo à part. La synchronisation à distance reste expérimentale.</p></details>
 </div>
 <div><h2 id="copies">Tes sauvegardes</h2>
 <p>Les copies datées se trouvent dans <code>Documents\Schedule I - copies de sauvegarde</code>, ou dans le dossier Documents de OneDrive si Windows l’utilise. Pour ouvrir le dossier utilisé par le jeu, appuie sur <strong>Windows + R</strong>, colle le chemin ci-dessous et valide.</p>
@@ -360,7 +414,7 @@ if (url) {
   mod.href = url;
   mod.removeAttribute("aria-disabled");
   mod.classList.remove("off");
-  mod.textContent = "Télécharger l’installateur Windows";
+  mod.textContent = "Télécharger le solo pour Windows";
 } else {
   mod.textContent = "Téléchargement en attente de validation";
 }
@@ -371,10 +425,11 @@ for (const b of document.querySelectorAll(".cmd button")) b.onclick = async () =
 };
 
 // Le navigateur lit le fichier localement. Aucun formulaire ni envoi au serveur.
-const localFile = document.getElementById("fichier-local");
+function activerControle(input, zone, resultId, coop) {
+const localFile = document.getElementById(input);
 if (window.crypto?.subtle && window.File && File.prototype.arrayBuffer) {
-  document.getElementById("controle").hidden = false;
-  const status = document.getElementById("verification");
+  document.getElementById(zone).hidden = false;
+  const status = document.getElementById(resultId);
   const clearResult = () => { status.textContent = ""; delete status.dataset.result; };
   localFile.addEventListener("click", clearResult);
   localFile.addEventListener("cancel", clearResult);
@@ -390,11 +445,15 @@ if (window.crypto?.subtle && window.File && File.prototype.arrayBuffer) {
     };
     const type = file.name.split(".").pop().toLowerCase();
     const zip = type === "zip";
-    const reference = document.getElementById(zip ? "zip" : "empreinte");
+    const reference = document.getElementById(coop ? "empreinte-coop" : (zip ? "zip" : "empreinte"));
     const size = Number(reference.dataset.size);
     const expected = reference.querySelector(".cmd code").textContent.trim();
     localFile.value = "";
-    if (!["exe","zip"].includes(type) || file.size !== size) {
+    if (file.size === Number(document.getElementById(coop ? "empreinte" : "empreinte-coop").dataset.size) && type === "exe") {
+      show(coop ? "La taille correspond au solo. Vérifie ce fichier dans la section Solo." : "La taille correspond à la bêta coop. Vérifie ce fichier dans la section Bêta coop.", "stop");
+      return;
+    }
+    if ((coop ? type !== "exe" : !["exe","zip"].includes(type)) || file.size !== size) {
       show("Ce fichier ne correspond pas à la version proposée. Ne l’ouvre pas. Vérifie le téléchargement.", "stop");
       return;
     }
@@ -413,6 +472,9 @@ if (window.crypto?.subtle && window.File && File.prototype.arrayBuffer) {
     } finally { localFile.disabled = false; }
   });
 }
+}
+activerControle("fichier-local","controle","verification",false);
+activerControle("fichier-coop","controle-coop","verification-coop",true);
 const menu = document.getElementById("sommaire");
 const openMenu = document.getElementById("ouvrir-menu");
 menu.classList.add("js");

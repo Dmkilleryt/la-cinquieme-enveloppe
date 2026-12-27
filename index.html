@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>La cinquième enveloppe et Les Sept Larmes · Schedule I · Solo 0.9.1</title>
-<meta name="description" content="Treize missions, trois fins et Les Sept Larmes. Un mod solo gratuit en français pour Schedule I sur Steam et Windows.">
+<title>La cinquième enveloppe et Les Sept Larmes · Schedule I · Solo et bêta coop</title>
+<meta name="description" content="Treize missions, trois fins et Les Sept Larmes. Un mod gratuit en français pour Schedule I sur Steam et Windows, en solo ou en bêta coop.">
 <meta property="og:title" content="La cinquième enveloppe + Les Sept Larmes">
-<meta property="og:description" content="Treize missions, trois fins et Les Sept Larmes. Un mod solo gratuit en français pour Schedule I sur Steam et Windows.">
+<meta property="og:description" content="Treize missions, trois fins et Les Sept Larmes. Un mod gratuit en français pour Schedule I sur Steam et Windows, en solo ou en bêta coop.">
 <meta property="og:image" content="https://dmkilleryt.github.io/la-cinquieme-enveloppe/img/accueil.jpg">
 <meta property="og:url" content="https://dmkilleryt.github.io/la-cinquieme-enveloppe/">
 <meta property="og:type" content="website">
@@ -137,18 +137,59 @@ html:not(.pret) :is(#son,#compte){visibility:hidden}
   .sans3d .vue.pas .mot{padding-block:0}
 }
 @media(max-width:355px){#etapes a{padding-inline:8px}#etapes span{font-size:15px}}
+/* Deux enveloppes pour les installateurs de la campagne. */
+.editions{--width:min(274px,25vw);display:flex;align-items:start;gap:clamp(16px,2vw,30px);padding-bottom:39px;max-width:100%}
+#accueil .editions .pli,#telecharger .editions .pli{--l:var(--width)}
+.editions .pli b{font-size:calc(var(--width)*.13);bottom:10%}
+.editions .pli i{font-size:calc(var(--width)*.075);padding-top:2%}
+.editions .pli span{position:absolute;display:flex;align-items:center;justify-content:center;gap:7px;top:100%;padding-top:17px;left:0;width:100%;font:600 17px/1.2 Barlow,system-ui,sans-serif;color:var(--paper);text-shadow:0 1px 4px #071510}
+.editions .pli{filter:none;box-shadow:0 6px 0 #5a1009;border-radius:6px}
+.editions .pli:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:4px}
+.editions .pli.coop{box-shadow:0 6px 0 #8b5d23}
+.pli.coop::before{background:#85602c}
+.pli.coop::after{background:conic-gradient(at 50% 50%,#dbad61 111.8deg,#f3d68a 0 248.2deg,#dbad61 0)}
+.pli.coop s{background:linear-gradient(#f9e7b6,#ebc571)}
+.pli.coop b{color:var(--ink);text-shadow:0 1px 0 #fff2c2}
+.editions .pli:active{box-shadow:none}
+.mode-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;font-size:16px;text-underline-offset:4px}
+.mode-links a{color:var(--sand);font-weight:600;display:inline-flex;align-items:center;min-height:38px}
+#haut .btn + .btn{margin-left:-18px}
+#haut .btn{gap:6px;padding-inline:18px}
+#haut .btn svg{flex:none}
+#telecharger .mode-links{justify-content:center}
+#compte:empty{display:none}
+#accueil .mot{gap:16px}
+@media(max-width:985px){#haut{gap:16px}#haut .btn + .btn{margin-left:-6px}#haut .btn{padding-inline:13px;font-size:16px}}
+@media(max-width:760px){
+  .editions{--width:min(230px,calc((88vw - 16px)/2));padding-bottom:35px}
+  .editions .pli span{font-size:15px;gap:4px}
+  .editions .pli i{font-size:clamp(12px,calc(var(--width)*.079),17px)}
+  #haut{padding:12px max(4vw,12px);gap:12px}
+  #haut .btn{padding:8px 11px;min-height:43px}
+  #haut .btn + .btn{margin-left:-4px}
+  .mode-links{font-size:15px;gap:2px 16px}
+  #accueil .mot{gap:12px}
+}
+@media(max-width:420px){#haut{gap:8px}#haut .btn{padding-inline:11px;font-size:15px}#haut .btn svg{display:none}}
+@media(max-width:350px){#haut{gap:6px}#haut .btn{padding-inline:9px}.mode-links{gap:0 12px;font-size:14px}}
+@media(max-height:660px) and (min-width:761px){.editions{--width:min(224px,24vw)}#accueil .mot{gap:10px}}
+
 </style>
 <noscript><style>#parler,#avant,#apres,#terminer,#etapes{display:none}</style></noscript>
 </head>
 <body>
 <div id="fond"></div><canvas id="scene" aria-hidden="true"></canvas><div id="voile"></div>
-<nav id="haut" aria-label="Principale"><a href="#banque">Le coffre</a><a href="#captures">Captures</a><a href="#installer">Installer</a><a id="guide" href="guide.html">Guide</a><button id="son" aria-pressed="false" aria-label="Son" title="Son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="onde" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="muet" d="m17 9.5 5 5m0-5-5 5"/></svg></button><a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod>Télécharger</a></nav>
+<nav id="haut" aria-label="Principale"><a href="#banque">Le coffre</a><a href="#captures">Captures</a><a href="#installer">Installer</a><a id="guide" href="guide.html">Guide</a><button id="son" aria-pressed="false" aria-label="Son" title="Son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="onde" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="muet" d="m17 9.5 5 5m0-5-5 5"/></svg></button><a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod aria-label="Télécharger le solo 0.9.1"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Solo</a><a class="btn sable" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.10.0-beta.1/Installer-CinquiemeEnveloppe-0.10.0-beta.1-COOP-PRIVE.exe" data-coop aria-label="Télécharger la bêta coop 0.10.0"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Bêta coop</a></nav>
 
 <main>
 <section class="vue" data-plan="accueil" id="accueil"><div class="mot">
 <h1>La cinquième enveloppe</h1>
-<p>Treize missions, trois fins et une suite au casino, Les Sept Larmes. Un mod solo en français pour Schedule I.</p>
-<a class="pli" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod><i aria-hidden="true">Gratuit</i><s aria-hidden="true"></s><b>Télécharger</b></a>
+<p>Treize missions, trois fins et une suite au casino, Les Sept Larmes. Joue en solo ou essaie la bêta coop sur Schedule I.</p>
+<div class="editions" role="group" aria-label="Télécharger l’installateur Windows de ton choix">
+<a class="pli" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod aria-label="Télécharger le solo 0.9.1 pour Windows"><i aria-hidden="true">Solo · 0.9.1</i><s aria-hidden="true"></s><b>Solo</b><span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Télécharger</span></a>
+<a class="pli coop" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.10.0-beta.1/Installer-CinquiemeEnveloppe-0.10.0-beta.1-COOP-PRIVE.exe" data-coop aria-label="Télécharger la bêta coop 0.10.0 pour Windows"><i aria-hidden="true">0.10.0 · Bêta 1</i><s aria-hidden="true"></s><b>Bêta coop</b><span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Télécharger</span></a>
+</div>
+<div class="mode-links"><a href="guide.html#fichiers">Installer en solo</a><a href="guide.html#coop">Jouer à deux ↗</a></div>
 <p class="compte" id="compte" aria-live="polite"></p>
 <div class="rang" id="animer"><p>Ton appareil coupe les animations.</p><button class="key" data-anime="1">Les activer</button></div>
 </div></section>
@@ -211,16 +252,19 @@ html:not(.pret) :is(#son,#compte){visibility:hidden}
 
 <section class="vue" data-plan="telecharger" id="telecharger"><div class="mot">
 <h2>Joséphine t’attend</h2>
-<a class="pli" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod><i aria-hidden="true">Windows · 124 Mo</i><s aria-hidden="true"></s><b>Télécharger</b></a>
-<p id="etat" aria-live="polite">Version de test solo pour Windows 64 bits et Schedule I 0.4.9f5 sur Steam.</p>
-<div class="rang"><a class="key" href="#installer">Installation en 4 étapes</a><a class="key" href="guide.html#gestion">Mise à jour et retrait</a></div>
+<div class="editions" role="group" aria-label="Télécharger l’installateur Windows de ton choix">
+<a class="pli" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod aria-label="Télécharger le solo 0.9.1 pour Windows"><i aria-hidden="true">Solo · 0.9.1</i><s aria-hidden="true"></s><b>Solo</b><span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Télécharger</span></a>
+<a class="pli coop" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.10.0-beta.1/Installer-CinquiemeEnveloppe-0.10.0-beta.1-COOP-PRIVE.exe" data-coop aria-label="Télécharger la bêta coop 0.10.0 pour Windows"><i aria-hidden="true">0.10.0 · Bêta 1</i><s aria-hidden="true"></s><b>Bêta coop</b><span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Télécharger</span></a>
+</div>
+<p id="etat" aria-live="polite">Windows 64 bits · Schedule I 0.4.9f5 sur Steam · 124 Mo par installateur</p>
+<div class="rang"><a class="key" href="#installer">Installation solo</a><a class="key" href="guide.html#coop">Guide de la bêta coop</a><a class="key" href="guide.html#gestion">Mise à jour et retrait</a></div>
 </div></section>
 
 <section class="vue pas" data-plan="pas1" id="installer"><div class="mot">
-<h2>Ouvre l’installateur</h2>
+<h2>Ouvre l’installateur solo</h2>
 <p>Ferme le jeu. <a href="guide.html#fichiers">Vérifie le fichier sur ton appareil</a>, puis suis le <a href="guide.html#installer">guide illustré</a> pour trouver le bon dossier Steam.</p>
 <p>Le fichier Windows est non signé. Si tu vois « Windows a protégé votre ordinateur » ou une autre alerte, arrête-toi et <a href="guide.html#securite">vérifie le message</a>.</p>
-<div class="rang"><a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod>Télécharger</a><a class="btn sable" href="#pas2" data-suite="pas2">C’est fait, la suite</a></div>
+<div class="rang"><a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod>Télécharger le solo</a><a class="key" href="guide.html#coop">Je joue en coop</a><a class="btn sable" href="#pas2" data-suite="pas2">C’est fait, la suite</a></div>
 </div></section>
 
 <section class="vue pas droite" data-plan="pas2" id="pas2"><div class="mot">
@@ -257,15 +301,21 @@ const vers = id => { const s = document.getElementById(id); scrollTo({ top: s.of
 // Le lien de la version reste utilisable si le chargement de lien.js échoue.
 const direct = document.querySelector("[data-mod]").getAttribute("href");
 const url = direct; // Même version que le fichier et son empreinte, y compris après une nouvelle publication.
-const final = $("#telecharger .pli");
+for (const b of document.querySelectorAll("[data-coop]")) {
+  b.addEventListener("click", () => {
+    tell("feu");
+    $("#etat").textContent = "Bêta coop · Installez la même version sur chaque PC. Choisissez une partie d’essai.";
+    $("#compte").textContent = "Bêta coop · Utilise une partie d’essai. Consulte le guide pour inviter un ami.";
+  });
+}
 if (url) {
-  $("#etat").textContent = "Version de test solo pour Windows 64 bits et Schedule I 0.4.9f5 sur Steam.";
+  $("#etat").textContent = "Windows 64 bits · Schedule I 0.4.9f5 sur Steam · 124 Mo par installateur";
   for (const b of document.querySelectorAll("[data-mod]")) {
     b.href = url;
     b.classList.remove("attend");
     b.removeAttribute("aria-disabled");
-    b.setAttribute("aria-label","Télécharger l’installateur Windows 0.9.1");
-    (b.querySelector("b") || b).textContent = "Télécharger";
+    b.setAttribute("aria-label","Télécharger le solo 0.9.1 pour Windows");
+
     b.addEventListener("click", () => {
       tell("feu");
       $("#etat").textContent = "Une fois le téléchargement terminé, ouvre le fichier sur ton PC.";
@@ -277,11 +327,15 @@ if (url) {
 // L'enveloppe de l'accueil s'ouvre une fois apres la plongee de la camera, celle de la fin quand on arrive.
 const plis = [...document.querySelectorAll(".pli")], vus = new Set();
 const guet = new IntersectionObserver(l => {
-  for (const e of l) { e.isIntersecting ? vus.add(e.target) : vus.delete(e.target); if (url && e.target === final) final.classList.toggle("ouvre", e.isIntersecting); }
+  for (const e of l) { e.isIntersecting ? vus.add(e.target) : vus.delete(e.target); if (url && e.target.closest("#telecharger")) e.target.classList.toggle("ouvre", e.isIntersecting); }
   document.documentElement.classList.toggle("pli-vu", vus.size > 0);
 }, { threshold: 0.4 });
 plis.forEach(p => guet.observe(p));
-if (!calme) setTimeout(() => { plis[0].classList.add("ouvre"); setTimeout(() => plis[0].classList.remove("ouvre"), 2600); }, 4200);
+if (!calme) setTimeout(() => {
+  const debut = document.querySelectorAll("#accueil .pli");
+  debut.forEach(el => el.classList.add("ouvre"));
+  setTimeout(() => debut.forEach(el => el.classList.remove("ouvre")), 2600);
+},4200);
 
 // Choix du visiteur pour les animations, garde pour la prochaine visite.
 if (calme) { $("#figer").dataset.anime = "1"; $("#figer").textContent = "Activer les animations"; }
