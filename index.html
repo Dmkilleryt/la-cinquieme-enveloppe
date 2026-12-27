@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>La cinquième enveloppe et Les Sept Larmes · Schedule I · Solo 0.9.0</title>
+<title>La cinquième enveloppe et Les Sept Larmes · Schedule I · Solo 0.9.1</title>
 <meta name="description" content="Treize missions, trois fins et Les Sept Larmes. Un mod solo gratuit en français pour Schedule I sur Steam et Windows.">
 <meta property="og:title" content="La cinquième enveloppe + Les Sept Larmes">
 <meta property="og:description" content="Treize missions, trois fins et Les Sept Larmes. Un mod solo gratuit en français pour Schedule I sur Steam et Windows.">
@@ -142,13 +142,13 @@ html:not(.pret) :is(#son,#compte){visibility:hidden}
 </head>
 <body>
 <div id="fond"></div><canvas id="scene" aria-hidden="true"></canvas><div id="voile"></div>
-<nav id="haut" aria-label="Principale"><a href="#banque">Le coffre</a><a href="#captures">Captures</a><a href="#installer">Installer</a><a id="guide" href="guide.html">Guide</a><button id="son" aria-pressed="false" aria-label="Son" title="Son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="onde" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="muet" d="m17 9.5 5 5m0-5-5 5"/></svg></button><a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.0/Installer-CinquiemeEnveloppe-0.9.0-r2.exe" data-mod>Télécharger</a></nav>
+<nav id="haut" aria-label="Principale"><a href="#banque">Le coffre</a><a href="#captures">Captures</a><a href="#installer">Installer</a><a id="guide" href="guide.html">Guide</a><button id="son" aria-pressed="false" aria-label="Son" title="Son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="onde" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="muet" d="m17 9.5 5 5m0-5-5 5"/></svg></button><a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod>Télécharger</a></nav>
 
 <main>
 <section class="vue" data-plan="accueil" id="accueil"><div class="mot">
 <h1>La cinquième enveloppe</h1>
 <p>Treize missions, trois fins et une suite au casino, Les Sept Larmes. Un mod solo en français pour Schedule I.</p>
-<a class="pli" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.0/Installer-CinquiemeEnveloppe-0.9.0-r2.exe" data-mod><i aria-hidden="true">Gratuit</i><s aria-hidden="true"></s><b>Télécharger</b></a>
+<a class="pli" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod><i aria-hidden="true">Gratuit</i><s aria-hidden="true"></s><b>Télécharger</b></a>
 <p class="compte" id="compte" aria-live="polite"></p>
 <div class="rang" id="animer"><p>Ton appareil coupe les animations.</p><button class="key" data-anime="1">Les activer</button></div>
 </div></section>
@@ -204,14 +204,14 @@ html:not(.pret) :is(#son,#compte){visibility:hidden}
 <figure><img src="img/josephine.jpg" alt="Le garage sous le manoir" loading="lazy"><figcaption>Le garage sous le manoir</figcaption></figure>
 <figure><img src="img/boutique.jpg" alt="La boutique de Frankie" loading="lazy"><figcaption>La boutique de Frankie</figcaption></figure>
 <figure><img src="img/salon.jpg" alt="Le salon de la 9e escouade" loading="lazy"><figcaption>Le salon de la 9e escouade</figcaption></figure>
-<figure><img src="img/boss.jpg" alt="Silas Corvo" loading="lazy"><figcaption>Silas Corvo</figcaption></figure>
+<figure><img src="img/boss-091.jpg" width="1200" height="675" alt="Silas Corvo" loading="lazy"><figcaption>Silas Corvo</figcaption></figure>
 </div>
 <div class="bord rang"><button class="key" id="avant">Précédente</button><button class="key" id="apres">Suivante</button></div>
 </section>
 
 <section class="vue" data-plan="telecharger" id="telecharger"><div class="mot">
 <h2>Joséphine t’attend</h2>
-<a class="pli" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.0/Installer-CinquiemeEnveloppe-0.9.0-r2.exe" data-mod><i aria-hidden="true">Windows · 115 Mo</i><s aria-hidden="true"></s><b>Télécharger</b></a>
+<a class="pli" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod><i aria-hidden="true">Windows · 124 Mo</i><s aria-hidden="true"></s><b>Télécharger</b></a>
 <p id="etat" aria-live="polite">Version de test solo pour Windows 64 bits et Schedule I 0.4.9f5 sur Steam.</p>
 <div class="rang"><a class="key" href="#installer">Installation en 4 étapes</a><a class="key" href="guide.html#gestion">Mise à jour et retrait</a></div>
 </div></section>
@@ -220,7 +220,7 @@ html:not(.pret) :is(#son,#compte){visibility:hidden}
 <h2>Ouvre l’installateur</h2>
 <p>Ferme le jeu. <a href="guide.html#fichiers">Vérifie le fichier sur ton appareil</a>, puis suis le <a href="guide.html#installer">guide illustré</a> pour trouver le bon dossier Steam.</p>
 <p>Le fichier Windows est non signé. Si tu vois « Windows a protégé votre ordinateur » ou une autre alerte, arrête-toi et <a href="guide.html#securite">vérifie le message</a>.</p>
-<div class="rang"><a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.0/Installer-CinquiemeEnveloppe-0.9.0-r2.exe" data-mod>Télécharger</a><a class="btn sable" href="#pas2" data-suite="pas2">C’est fait, la suite</a></div>
+<div class="rang"><a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod>Télécharger</a><a class="btn sable" href="#pas2" data-suite="pas2">C’est fait, la suite</a></div>
 </div></section>
 
 <section class="vue pas droite" data-plan="pas2" id="pas2"><div class="mot">
@@ -239,7 +239,7 @@ html:not(.pret) :is(#son,#compte){visibility:hidden}
 
 <section class="vue pas droite" data-plan="pas4" id="pas4"><div class="mot">
 <h2>Va au motel</h2>
-<p>Crée une nouvelle partie dans un emplacement libre. Termine l’accueil en ville, surveille ton téléphone, puis approche-toi à pied des premières chambres du motel pour rencontrer CaseOh.</p>
+<p>Pour commencer, crée une partie dans un emplacement libre et rejoins CaseOh au motel après son texto. Si tu viens de mettre à jour le mod, reprends ta partie.</p>
 <div class="rang"><button class="btn sable" id="terminer" aria-pressed="false">J’ai rejoint CaseOh</button><a class="key" href="guide.html#touches">Commandes et aide</a></div>
 </div></section>
 </main>
@@ -264,7 +264,7 @@ if (url) {
     b.href = url;
     b.classList.remove("attend");
     b.removeAttribute("aria-disabled");
-    b.setAttribute("aria-label","Télécharger l’installateur Windows 0.9.0");
+    b.setAttribute("aria-label","Télécharger l’installateur Windows 0.9.1");
     (b.querySelector("b") || b).textContent = "Télécharger";
     b.addEventListener("click", () => {
       tell("feu");
@@ -316,7 +316,7 @@ const vu = new IntersectionObserver(l => {
 }, { rootMargin: "-50% 0px -50% 0px" });
 document.querySelectorAll("section[id]").forEach(s => vu.observe(s));
 const etapes = [...document.querySelectorAll("#etapes a")];
-const cle = i => "ce-090-pas-" + (i + 1);
+const cle = i => "ce-091-pas-" + (i + 1);
 const coche = (i, fait) => {
   etapes[i].classList.toggle("fait", fait);
   const label = etapes[i].getAttribute("aria-label").replace(/ · terminée$/, "");

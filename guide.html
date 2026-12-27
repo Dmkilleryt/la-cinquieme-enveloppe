@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Installer La cinquième enveloppe · Guide solo 0.9.0</title>
+<title>Installer La cinquième enveloppe · Guide solo 0.9.1</title>
 <link rel="icon" type="image/svg+xml" href="img/icone.svg">
 <meta name="description" content="Installer, mettre à jour ou retirer le mod solo La cinquième enveloppe et Les Sept Larmes pour Schedule I sur Steam et Windows.">
 <meta name="theme-color" content="#091c15">
@@ -180,7 +180,7 @@ nav a{font-size:16px}
 <header class="hero">
 <div class="visuel" role="img" aria-label="Joséphine face au portail du manoir de Corvo"></div>
 <div class="mot">
-<span class="serie">Guide solo · Windows · 0.9.0</span>
+<span class="serie">Guide solo · Windows · 0.9.1</span>
 <h1>La cinquième enveloppe</h1>
 <p>Quatre étapes pour rejoindre CaseOh au motel et débloquer la suite, Les Sept Larmes, après la première campagne.</p>
 <div class="btns"><a class="btn" href="#installer">Les 4 étapes en images</a><a class="btn alt" href="index.html#installer">Voir en 3D</a></div>
@@ -190,11 +190,11 @@ nav a{font-size:16px}
 <main>
 <section class="band sand get" id="fichiers"><div class="in">
 <div class="pkg">
-<h2>L'installateur 0.9.0</h2>
-<p><strong>Interface R2</strong> · Le contenu du mod reste en version 0.9.0.</p>
+<h2>L'installateur 0.9.1</h2>
+<p><strong>Interface R3</strong> · Déjà en 0.9.0 ? <a href="#gestion">Mets à jour ta partie du mod</a> sans recommencer la campagne.</p>
 <p>Prévu pour <strong>Schedule I 0.4.9f5</strong> sur Steam, branche normale IL2CPP, sous Windows 64 bits. Il contient MelonLoader 0.7.3, S1API Forked 3.3.0 et les deux campagnes.</p>
-<p><code>Installer-CinquiemeEnveloppe-0.9.0-r2.exe</code> · 115 Mo environ</p>
-<div><a class="btn" id="mod" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.0/Installer-CinquiemeEnveloppe-0.9.0-r2.exe">Télécharger l’installateur Windows</a></div>
+<p><code>Installer-CinquiemeEnveloppe-0.9.1-r3.exe</code> · 124 Mo environ</p>
+<div><a class="btn" id="mod" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe">Télécharger l’installateur Windows</a></div>
 <div id="controle" hidden>
 <label for="fichier-local"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6m-14-11 2 2 4-4"/></svg> Vérifier mon fichier<input id="fichier-local" type="file" accept=".exe,.zip" aria-describedby="aide-verif"></label>
 <p id="aide-verif">Choisis l’EXE ou le ZIP déjà téléchargé. Le calcul SHA-256 se fait sur ton appareil, sans envoyer le fichier.</p>
@@ -203,17 +203,17 @@ nav a{font-size:16px}
 <p><a class="info-win" href="#securite">« Windows a protégé votre ordinateur » ou éditeur inconnu&nbsp;?</a></p>
 </div>
 <div>
-<details id="empreinte" data-size="114699264" data-label="Installateur R2"><summary>Comment vérifier le fichier manuellement&nbsp;?</summary>
-<p>Vérifie que le fichier vient de la <a href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/tag/v0.9.0">version 0.9.0 du projet</a>. Dans PowerShell, tape <code>Get-FileHash</code> suivi d’un espace, glisse le fichier dans la fenêtre et appuie sur Entrée. Pour l’EXE, compare la valeur SHA-256 à celle ci-dessous. Pour le ZIP, utilise <a href="#zip">l’empreinte de l’archive</a>. Si les valeurs diffèrent, n’ouvre pas le fichier.</p>
-<div class="cmd"><code>0d5e2dfc4bd76fc8fe61f3ae147ef232507ee4c736f2c711eb3179a0bf784c26</code><button type="button" aria-label="Copier l’empreinte SHA-256">Copier</button></div>
+<details id="empreinte" data-size="123801088" data-label="Installateur R3"><summary>Comment vérifier le fichier manuellement&nbsp;?</summary>
+<p>Vérifie que le fichier vient de la <a href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/tag/v0.9.1">version 0.9.1 du projet</a>. Dans PowerShell, tape <code>Get-FileHash</code> suivi d’un espace, glisse le fichier dans la fenêtre et appuie sur Entrée. Pour l’EXE, compare la valeur SHA-256 à celle ci-dessous. Pour le ZIP, utilise <a href="#zip">l’empreinte de l’archive</a>. Si les valeurs diffèrent, n’ouvre pas le fichier.</p>
+<div class="cmd"><code>36fd4bfe7cad7ea5e9b289d2ee724bdc244314c1eb7d3af680bb15e7c6e60f1d</code><button type="button" aria-label="Copier l’empreinte SHA-256">Copier</button></div>
 </details>
 <details><summary>Tu utilises déjà des mods&nbsp;?</summary>
 <p>Vérifie leurs versions avant de procéder. L’installateur garde les versions plus récentes de MelonLoader et de S1API. Il remplace les plus anciennes et en met une copie de côté. La compatibilité avec chaque autre mod reste à vérifier.</p>
 </details>
-<details id="zip" data-size="114466674" data-label="Archive ZIP"><summary>Installation manuelle avec le ZIP</summary>
-<p><a href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.0/CinquiemeEnveloppe-0.9.0-complet.zip">Télécharger le ZIP complet 0.9.0</a> · 114 Mo environ. Vérifie son empreinte SHA-256 avant de le décompresser.</p>
-<div class="cmd"><code>c4f172da058275f476a8d104aa9f16e5006100433b6b7b7a2a01fb68927926e6</code><button type="button" aria-label="Copier l’empreinte du ZIP">Copier</button></div>
-<p>Choisis une seule méthode. Pour une installation manuelle, ferme le jeu, copie tes sauvegardes et vérifie que le runtime .NET 6 x64 est installé. Sur un jeu sans mods, extrais le contenu de <code>CinquiemeEnveloppe-0.9.0-complet.zip</code> à côté de <code>Schedule I.exe</code>.</p>
+<details id="zip" data-size="123566528" data-label="Archive ZIP"><summary>Installation manuelle avec le ZIP</summary>
+<p><a href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/CinquiemeEnveloppe-0.9.1-complet.zip">Télécharger le ZIP complet 0.9.1</a> · 124 Mo environ. Vérifie son empreinte SHA-256 avant de le décompresser.</p>
+<div class="cmd"><code>4e55775c6f929a8b98a9fbe0247c9b844ac6082b0a88b8f96c716ac9830c3deb</code><button type="button" aria-label="Copier l’empreinte du ZIP">Copier</button></div>
+<p>Choisis une seule méthode. Pour une installation manuelle, ferme le jeu, copie tes sauvegardes et vérifie que le runtime .NET 6 x64 est installé. Sur un jeu sans mods, extrais le contenu de <code>CinquiemeEnveloppe-0.9.1-complet.zip</code> à côté de <code>Schedule I.exe</code>.</p>
 <p>Si MelonLoader et S1API compatibles sont déjà installés, garde une copie de l’ancienne DLL ailleurs et copie uniquement <code>Mods\CinquiemeEnveloppe.dll</code> dans ton dossier <code>Mods</code>. Passe ensuite à <a href="#premier-lancement">l’étape 3</a> depuis Steam.</p>
 </details>
 </div>
@@ -259,7 +259,7 @@ nav a{font-size:16px}
 <p>Si une alerte apparaît, arrête-toi et <a href="#securite">identifie le message de Windows</a>. Dans l’installateur, vérifie que le dossier correspond à ta bibliothèque Steam.</p>
 <p>Si la détection échoue, clique sur <strong>Choisir le dossier du jeu</strong>. Si le chemin est incorrect, choisis <strong>Changer de dossier</strong>. Sélectionne ensuite <code>Schedule I.exe</code>.</p>
 <details><summary>Où est mon jeu&nbsp;?</summary><p>Dans Steam, fais un clic droit sur Schedule I, puis choisis <strong>Gérer</strong> et <strong>Parcourir les fichiers locaux</strong>.</p></details>
-</div><figure class="pic"><a href="img/guide-dossier.png" data-title="Vérifie le dossier affiché." aria-label="Agrandir · Vérifie le dossier affiché."><img width="1248" height="764" src="img/guide-dossier.png" alt="La mention Jeu détecté et le dossier de Schedule I au-dessus du bouton Installer." loading="lazy" decoding="async"></a><figcaption><span>Agrandir ↗</span>Vérifie le dossier affiché.</figcaption></figure></li>
+</div><figure class="pic"><a href="img/guide-091-dossier.png" data-title="Vérifie le dossier affiché." aria-label="Agrandir · Vérifie le dossier affiché."><img width="1248" height="764" src="img/guide-091-dossier.png" alt="La mention Jeu détecté et le dossier de Schedule I au-dessus du bouton Installer." loading="lazy" decoding="async"></a><figcaption><span>Agrandir ↗</span>Vérifie le dossier affiché.</figcaption></figure></li>
 <li><input type="checkbox" id="p2"><div>
 <h3><label for="p2">Clique sur Installer</label></h3>
 <p>Le programme copie tes sauvegardes existantes dans un dossier daté sous <code>Documents\Schedule I - copies de sauvegarde</code>. Si Windows range tes Documents dans OneDrive, elles sont là. Il place ensuite le mod et les composants requis dans le dossier du jeu.</p>
@@ -277,24 +277,24 @@ nav a{font-size:16px}
 └ <b>UserLibs</b>
    └ S1Interop.Runtime.dll</pre>
 </details>
-</div><figure class="pic"><a href="img/guide-progression.png" data-title="Attends la fin de la copie." aria-label="Agrandir · Attends la fin de la copie."><img width="1248" height="764" src="img/guide-progression.png" alt="La barre indique l’avancement de la préparation des fichiers." loading="lazy" decoding="async"></a><figcaption><span>Agrandir ↗</span>Attends la fin de la copie.</figcaption></figure></li>
+</div><figure class="pic"><a href="img/guide-091-progression.png" data-title="Attends la fin de la copie." aria-label="Agrandir · Attends la fin de la copie."><img width="1248" height="764" src="img/guide-091-progression.png" alt="La barre indique l’avancement de la préparation des fichiers." loading="lazy" decoding="async"></a><figcaption><span>Agrandir ↗</span>Attends la fin de la copie.</figcaption></figure></li>
 <li id="premier-lancement"><input type="checkbox" id="p3"><div>
 <h3><label for="p3">Clique sur Lancer Schedule I</label></h3>
 <p>Reste connecté à Internet et laisse la fenêtre noire de MelonLoader ouverte. Attends le menu principal, quitte normalement le jeu, puis <strong>relance-le une fois depuis Steam</strong>.</p>
-<p class="note">Le menu est apparu après 85 secondes lors de notre essai de la version 0.9.0. Cette première préparation peut prendre plus longtemps. Si la mémoire manque, ferme les autres programmes lourds après avoir enregistré ton travail.</p>
-</div><figure class="pic"><a href="img/guide-lancer.png" data-title="Le bouton rouge lance le jeu." aria-label="Agrandir · Le bouton rouge lance le jeu."><img width="1248" height="764" src="img/guide-lancer.png" alt="L’écran Tout est prêt affiche le bouton Lancer Schedule I." loading="lazy" decoding="async"></a><figcaption><span>Agrandir ↗</span>Le bouton rouge lance le jeu.</figcaption></figure></li>
+<p class="note">Sur notre PC, la 0.9.1 avec l’installateur R3 a mis 89 secondes à afficher le menu. Cette première préparation peut prendre plus longtemps. Si la mémoire manque, ferme les autres programmes lourds après avoir enregistré ton travail.</p>
+</div><figure class="pic"><a href="img/guide-091-lancer.png" data-title="Le bouton rouge lance le jeu." aria-label="Agrandir · Le bouton rouge lance le jeu."><img width="1248" height="788" src="img/guide-091-lancer.png" alt="L’écran Tout est prêt affiche le bouton Lancer Schedule I." loading="lazy" decoding="async"></a><figcaption><span>Agrandir ↗</span>Le bouton rouge lance le jeu.</figcaption></figure></li>
 <li><input type="checkbox" id="p4"><div>
-<h3><label for="p4">Crée une nouvelle partie</label></h3>
-<p>Choisis un emplacement libre et termine l’introduction en ville. Après le texto de CaseOh, approche-toi à pied du perron de la chambre 2 du motel. Le dialogue démarre quand tu arrives près de lui.</p>
-<p>Garde ta partie principale à l’écart du premier essai. Les fois suivantes, lance le jeu normalement depuis Steam.</p>
+<h3><label for="p4">Commence ou reprends ta partie</label></h3>
+<p>Pour une première partie, choisis un emplacement libre et termine l’introduction en ville. Après le texto de CaseOh, approche-toi à pied du perron de la chambre 2 du motel. Le dialogue démarre quand tu arrives près de lui.</p>
+<p>Après une mise à jour, reprends ta sauvegarde du mod. Garde une copie de ta partie d’origine. Les fois suivantes, lance le jeu normalement depuis Steam.</p>
 </div><figure class="pic"><a href="img/guide-motel.jpg" data-title="Premier dialogue avec CaseOh au motel." aria-label="Agrandir · Premier dialogue avec CaseOh au motel."><img src="img/guide-motel.jpg" alt="CaseOh devant la chambre 2 du motel. Il te demande si tu as reçu son texto." width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption><span>Agrandir ↗</span>Premier dialogue avec CaseOh au motel.</figcaption></figure></li>
 </ol></div></section>
 
 <section class="band pine" id="gestion"><div class="in two">
 <div><h2>Mettre à jour</h2>
-<p>Ferme le jeu et ouvre l’installateur de la version voulue. Vérifie le dossier, puis clique sur <strong>Réinstaller ou mettre à jour</strong>. Le programme installe la version contenue dans le fichier que tu ouvres. Si le mod n’est pas dans ce dossier, le bouton s’appelle <strong>Installer</strong>.</p>
+<p>Ferme le jeu et ouvre l’installateur de la version voulue. Vérifie le dossier, puis clique sur <strong>Réinstaller ou mettre à jour</strong>. L’installateur R3 refuse de remplacer une version plus récente du mod par une ancienne. Si le mod n’est pas dans ce dossier, le bouton s’appelle <strong>Installer</strong>.</p>
 <p>Les fichiers remplacés sont conservés sous <code>CinquiemeEnveloppe-Aide\avant-installation</code>, dans le dossier du jeu. Les copies de tes parties restent dans Documents.</p>
-<figure class="pic"><a href="img/guide-gestion.png" data-title="La gestion d’une installation existante." aria-label="Agrandir · La gestion d’une installation existante."><img width="1248" height="764" src="img/guide-gestion.png" alt="Le mod est détecté. Les commandes Réinstaller ou mettre à jour et Retirer le mod sont disponibles." loading="lazy" decoding="async"></a><figcaption><span>Agrandir ↗</span>La gestion d’une installation existante.</figcaption></figure>
+<figure class="pic"><a href="img/guide-091-gestion.png" data-title="La gestion d’une installation existante." aria-label="Agrandir · La gestion d’une installation existante."><img width="1248" height="764" src="img/guide-091-gestion.png" alt="Le mod est détecté. Les commandes Réinstaller ou mettre à jour et Retirer le mod sont disponibles." loading="lazy" decoding="async"></a><figcaption><span>Agrandir ↗</span>La gestion d’une installation existante.</figcaption></figure>
 </div>
 <div><h2>Retirer le mod</h2>
 <p>Termine l’activité en cours, reviens en ville à pied et quitte le jeu. Rouvre l’installateur, puis clique sur <strong>Retirer le mod</strong> et confirme avec <strong>OK</strong>.</p>
@@ -308,7 +308,7 @@ nav a{font-size:16px}
 <figure><img src="img/portail.jpg" alt="Le portail de Corvo, à bord de Joséphine" loading="lazy"><figcaption>Le portail de Corvo, à bord de Joséphine</figcaption></figure>
 <figure><img src="img/banque.jpg" alt="La Banque Meridian" loading="lazy"><figcaption>La Banque Meridian</figcaption></figure>
 <figure><img src="img/salon.jpg" alt="Le salon de la 9e escouade" loading="lazy"><figcaption>Le salon de la 9e escouade</figcaption></figure>
-<figure><img src="img/boss.jpg" alt="Silas Corvo devant son coffre" loading="lazy"><figcaption>Silas Corvo devant son coffre</figcaption></figure>
+<figure><img src="img/boss-091.jpg" width="1200" height="675" alt="Silas Corvo devant son coffre" loading="lazy"><figcaption>Silas Corvo devant son coffre</figcaption></figure>
 <figure><img src="img/garage.jpg" alt="Clé d'or, le garage de Sacha" loading="lazy"><figcaption>Clé d'or, le garage de Sacha</figcaption></figure>
 </div></div></section>
 <section class="band pine" id="touches"><div class="in"><h2>Les commandes utiles</h2><dl class="keys" id="keys">
@@ -331,21 +331,22 @@ nav a{font-size:16px}
 <section class="band" id="aide"><div class="in two">
 <div><h2>Si ça bloque</h2>
 <details open><summary>Le jeu est encore ouvert</summary><p>Attends la fermeture complète de Schedule I, puis clique sur <strong>Réessayer</strong>. Si Steam ne répond pas au lancement, ouvre Steam et lance le jeu depuis ta bibliothèque.</p></details>
-<details><summary>Le mod semble absent</summary><p>Cherche la ligne <code>La cinquieme enveloppe v0.9.0</code> dans <code>MelonLoader\Latest.log</code>. Vérifie que <code>version.dll</code> se trouve à côté de <code>Schedule I.exe</code> et que la DLL de campagne se trouve directement dans <code>Mods</code>. Si nécessaire, <a href="#gestion">réinstalle le mod</a>.</p></details>
+<details><summary>Steam propose un autre dossier</summary><p>Dans Steam, ouvre les fichiers locaux de Schedule I. Dans l’installateur, clique sur <strong>Changer de dossier</strong> et sélectionne <code>Schedule I.exe</code> à cet emplacement.</p></details>
+<details><summary>Le mod semble absent</summary><p>Cherche la ligne <code>La cinquieme enveloppe v0.9.1</code> dans <code>MelonLoader\Latest.log</code>. Vérifie que <code>version.dll</code> se trouve à côté de <code>Schedule I.exe</code> et que la DLL de campagne se trouve directement dans <code>Mods</code>. Si nécessaire, <a href="#gestion">réinstalle le mod</a>.</p></details>
 <details><summary>MelonLoader réclame .NET</summary><p>Rouvre l’installateur et clique sur <strong>Réinstaller ou mettre à jour</strong>. Il recherche le runtime .NET 6 x64 et l’installe s’il manque. Une autre version majeure peut coexister avec lui.</p></details>
 <details><summary>Le jeu a été mis à jour</summary><p>Ce mod a été essayé avec Schedule I 0.4.9f5. Si Steam a changé la version du jeu, attends la confirmation de compatibilité avant de modifier ta partie.</p></details>
 <details><summary>Je veux garder les piles normales</summary><p>Les piles ordinaires montent à 99 dans toutes les parties. Les objets uniques et les limites déjà supérieures restent inchangés. Ferme le jeu, règle <code>TailleDesPiles = 0</code> dans <code>UserData\CinquiemeEnveloppe.cfg</code> puis relance.</p></details>
-<details><summary>Peut-on jouer à deux&nbsp;?</summary><p>La 0.9.0 est prévue pour le solo. Laisse <code>CoopPrivee = false</code>. La coop étendue 0.10.0-beta.1 est en développement dans une copie distincte. Elle reste indisponible au téléchargement et doit encore être essayée sur deux PC.</p></details>
+<details><summary>Peut-on jouer à deux&nbsp;?</summary><p>La 0.9.1 est prévue pour le solo. Laisse <code>CoopPrivee = false</code>. La coop étendue 0.10.0-beta.1 est en développement dans une copie distincte. Elle reste indisponible au téléchargement et doit encore être essayée sur deux PC.</p></details>
 </div>
 <div><h2 id="copies">Tes sauvegardes</h2>
 <p>Les copies datées se trouvent dans <code>Documents\Schedule I - copies de sauvegarde</code>, ou dans le dossier Documents de OneDrive si Windows l’utilise. Pour ouvrir le dossier utilisé par le jeu, appuie sur <strong>Windows + R</strong>, colle le chemin ci-dessous et valide.</p>
 <div class="cmd" style="margin-top:14px"><code>%USERPROFILE%\AppData\LocalLow\TVGS\Schedule I\Saves</code><button type="button" aria-label="Copier le chemin des sauvegardes">Copier</button></div>
 <p style="margin-top:14px">La restauration est manuelle. Ferme le jeu, conserve une copie séparée du dossier actuel et récupère uniquement la partie voulue à son emplacement d’origine. Après retrait, évite d’enregistrer une partie qui contient des objets du mod.</p>
 <h3>État de la version</h3>
-<p>La 0.9.0 est une version de test. Le lancement, plusieurs missions et des combats ont été vérifiés sur PC. Une campagne complète à vitesse normale et la compatibilité avec d’autres configurations restent à confirmer.</p></div>
+<p>La 0.9.1 est une version de test. Les contrôles sur PC sont décrits dans les <a href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/tag/v0.9.1">notes de version</a>. Une campagne complète à vitesse normale et la compatibilité avec d’autres configurations restent à confirmer.</p></div>
 </div></section>
 </main>
-<footer><div class="in"><p>Mod de fans gratuit et non officiel. Schedule I appartient à TVGS. MelonLoader est de LavaGang et S1API de ifBars. Les illustrations montrent le mod en jeu et l’installateur R2 avec un dossier de démonstration.</p><a href="index.html">Retour à l’accueil</a></div></footer>
+<footer><div class="in"><p>Mod de fans gratuit et non officiel. Schedule I appartient à TVGS. MelonLoader est de LavaGang et S1API de ifBars. Les illustrations montrent le mod en jeu et l’installateur R3 avec un dossier de démonstration.</p><a href="index.html">Retour à l’accueil</a></div></footer>
 
 <dialog id="grand" aria-labelledby="legende"><header><strong id="legende"></strong><button type="button" autofocus>Fermer ×</button></header><img alt=""></dialog>
 <script src="lien.js"></script>
@@ -446,7 +447,7 @@ if (typeof viewer.showModal === "function") {
 
 const steps = [...document.querySelectorAll(".steps input")];
 const reset = document.getElementById("effacer");
-const key = i => "ce-090-pas-" + (i + 1);
+const key = i => "ce-091-pas-" + (i + 1);
 function refresh() {
   const count = steps.filter(c => c.checked).length;
   document.getElementById("compteur").textContent = count + " sur " + steps.length;
