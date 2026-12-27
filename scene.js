@@ -19,7 +19,7 @@ const near = (a, b, speed, dt) => mix(a, b, 1 - Math.exp(-speed * dt));
 const turn = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
 const rnd = (a, b) => a + Math.random() * (b - a);
 
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "default" });
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -195,7 +195,7 @@ function boom(power = 0.5, hz = 52, long = 1.1) {
 // Le moteur de la foreuse, seulement quand le son est allume.
 let motor = null, level = 0;
 function hum(wish) {
-  const next = loud ? Math.round(wish * 20) / 20 : 0;
+  const next = loud && document.hasFocus() && !document.hidden ? Math.round(wish * 20) / 20 : 0;
   if (next === level || (!motor && !next)) return;
   level = next;
   if (!motor) {
@@ -213,6 +213,7 @@ function hum(wish) {
 function fire(target) {
   if (!tank.gun || clock < tank.ready) return;
   tank.ready = clock + 0.55;
+  wake();
   tank.kick = 1;
   shake = calm ? 0 : 1;
   boom();
@@ -237,7 +238,7 @@ function hit(envelope) {
   document.dispatchEvent(new CustomEvent("enveloppe", { detail: score }));
   if (score === envelopes.length) {
     for (let i = 0; i < 3; i++) setTimeout(() => burst(new THREE.Vector3(rnd(-6, 5), rnd(6, 9), 20), 50), i * 260);
-    setTimeout(() => { score = 0; envelopes.forEach(e => { e.userData.alive = e.visible = true; e.scale.setScalar(0.01); }); document.dispatchEvent(new CustomEvent("enveloppe", { detail: 0 })); }, 7000);
+    setTimeout(() => { score = 0; envelopes.forEach(e => { e.userData.alive = e.visible = true; e.scale.setScalar(calm ? 1 : 0.01); }); wake(); document.dispatchEvent(new CustomEvent("enveloppe", { detail: 0 })); }, 7000);
   }
 }
 
@@ -263,10 +264,14 @@ let car = 0, drag = null, spin = 0.35;
   cars.forEach(c => { c.root.visible = false; garage.add(c.root); });
 }
 function show(i) {
-  if (cars[car].state !== "out") cars[car].state = "leaving";
+  if (calm || !document.hasFocus()) {
+    cars[car].root.visible = false;
+    cars[car].state = "out";
+    spin = 0;
+  } else if (cars[car].state !== "out") cars[car].state = "leaving";
   car = i;
   const c = cars[i];
-  c.state = "coming"; c.x = calm ? 0 : 17; c.yaw = -Math.PI / 2; c.root.visible = true;
+  c.state = "coming"; c.x = calm || !document.hasFocus() ? 0 : 17; c.yaw = -Math.PI / 2; c.root.visible = true;
 }
 addEventListener("voiture", e => show(e.detail));
 
@@ -387,7 +392,7 @@ function frameFor() {
 const mouse = new THREE.Vector2(0.25, 0.15), ray = new THREE.Raycaster();
 addEventListener("pointermove", e => {
   mouse.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2);
-  if (drag !== null) { spin = (e.clientX - drag) * 0.012; cars[car].yaw += spin; drag = e.clientX; }
+  if (drag !== null) { spin = (e.clientX - drag) * 0.012; cars[car].yaw += spin; drag = e.clientX; wake(); }
 });
 addEventListener("pointerdown", e => { if (stage === "garage" && plan === "garage" && !e.target.closest("a,button")) drag = e.clientX; });
 for (const end of ["pointerup", "pointercancel"]) addEventListener(end, () => drag = null);
@@ -482,7 +487,7 @@ function driveGarage(dt) {
       c.yaw += turn(c.yaw, -Math.PI / 2) * (1 - Math.exp(-9 * dt));
       c.x -= c.v * dt;
       if (c.x < -19) { c.state = "out"; c.v = 0; c.root.visible = false; }
-    } else if (drag === null) {
+    } else if (drag === null && !calm) {
       spin = near(spin, calm ? 0 : 0.35 * dt, 2.5, dt);
       c.yaw += spin;
     }
@@ -515,21 +520,48 @@ function resize() {
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
 }
-addEventListener("resize", resize);
+// Une seule image en attente. Sans focus, une interaction peut mettre à jour
+// le cadrage mais ne relance jamais l'animation en continu derrière le jeu.
+let frame = 0, last = null, ready = false, lost = false;
+function wake() {
+  if (ready && !lost && !frame && !document.hidden) frame = requestAnimationFrame(tick);
+}
+function pause() {
+  if (frame) cancelAnimationFrame(frame);
+  frame = 0;
+  last = null;
+  slow = 16;
+  drag = null;
+  hum(0);
+}
+canvas.addEventListener("webglcontextlost", () => { lost = true; pause(); }, { once: true });
+document.addEventListener("visibilitychange", () => document.hidden ? pause() : wake());
+addEventListener("blur", pause);
+addEventListener("pagehide", pause);
+addEventListener("resize", () => { if (!lost) { resize(); wake(); } });
+for (const name of ["pageshow", "scroll", "focus", "pointerdown", "voiture", "gaston", "son"])
+  addEventListener(name, wake, { passive: true });
 resize();
 
-let last = performance.now();
 function tick(ms) {
-  requestAnimationFrame(tick);
-  const dt = Math.min((ms - last) / 1000, 0.05);
-  slow = mix(slow, ms - last, 0.04);
+  frame = 0;
+  if (lost || document.hidden) { pause(); return; }
+  const active = document.hasFocus();
+  const animated = active && !calm;
+  const elapsed = last === null ? 1000 / 60 : Math.max(0, ms - last);
+  const dt = Math.min(elapsed / 1000, 0.05);
+  if (animated) slow = mix(slow, elapsed, 0.04);
   last = ms;
-  if (document.hidden) { slow = 16; hum(0); return; }
   if (slow > 30 && sharp > 0.55 && clock > 2) { sharp *= 0.8; slow = 16; resize(); }
   frameFor();
-  if (!wantedStage) { hum(0); return; }
-  clock += dt;
-  if (!stage) { enter(wantedStage); dark = 0; }
+  if (!wantedStage) { veil.style.opacity = 0; pause(); return; }
+  const shot = active && stage === "route" && (shells.length || (tank.ready > 0 && clock < tank.ready + 1.2));
+  if (animated || shot) clock += dt;
+  if (!stage || !animated) {
+    if (stage !== wantedStage) enter(wantedStage);
+    Object.assign(lens, wanted);
+    dark = 0;
+  }
   else if (wantedStage !== stage) {
     dark = calm ? 1 : Math.min(1, dark + dt * 5);
     if (dark >= 1) enter(wantedStage);
@@ -586,6 +618,8 @@ function tick(ms) {
   pop.userData.flash = near(pop.userData.flash || 0, 0, 13, dt);
   pop.intensity = (pop.userData.base || 0) + pop.userData.flash * 900;
   renderer.render(scene, camera);
+  if (animated || shot) wake();
+  else last = null;
 }
 
 // ---- Chargement : le char d'abord, le reste ensuite ----
@@ -603,8 +637,11 @@ tank.turret = find(j.scene, "Tourelle");
 tank.gun = find(j.scene, "Canon");
 tank.rest = tank.gun.position.clone();
 tank.mouth = find(j.scene, "Bouche_Canon") || tank.gun;
-document.documentElement.classList.add("pret");
-requestAnimationFrame(tick);
+if (!lost && !document.documentElement.classList.contains("sans3d")) {
+  ready = true;
+  document.documentElement.classList.add("pret");
+  wake();
+}
 
 const later = cars.map(c => load(c.file).then(g => {
   c.root.add(g.scene);
@@ -618,4 +655,8 @@ later.push(load("gaston").then(g => {
   play("Blackjack");
 }));
 // Tout est prepare d'avance pour que l'entree dans un plateau ne saccade pas.
-Promise.allSettled(later).then(() => renderer.compileAsync(scene, camera)).catch(() => {});
+Promise.allSettled(later).then(() => {
+  wake();
+  if (!lost && ready && !document.hidden && document.hasFocus() && !calm && wantedStage)
+    return renderer.compileAsync(scene, camera);
+}).catch(() => {});

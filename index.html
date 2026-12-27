@@ -244,7 +244,7 @@ html:not(.pret) :is(#son,#compte){visibility:hidden}
 </div></section>
 </main>
 <footer><p>Mod de fans gratuit et non officiel, conçu avec l'aide d'outils d'IA. Schedule I appartient à TVGS. MelonLoader est de LavaGang, S1API est de ifBars. Ni TVGS, ni les constructeurs, ni les personnes évoquées ne l'ont approuvé. Modèles 3D générés avec Meshy.</p><button class="key" id="figer" data-anime="0">Couper les animations</button></footer>
-<nav id="etapes" aria-label="Étapes d'installation"><a href="#installer"><b>1</b><span>Ouvrir</span></a><a href="#pas2"><b>2</b><span>Installer</span></a><a href="#pas3"><b>3</b><span>Lancer</span></a><a href="#pas4"><b>4</b><span>Le motel</span></a></nav>
+<nav id="etapes" aria-label="Étapes d'installation"><a href="#installer" aria-label="Étape 1 sur 4 · Ouvrir le fichier"><b>1</b><span>Ouvrir</span></a><a href="#pas2" aria-label="Étape 2 sur 4 · Installer le mod"><b>2</b><span>Installer</span></a><a href="#pas3" aria-label="Étape 3 sur 4 · Lancer le jeu"><b>3</b><span>Lancer</span></a><a href="#pas4" aria-label="Étape 4 sur 4 · Rejoindre CaseOh au motel"><b>4</b><span>Le motel</span></a></nav>
 
 <script src="lien.js"></script>
 <script>
@@ -256,7 +256,7 @@ const vers = id => { const s = document.getElementById(id); scrollTo({ top: s.of
 
 // Le lien de la version reste utilisable si le chargement de lien.js échoue.
 const direct = document.querySelector("[data-mod]").getAttribute("href");
-const url = window.MOD_URL === "https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/latest/download/Installer-CinquiemeEnveloppe-0.9.0-r2.exe" ? window.MOD_URL : direct;
+const url = direct; // Même version que le fichier et son empreinte, y compris après une nouvelle publication.
 const final = $("#telecharger .pli");
 if (url) {
   $("#etat").textContent = "Version de test solo pour Windows 64 bits et Schedule I 0.4.9f5 sur Steam.";
@@ -319,6 +319,8 @@ const etapes = [...document.querySelectorAll("#etapes a")];
 const cle = i => "ce-090-pas-" + (i + 1);
 const coche = (i, fait) => {
   etapes[i].classList.toggle("fait", fait);
+  const label = etapes[i].getAttribute("aria-label").replace(/ · terminée$/, "");
+  etapes[i].setAttribute("aria-label", label + (fait ? " · terminée" : ""));
   etapes[i].querySelector("b").textContent = fait ? "✓" : String(i + 1);
   if (i === 3) {
     $("#terminer").setAttribute("aria-pressed", String(fait));
@@ -356,6 +358,9 @@ addEventListener("scroll", () => { if (!document.documentElement.classList.conta
 // Le bouton fait defiler tout le casse ; un geste du visiteur reprend la main.
 let film = 0;
 for (const n of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(n, () => cancelAnimationFrame(film), { passive: true });
+const arreterFilm = () => cancelAnimationFrame(film);
+addEventListener("blur", arreterFilm);
+document.addEventListener("visibilitychange", () => { if (document.hidden) arreterFilm(); });
 $("#percer").onclick = () => {
   const de = scrollY, a = salle.offsetTop + salle.offsetHeight * 0.87 - innerHeight / 2, t0 = performance.now();
   const avance = t => { const k = Math.min(1, (t - t0) / 13000); scrollTo({ top: de + (a - de) * k, behavior: "instant" }); if (k < 1) film = requestAnimationFrame(avance); };
@@ -372,6 +377,7 @@ $("#avant").onclick = () => saute(-1); $("#apres").onclick = () => saute(1);
 function sans3d() {
   document.documentElement.classList.remove("pret");
   document.documentElement.classList.add("calme","sans3d");
+  window.banque?.montre(window.banque.lis());
 }
 document.getElementById("scene").addEventListener("webglcontextlost", sans3d, {once:true});
 import("./scene.js").catch(sans3d);
