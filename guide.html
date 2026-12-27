@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Guide d'installation</title>
+<title>Installer La cinquième enveloppe · Guide solo 0.9.0</title>
 <link rel="icon" type="image/svg+xml" href="img/icone.svg">
-<meta name="claude:search" content="Site d'installation du mod La cinquième enveloppe et Les Sept Larmes pour Schedule I sur Windows. On y trouve le pack complet, les étapes à cocher, les commandes et le dépannage. Grandes captures du jeu, fond vert sapin, bandes jaune pâle et rouge.">
+<meta name="description" content="Installer, mettre à jour ou retirer le mod solo La cinquième enveloppe et Les Sept Larmes pour Schedule I sur Steam et Windows.">
+<meta name="theme-color" content="#091c15">
+<link rel="preload" as="image" href="img/accueil.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -22,67 +24,133 @@ code{font:600 .92em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 nav{position:sticky;top:0;z-index:5;background:var(--deep);color:var(--paper);padding:0 max(5vw,16px)}
 nav div{max-width:1240px;margin:auto;display:flex;gap:22px;overflow-x:auto}
 nav a{flex:none;padding:14px 0;text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
-.hero{background:var(--deep) center top/cover no-repeat;display:flex;align-items:end}
-.hero .in{width:100%;color:#fff}
-.hero.band{padding-top:clamp(300px,42vw,560px);padding-bottom:36px;background-image:linear-gradient(#091c1500 45%,#091c15f2 78%),url(img/accueil.jpg)}
-.hero p{font-size:19px;margin:12px 0 22px}
+.hero{background:var(--deep);color:var(--paper);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);isolation:isolate;position:relative;align-items:center}
+.hero .mot{grid-area:1/1;padding:clamp(52px,6vw,94px) 0 clamp(52px,6vw,94px) max(5vw,calc((100vw - 1240px)/2));position:relative}
+.hero h1{font-size:clamp(44px,5.35vw,84px);max-width:14ch;text-shadow:2px 3px var(--deep)}
+.hero p{font-size:19px;margin:16px 0 22px;max-width:36ch}
+.hero .visuel{position:absolute;inset:0 0 0 39%;z-index:-1;background:linear-gradient(90deg,var(--deep),#091c1570 17%,#091c1500 48%),url(img/accueil.jpg) center 54%/cover no-repeat}
+.serie{display:flex;align-items:center;gap:12px;letter-spacing:.1em;text-transform:uppercase;font:700 16px/1.25 "Barlow Condensed",sans-serif;color:var(--sand);margin:0 0 18px}
+.serie::before{content:"";width:32px;height:2px;background:currentColor}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;border-radius:4px}
 .btn:hover{background:#8f1b11}.btn.alt{background:var(--paper);color:var(--ink)}.btn.alt:hover{background:var(--sand)}
 .btn.off{background:none;color:inherit;border:2px dashed currentColor}
 .sand{background:var(--sand)}.pine{background:var(--pine);color:var(--paper)}
-.gets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px;margin-top:28px}
-.gets>div{display:flex;flex-direction:column;gap:8px;align-items:start;border-top:3px solid var(--ink);padding-top:14px}
-.gets .btn{margin-top:auto}
-ol.steps{list-style:none;margin:30px 0 0;padding:0}
+.get{padding-block:32px;position:relative}
+.get .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;gap:24px 50px}
+.get .pkg{display:grid;gap:10px;align-content:start}
+.pkg h2{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;font-size:clamp(30px,4vw,42px)}
+.get details{border-color:#14231b55}.get details:first-child{border-top:0}
+.pkg .btn{margin-top:6px}.pkg code{font-size:.84em}
+.progress{display:flex;align-items:center;gap:15px;margin-top:22px;font-weight:600}
+.progress progress{appearance:none;border:0;flex:1;min-width:50px;height:9px;border-radius:6px;overflow:hidden;background:var(--line);accent-color:var(--pine)}
+.progress progress::-webkit-progress-bar{background:transparent}.progress progress::-webkit-progress-value{background:var(--pine)}.progress progress::-moz-progress-bar{background:var(--pine)}
+.progress button{border:0;background:transparent;color:var(--ink);font:inherit;padding:10px 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.progress button:disabled{opacity:.5;cursor:default}
+ol.steps{counter-reset:step;list-style:none;margin:12px 0 0;padding:0}
 .steps>li{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);gap:8px 24px;padding:26px 0;border-top:1px solid var(--line)}
-.steps input{width:32px;height:32px;margin:0;accent-color:var(--red)}
+.steps>li{counter-increment:step}.steps h3 label{cursor:pointer}
+.steps h3 label::before{content:counter(step,decimal-leading-zero) "  /  ";color:var(--red);font-size:.85em}
+.steps input{width:30px;height:30px;margin:0;accent-color:var(--pine);cursor:pointer}
+.steps li:has(:checked) h3 label::before{color:var(--pine)}
+.steps p,.two p,.get p{overflow-wrap:anywhere}
 .steps li>div{display:grid;gap:10px;align-content:start}
-.steps li:has(:checked) h3{text-decoration:line-through;opacity:.6}
+.steps li:has(:checked) h3{color:#47604d}
 .note{border:2px solid var(--red);padding:12px 14px}
-.cmd{background:var(--deep);color:var(--paper);padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.cmd{border-radius:6px;background:var(--deep);color:var(--paper);padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between}
 .cmd button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:4px;background:var(--sand);color:var(--ink);font:600 16px Barlow,sans-serif;cursor:pointer}
-.tree{background:var(--pine);color:var(--paper);padding:18px;font:500 15px/1.75 ui-monospace,Consolas,monospace;overflow-x:auto;white-space:pre;margin:0}
+.tree{border-radius:6px;background:var(--pine);color:var(--paper);padding:18px;font:500 15px/1.75 ui-monospace,Consolas,monospace;overflow-x:auto;white-space:pre;margin:0 0 12px}
 .tree b{color:var(--sand)}
 .shots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:28px}
 .shots figure{margin:0;grid-column:span 2}.shots figure:nth-child(-n+2){grid-column:span 3}
-.shots img{width:100%;aspect-ratio:16/9;object-fit:cover}figcaption{padding-top:8px;font-size:16px}
+.shots img{border-radius:6px;width:100%;aspect-ratio:16/9;object-fit:cover}figcaption{padding-top:8px;font-size:16px}
 .keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 44px;margin:28px 0 0}
 .keys div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #fff9e83d}.keys dt{font-weight:600}.keys dd{margin:0;text-align:right}
 details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:600;font-size:18px;padding:13px 0}details>*:not(summary){margin-bottom:14px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.two h2{margin-bottom:18px}.two p+p{margin-top:12px}.two h3{margin:26px 0 10px}.two h3:first-child{margin-top:0}
+nav a:focus-visible,.hero :focus-visible,.cmd button:focus-visible{outline-color:var(--sand)}nav div{scrollbar-width:thin}
+footer a{display:inline-block;margin-top:10px;font-weight:600}
 footer{background:var(--deep);color:var(--paper);padding:34px max(5vw,16px);font-size:15px}
-@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.steps>li{grid-template-columns:40px minmax(0,1fr)}.steps>li>div+div{grid-column:2}.shots figure:nth-child(n){grid-column:span 6}.cmd{flex-direction:column;align-items:stretch}}
+@media(max-width:760px){
+.hero{display:block;padding-top:clamp(185px,54vw,342px)}
+.hero .visuel{inset:0 0 auto;height:clamp(230px,68vw,414px);background-image:linear-gradient(0deg,var(--deep),#091c1500 55%),url(img/accueil.jpg)}
+.hero .mot{padding:0 max(5vw,16px) 34px}.hero h1{font-size:clamp(36px,10vw,58px)}.hero p{font-size:17px}
+.hero .btn{min-height:46px;padding:9px 15px}.serie{font-size:14px;margin-bottom:14px}.progress{gap:10px;font-size:15px}
+nav div{gap:18px}.get .in{grid-template-columns:minmax(0,1fr);gap:12px}.tree{font-size:13px;padding:12px}
+.two{grid-template-columns:minmax(0,1fr)}.steps>li{grid-template-columns:40px minmax(0,1fr)}.steps>li>div+div{grid-column:2}.shots figure:nth-child(n){grid-column:span 6}.cmd{flex-direction:column;align-items:stretch}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:760px){
+nav div{scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+nav a{scroll-snap-align:start}
+h1,h2,h3,.keys dt,.keys dd{overflow-wrap:anywhere}
+.steps>li{column-gap:10px}.steps input{width:36px;height:36px}
+.steps h3 label{display:flex;align-items:center;gap:8px;min-height:44px}
+.steps h3 label::before{flex:none}
+.get .btn{max-width:100%;white-space:normal}
+}
 </style>
+<noscript><style>.progress,.cmd button,#partage{display:none}</style></noscript>
 </head>
 <body>
-<nav aria-label="Sections"><div><a href="index.html">Accueil</a><a href="#fichiers">Fichiers</a><a href="index.html#installer">En 3D</a><a href="#installer">Installer</a><a href="#jeu">Le mod</a><a href="#touches">Commandes</a><a href="#aide">Aide</a></div></nav>
-
-<header class="hero band"><div class="in">
+<nav aria-label="Guide"><div>
+<a href="index.html">← Accueil</a><a href="#fichiers">Fichier</a><a href="#installer">Installation</a><a href="#gestion">Mise à jour et retrait</a><a href="#jeu">Campagnes</a><a href="#touches">Commandes</a><a href="#aide">Aide</a>
+</div></nav>
+<header class="hero">
+<div class="visuel" role="img" aria-label="Joséphine face au portail du manoir de Corvo"></div>
+<div class="mot">
+<span class="serie">Guide solo · Windows · 0.9.0</span>
 <h1>La cinquième enveloppe</h1>
-<p>Treize missions, trois fins, puis une suite en char d'assaut : Les Sept Larmes. Un mod solo en français pour Schedule I, sur Windows.</p>
-<div class="btns"><a class="btn" href="#installer">Installer le mod</a><a class="btn alt" href="index.html#installer">Voir l'installation en 3D</a></div>
-</div></header>
+<p>Quatre étapes pour rejoindre CaseOh au motel et débloquer la suite, Les Sept Larmes, après la première campagne.</p>
+<div class="btns"><a class="btn" href="#installer">Suivre les étapes</a><a class="btn alt" href="index.html#installer">Voir en 3D</a></div>
+</div>
+</header>
 
 <main>
-<section class="band sand" id="fichiers"><div class="in">
-<h2>Les deux fichiers à télécharger</h2>
-<div class="gets">
-<div><h3>Le pack 0.7.0</h3><p>Un ZIP d'environ 110 Mo. Il contient le mod, MelonLoader 0.7.3 et S1API Forked 3.3.0.</p><span id="mod"></span></div>
-<div><h3>.NET 6, version x64</h3><p>Le programme gratuit de Microsoft dont MelonLoader a besoin. S'il est déjà là, l'installateur te le dit.</p><a class="btn" href="https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.36-windows-x64-installer">Obtenir .NET 6</a></div>
+<section class="band sand get" id="fichiers"><div class="in">
+<div class="pkg">
+<h2>L'installateur 0.9.0</h2>
+<p>Prévu pour <strong>Schedule I 0.4.9f5</strong> sur Steam, branche normale IL2CPP, sous Windows 64 bits. Il contient MelonLoader 0.7.3, S1API Forked 3.3.0 et les deux campagnes.</p>
+<p><code>Installer-CinquiemeEnveloppe-0.9.0.exe</code> · 115 Mo environ</p>
+<div><a class="btn" id="mod" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.0/Installer-CinquiemeEnveloppe-0.9.0.exe">Télécharger l’installateur Windows</a></div>
 </div>
-<details style="margin-top:34px"><summary>Tu utilises déjà des mods ?</summary><p>N'extrais pas tout le pack : il remplacerait ta version de MelonLoader et de S1API. Ouvre le ZIP et copie seulement <code>Mods\CinquiemeEnveloppe.dll</code> dans ton dossier Mods.</p><p>Le mod a été essayé avec <a href="https://github.com/LavaGang/MelonLoader/releases/tag/v0.7.3">MelonLoader 0.7.3</a> et <a href="https://github.com/ifBars/S1API/releases/tag/v3.3.0">S1API Forked 3.3.0</a>.</p></details>
+<div>
+<details><summary>Comment vérifier le fichier&nbsp;?</summary>
+<p>Vérifie que le fichier vient de la <a href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/tag/v0.9.0">version 0.9.0 du projet</a>. Dans PowerShell, tape <code>Get-FileHash</code> suivi d’un espace, glisse le fichier dans la fenêtre et appuie sur Entrée. Compare la valeur SHA-256 au code ci-dessous. Si elles diffèrent, n’ouvre pas le fichier.</p>
+<div class="cmd"><code>a35cbb83ab1b100ab01a67214f79481a580f576e3d692ccb589d80c04e6eaeb3</code><button type="button" aria-label="Copier l’empreinte SHA-256">Copier</button></div>
+</details>
+<details><summary>Tu utilises déjà des mods&nbsp;?</summary>
+<p>Vérifie leurs versions avant de procéder. L’installateur garde les versions plus récentes de MelonLoader et de S1API. Il remplace les plus anciennes et en met une copie de côté. La compatibilité avec chaque autre mod reste à vérifier.</p>
+</details>
+<details id="zip"><summary>Installation manuelle avec le ZIP</summary>
+<p><a href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.0/CinquiemeEnveloppe-0.9.0-complet.zip">Télécharger le ZIP complet 0.9.0</a> · 114 Mo environ. Vérifie son empreinte SHA-256 avant de le décompresser.</p>
+<div class="cmd"><code>c4f172da058275f476a8d104aa9f16e5006100433b6b7b7a2a01fb68927926e6</code><button type="button" aria-label="Copier l’empreinte du ZIP">Copier</button></div>
+<p>Choisis une seule méthode. Pour une installation manuelle, ferme le jeu, copie tes sauvegardes et vérifie que le runtime .NET 6 x64 est installé. Sur un jeu sans mods, extrais le contenu de <code>CinquiemeEnveloppe-0.9.0-complet.zip</code> à côté de <code>Schedule I.exe</code>.</p>
+<p>Si MelonLoader et S1API compatibles sont déjà installés, garde une copie de l’ancienne DLL ailleurs et copie uniquement <code>Mods\CinquiemeEnveloppe.dll</code> dans ton dossier <code>Mods</code>. Passe ensuite à <a href="#premier-lancement">l’étape 3</a> depuis Steam.</p>
+</details>
+</div>
 </div></section>
 
 <section class="band" id="installer"><div class="in">
-<h2>Installe-le étape par étape</h2>
-<p style="margin-top:12px">Coche au fur et à mesure, ta progression reste dans ce navigateur. Il te faut Schedule I sur Steam, version 0.4.8f10, sur la branche normale du jeu.</p>
+<h2>Du fichier au motel</h2>
+<p style="margin-top:12px">Coche les étapes à mesure. <span id="partage">La liste et la visite en 3D partagent ta progression dans ce navigateur.</span></p>
+<div class="progress"><output id="compteur" for="p1 p2 p3 p4" aria-live="polite">0 sur 4</output><progress id="avance" aria-label="Étapes terminées" max="4" value="0"></progress><button type="button" id="effacer" disabled>Tout décocher</button></div>
 <ol class="steps">
-<li><input type="checkbox" id="p1" aria-labelledby="t1"><div><h3 id="t1">Copie tes sauvegardes</h3><p>Ferme le jeu. Appuie sur Windows + R, colle l'adresse, puis copie le dossier Saves sur ton bureau.</p></div><div><div class="cmd"><code>%USERPROFILE%\AppData\LocalLow\TVGS\Schedule I</code><button>Copier</button></div></div></li>
-<li><input type="checkbox" id="p2" aria-labelledby="t2"><div><h3 id="t2">Installe .NET 6</h3><p>Ouvre le fichier téléchargé et suis les boutons.</p></div><div><p class="note">Une version plus récente de .NET ne le remplace pas.</p></div></li>
-<li><input type="checkbox" id="p3" aria-labelledby="t3"><div><h3 id="t3">Ouvre le dossier du jeu</h3><p>Dans Steam, clic droit sur Schedule I, puis Gérer et Parcourir les fichiers locaux. Garde cette fenêtre ouverte.</p></div><div><p>Emplacement habituel :</p><div class="cmd"><code>C:\Program Files (x86)\Steam\steamapps\common\Schedule I</code><button>Copier</button></div></div></li>
-<li><input type="checkbox" id="p4" aria-labelledby="t4"><div><h3 id="t4">Glisse le pack dans ce dossier</h3><p>Ouvre le ZIP, sélectionne tout avec Ctrl + A, puis glisse-le à côté de Schedule I.exe. Accepte la fusion.</p><p>Vérifie que <code>version.dll</code> est bien à côté de <code>Schedule I.exe</code>, et non dans un sous-dossier.</p></div><div><pre class="tree" tabindex="0" aria-label="Dossier du jeu une fois terminé">Schedule I
+<li><input type="checkbox" id="p1"><div>
+<h3><label for="p1">Ouvre l’installateur</label></h3>
+<p>Ferme Schedule I et laisse Steam ouvert. Télécharge le fichier Windows. Une fois le fichier vérifié, ouvre-le et vérifie le chemin du jeu.</p>
+<p>Le fichier est non signé. Vérifie sa provenance et <a href="#fichiers">son empreinte</a> avant de l’ouvrir. Si elle diffère ou si Windows le bloque, arrête l’installation.</p>
+</div><div>
+<p>Si la détection échoue, clique sur <strong>Choisir le dossier du jeu</strong>. Si le chemin est incorrect, choisis <strong>Changer de dossier</strong>. Sélectionne ensuite <code>Schedule I.exe</code>.</p>
+<details><summary>Où est mon jeu&nbsp;?</summary><p>Dans Steam, fais un clic droit sur Schedule I, puis choisis <strong>Gérer</strong> et <strong>Parcourir les fichiers locaux</strong>.</p></details>
+</div></li>
+<li><input type="checkbox" id="p2"><div>
+<h3><label for="p2">Clique sur Installer</label></h3>
+<p>Le programme copie tes sauvegardes existantes dans un dossier daté sous <code>Documents\Schedule I - copies de sauvegarde</code>. Si Windows range tes Documents dans OneDrive, elles sont là. Il place ensuite le mod et les composants requis dans le dossier du jeu.</p>
+</div><div>
+<p>Si .NET 6 x64 manque, l’installateur le télécharge chez Microsoft. Windows peut demander une autorisation. Attends que le bouton <strong>Lancer Schedule I</strong> apparaisse.</p>
+<details><summary>Vérifier les fichiers installés</summary>
+<pre class="tree" tabindex="0" aria-label="Emplacements à vérifier dans le dossier du jeu">Schedule I
 ├ Schedule I.exe
 ├ <b>version.dll</b>
 ├ <b>MelonLoader</b>
@@ -92,53 +160,122 @@ footer{background:var(--deep);color:var(--paper);padding:34px max(5vw,16px);font
 ├ <b>Plugins</b>
 │  └ S1APILoader.MelonLoader.dll
 └ <b>UserLibs</b>
-   └ S1Interop.Runtime.dll</pre></div></li>
-<li><input type="checkbox" id="p5" aria-labelledby="t5"><div><h3 id="t5">Lance le jeu depuis Steam</h3><p>Reste connecté à Internet. Le premier démarrage est long, attends le menu principal.</p></div><div><p class="note">Une console noire s'ouvre avec le jeu : c'est MelonLoader, laisse-la ouverte.</p></div></li>
-<li><input type="checkbox" id="p6" aria-labelledby="t6"><div><h3 id="t6">Commence une nouvelle partie</h3><p>Choisis un emplacement libre. Termine l'accueil en ville, puis va au motel, près des premières chambres. Surveille ton téléphone.</p></div><div><p class="note">N'utilise pas ta partie principale pour ton premier essai.</p></div></li>
+   └ S1Interop.Runtime.dll</pre>
+</details></div></li>
+<li id="premier-lancement"><input type="checkbox" id="p3"><div>
+<h3><label for="p3">Clique sur Lancer Schedule I</label></h3>
+<p>Reste connecté à Internet et laisse la fenêtre noire de MelonLoader ouverte. Attends le menu principal, quitte normalement le jeu, puis <strong>relance-le une fois depuis Steam</strong>.</p>
+</div><div>
+<p class="note">Le menu est apparu après 83 secondes sur le PC d’essai. Cette première préparation peut prendre plus longtemps. Si la mémoire manque, ferme les autres programmes lourds après avoir enregistré ton travail.</p>
+</div></li>
+<li><input type="checkbox" id="p4"><div>
+<h3><label for="p4">Crée une nouvelle partie</label></h3>
+<p>Choisis un emplacement libre, termine l’accueil en ville et surveille ton téléphone. Approche-toi à pied des premières chambres du motel pour rencontrer CaseOh.</p>
+</div><div>
+<p>Garde ta partie principale à l’écart du premier essai. Les fois suivantes, lance le jeu normalement depuis Steam.</p>
+</div></li>
 </ol></div></section>
+
+<section class="band pine" id="gestion"><div class="in two">
+<div><h2>Mettre à jour</h2>
+<p>Ferme le jeu et ouvre l’installateur de la version voulue. Vérifie le dossier, puis clique sur <strong>Réinstaller ou mettre à jour</strong>. Le programme installe la version contenue dans le fichier que tu ouvres. Si le mod n’est pas dans ce dossier, le bouton s’appelle <strong>Installer</strong>.</p>
+<p>Les fichiers remplacés sont conservés sous <code>CinquiemeEnveloppe-Aide\avant-installation</code>, dans le dossier du jeu. Les copies de tes parties restent dans Documents.</p>
+</div>
+<div><h2>Retirer le mod</h2>
+<p>Termine l’activité en cours, reviens en ville à pied et quitte le jeu. Rouvre l’installateur, puis clique sur <strong>Retirer le mod</strong> et confirme avec <strong>OK</strong>.</p>
+<p>Seule la DLL de campagne est retirée. MelonLoader, S1API et tes autres mods restent en place. Reprends une partie antérieure au mod. <a href="#copies">Retrouver tes sauvegardes</a>.</p>
+</div></div></section>
 
 <section class="band sand" id="jeu"><div class="in">
 <h2>Du motel au manoir de Corvo</h2>
-<p style="margin-top:12px">Tout part d'une vente au motel : une banque à percer, des voitures à livrer, une barge pleine d'engins et un vieux militaire au casino. La suite s'ouvre après le choix final.</p>
-<div class="shots" id="shots"></div></div></section>
-
-<section class="band pine" id="touches"><div class="in"><h2>Les commandes utiles</h2><dl class="keys" id="keys"></dl></div></section>
-
+<p style="margin-top:12px">Suis la piste de cinq enveloppes, de la banque Meridian à la barge de Frankie. Après le choix final chez Sacha, cherche Gaston à la table de blackjack du casino pour commencer Les Sept Larmes.</p>
+<div class="shots" id="shots">
+<figure><img src="img/portail.jpg" alt="Le portail de Corvo, à bord de Joséphine" loading="lazy"><figcaption>Le portail de Corvo, à bord de Joséphine</figcaption></figure>
+<figure><img src="img/banque.jpg" alt="La Banque Meridian" loading="lazy"><figcaption>La Banque Meridian</figcaption></figure>
+<figure><img src="img/salon.jpg" alt="Le salon de la 9e escouade" loading="lazy"><figcaption>Le salon de la 9e escouade</figcaption></figure>
+<figure><img src="img/boss.jpg" alt="Silas Corvo devant son coffre" loading="lazy"><figcaption>Silas Corvo devant son coffre</figcaption></figure>
+<figure><img src="img/garage.jpg" alt="Clé d'or, le garage de Sacha" loading="lazy"><figcaption>Clé d'or, le garage de Sacha</figcaption></figure>
+</div></div></section>
+<section class="band pine" id="touches"><div class="in"><h2>Les commandes utiles</h2><dl class="keys" id="keys">
+<div><dt>E</dt><dd>Interagir et parler</dd></div>
+<div><dt>Retour arrière</dt><dd>Passer une scène de la campagne</dd></div>
+<div><dt>Espace</dt><dd>Avancer un dialogue des Sept Larmes</dd></div>
+<div><dt>F6 et F4</dt><dd>Ouvrir le journal et tourner les pages</dd></div>
+<div><dt>F8</dt><dd>Suivi des employés</dd></div>
+<div><dt>F7</dt><dd>Reprendre au point de contrôle pendant une épreuve</dd></div>
+<div><dt>Clic gauche</dt><dd>Tirer un obus</dd></div>
+<div><dt>Clic droit maintenu</dt><dd>Mitrailleuse du char</dd></div>
+<div><dt>F5</dt><dd>Changer la vue du char sur la route</dd></div>
+<div><dt>B</dt><dd>Acheter à la console ou sortir au volant</dd></div>
+<div><dt>N</dt><dd>Quitter le garage à pied après la bande</dd></div>
+<div><dt>R</dt><dd>Réparer et recharger à la console</dd></div>
+<div><dt>T maintenu</dt><dd>Arme de prêt à pied</dd></div>
+<div><dt>H</dt><dd>Se soigner au camp</dd></div>
+<div><dt>Espace et Ctrl gauche</dt><dd>Monter et descendre en hélicoptère</dd></div>
+</dl></div></section>
 <section class="band" id="aide"><div class="in two">
-<div><h2 style="margin-bottom:20px">Si ça bloque</h2>
-<details open><summary>Aucune console noire au lancement</summary><p>Le pack n'est pas au bon endroit : <code>version.dll</code> doit être à côté de <code>Schedule I.exe</code>. Refais l'étape 4. Un antivirus peut aussi avoir retiré ce fichier.</p></details>
-<details><summary>MelonLoader réclame .NET</summary><p>Installe la version x64 du .NET 6, puis redémarre l'ordinateur.</p></details>
-<details><summary>Le jeu s'ouvre, mais rien ne se passe au motel</summary><p>Vérifie que la DLL est directement dans Mods, et non dans un sous-dossier. Vérifie aussi S1API. La campagne démarre dans une nouvelle partie, après l'accueil en ville.</p></details>
-<details><summary>Le mod a cessé de fonctionner après une mise à jour</summary><p>Il vise la version 0.4.8f10 du jeu. Une mise à jour de Schedule I peut le briser jusqu'à l'adaptation du mod.</p></details>
-<details><summary>Où trouver le journal d'erreurs</summary><p>Dans le dossier du jeu : <code>MelonLoader\Latest.log</code>. Joins-le quand tu signales un problème.</p></details>
-<details><summary>Et en coop ?</summary><p>Joue en solo. La coop est expérimentale et n'a pas encore été testée avec deux ordinateurs.</p></details></div>
-<div><h2 style="margin-bottom:20px">Retirer le mod</h2>
-<p>Reviens en ville à pied, termine l'activité en cours et quitte normalement. Ferme le jeu, puis supprime <code>CinquiemeEnveloppe.dll</code> du dossier Mods. Pour couper aussi MelonLoader, supprime <code>version.dll</code> du dossier du jeu.</p>
-<p style="margin-top:14px">Ne sauvegarde pas une partie commencée avec le mod une fois celui-ci retiré. Reprends plutôt la copie faite à l'étape 1.</p>
-<h2 style="margin:40px 0 16px">État de la version</h2>
-<p>La 0.7.0 est une version de test. Les missions, les véhicules et les combats ont passé des contrôles automatisés dans le jeu. Une campagne complète à vitesse normale reste à jouer : attends-toi à trouver des défauts.</p></div>
+<div><h2>Si ça bloque</h2>
+<details open><summary>Le jeu est encore ouvert</summary><p>Attends la fermeture complète de Schedule I, puis clique sur <strong>Réessayer</strong>. Si Steam ne répond pas au lancement, ouvre Steam et lance le jeu depuis ta bibliothèque.</p></details>
+<details><summary>Le mod semble absent</summary><p>Cherche la ligne <code>La cinquieme enveloppe v0.9.0</code> dans <code>MelonLoader\Latest.log</code>. Vérifie que <code>version.dll</code> se trouve à côté de <code>Schedule I.exe</code> et que la DLL de campagne se trouve directement dans <code>Mods</code>. Si nécessaire, <a href="#gestion">réinstalle le mod</a>.</p></details>
+<details><summary>MelonLoader réclame .NET</summary><p>Rouvre l’installateur et clique sur <strong>Réinstaller ou mettre à jour</strong>. Il recherche le runtime .NET 6 x64 et l’installe s’il manque. Une autre version majeure peut coexister avec lui.</p></details>
+<details><summary>Le jeu a été mis à jour</summary><p>Ce mod a été essayé avec Schedule I 0.4.9f5. Si Steam a changé la version du jeu, attends la confirmation de compatibilité avant de modifier ta partie.</p></details>
+<details><summary>Je veux garder les piles normales</summary><p>Les piles ordinaires montent à 99 dans toutes les parties. Les objets uniques et les limites déjà supérieures restent inchangés. Ferme le jeu, règle <code>TailleDesPiles = 0</code> dans <code>UserData\CinquiemeEnveloppe.cfg</code> puis relance.</p></details>
+<details><summary>Peut-on jouer à deux&nbsp;?</summary><p>La 0.9.0 est prévue pour le solo. Laisse <code>CoopPrivee = false</code>. La coop étendue 0.10.0-beta.1 est en développement dans une copie distincte. Elle reste indisponible au téléchargement et doit encore être essayée sur deux PC.</p></details>
+</div>
+<div><h2 id="copies">Tes sauvegardes</h2>
+<p>Les copies datées se trouvent dans <code>Documents\Schedule I - copies de sauvegarde</code>, ou dans le dossier Documents de OneDrive si Windows l’utilise. Pour ouvrir le dossier utilisé par le jeu, appuie sur <strong>Windows + R</strong>, colle le chemin ci-dessous et valide.</p>
+<div class="cmd" style="margin-top:14px"><code>%USERPROFILE%\AppData\LocalLow\TVGS\Schedule I\Saves</code><button type="button" aria-label="Copier le chemin des sauvegardes">Copier</button></div>
+<p style="margin-top:14px">La restauration est manuelle. Ferme le jeu, conserve une copie séparée du dossier actuel et récupère uniquement la partie voulue à son emplacement d’origine. Après retrait, évite d’enregistrer une partie qui contient des objets du mod.</p>
+<h3>État de la version</h3>
+<p>La 0.9.0 est une version de test. Le lancement, plusieurs missions et des combats ont été vérifiés sur PC. Une campagne complète à vitesse normale et la compatibilité avec d’autres configurations restent à confirmer.</p></div>
 </div></section>
 </main>
-<footer><div class="in"><p>Mod de fans non officiel. Schedule I appartient à TVGS. MelonLoader est de LavaGang et S1API est de ifBars. Les captures viennent du jeu avec le mod installé.</p></div></footer>
+<footer><div class="in"><p>Mod de fans gratuit et non officiel. Schedule I appartient à TVGS. MelonLoader est de LavaGang et S1API de ifBars. Les captures proviennent du jeu avec le mod installé.</p><a href="index.html">Retour à l’accueil</a></div></footer>
 
 <script src="lien.js"></script>
 <script>
 {
-const MOD_URL = window.MOD_URL || "";
-document.getElementById("mod").innerHTML = MOD_URL ? `<a class="btn" href="${MOD_URL}">Télécharger le pack</a>` : `<span class="btn off">Le pack final arrive bientôt</span>`;
-const shots = [["portail","Le portail de Corvo, à bord de Joséphine"],["banque","La Banque Meridian"],["salon","Le salon de la 9e escouade"],["boss","Silas Corvo devant son coffre"],["garage","Clé d'or, le garage de Sacha"]];
-document.getElementById("shots").innerHTML = shots.map(([f,t]) => `<figure><img loading="lazy" src="img/${f}.jpg" alt="${t}"><figcaption>${t}</figcaption></figure>`).join("");
-const keys = [["E","Interagir et parler"],["Espace","Avancer un dialogue"],["F6","Journal de la 9e escouade"],["F8","Suivi des employés"],["Clic gauche","Canon du char"],["Clic droit","Mitrailleuse du char"],["F5","Changer la vue du char"],["B","Acheter le char, puis sortir du garage"],["R","Réparer et recharger au garage"],["T","Arme de prêt à pied"],["H","Se soigner au camp"],["F7","Reprendre au dernier point"],["Espace et Ctrl gauche","Monter et descendre en hélicoptère"]];
-document.getElementById("keys").innerHTML = keys.map(([k,t]) => `<div><dt>${k}</dt><dd>${t}</dd></div>`).join("");
+const mod = document.getElementById("mod");
+// Le lien de la version reste utilisable si le chargement de lien.js échoue.
+const direct = mod.getAttribute("href");
+const url = window.MOD_URL === "https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/latest/download/Installer-CinquiemeEnveloppe-0.9.0.exe" ? window.MOD_URL : direct;
+if (url) {
+  mod.href = url;
+  mod.removeAttribute("aria-disabled");
+  mod.classList.remove("off");
+  mod.textContent = "Télécharger l’installateur Windows";
+} else {
+  mod.textContent = "Téléchargement en attente de validation";
+}
 for (const b of document.querySelectorAll(".cmd button")) b.onclick = async () => {
   try { await navigator.clipboard.writeText(b.previousElementSibling.textContent); b.textContent = "Copié"; }
-  catch { getSelection().selectAllChildren(b.previousElementSibling); b.textContent = "Ctrl + C"; }
+  catch { window.getSelection()?.selectAllChildren(b.previousElementSibling); b.textContent = "Texte sélectionné"; }
   setTimeout(() => b.textContent = "Copier", 2000);
 };
-for (const c of document.querySelectorAll(".steps input")) {
-  try { c.checked = localStorage.getItem("c5-" + c.id) === "1"; } catch {}
-  c.onchange = () => { try { localStorage.setItem("c5-" + c.id, c.checked ? "1" : "0"); } catch {} };
+const steps = [...document.querySelectorAll(".steps input")];
+const reset = document.getElementById("effacer");
+const key = i => "ce-090-pas-" + (i + 1);
+function refresh() {
+  const count = steps.filter(c => c.checked).length;
+  document.getElementById("compteur").textContent = count + " sur " + steps.length;
+  document.getElementById("avance").value = count;
+  reset.disabled = !count;
 }
+function read() {
+  steps.forEach((c,i) => { try { c.checked = localStorage.getItem(key(i)) === "1"; } catch {} });
+  refresh();
+}
+steps.forEach((c,i) => c.addEventListener("change", () => {
+  try { localStorage.setItem(key(i), c.checked ? "1" : "0"); } catch {}
+  refresh();
+}));
+reset.addEventListener("click", () => {
+  steps.forEach((c,i) => { c.checked = false; try { localStorage.removeItem(key(i)); } catch {} });
+  refresh();
+});
+read();
+window.addEventListener("storage", read);
+window.addEventListener("pageshow", read);
 }
 </script>
 </body>

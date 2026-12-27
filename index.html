@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="fr-CA" class="calme">
+<html lang="fr-CA" class="calme sans3d">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>La cinquième enveloppe</title>
-<meta name="claude:search" content="Site 3D du mod La cinquième enveloppe et Les Sept Larmes pour Schedule I. Un char roule sur une route forestière au coucher du soleil et tire sur cinq enveloppes. En défilant, une foreuse perce le coffre de la Banque Meridian et on entre dedans. On y voit aussi le garage Clé d'or, Gaston au casino, des captures du jeu, le bouton Télécharger et l'installation racontée en quatre scènes 3D.">
-<meta name="description" content="Treize missions, trois fins et un char d'assaut. Mod gratuit en français pour Schedule I.">
+<title>La cinquième enveloppe et Les Sept Larmes · Schedule I · Solo 0.9.0</title>
+<meta name="description" content="Treize missions, trois fins et Les Sept Larmes. Un mod solo gratuit en français pour Schedule I sur Steam et Windows.">
 <meta property="og:title" content="La cinquième enveloppe + Les Sept Larmes">
-<meta property="og:description" content="Treize missions, trois fins et un char d'assaut. Mod gratuit en français pour Schedule I.">
+<meta property="og:description" content="Treize missions, trois fins et Les Sept Larmes. Un mod solo gratuit en français pour Schedule I sur Steam et Windows.">
 <meta property="og:image" content="https://dmkilleryt.github.io/la-cinquieme-enveloppe/img/accueil.jpg">
 <meta property="og:url" content="https://dmkilleryt.github.io/la-cinquieme-enveloppe/">
 <meta property="og:type" content="website">
@@ -20,6 +19,7 @@
 <script>
 // Les animations suivent le reglage de l'appareil, sauf si le visiteur choisit autrement ici (bouton, ou ?anime=1 dans l'adresse).
 {
+  document.documentElement.classList.remove("sans3d");
   const lu = new URLSearchParams(location.search).get("anime");
   let choix = lu;
   try { if (lu) localStorage.setItem("c5-anime", lu); else choix = localStorage.getItem("c5-anime"); } catch {}
@@ -111,28 +111,51 @@ footer{position:relative;z-index:1;background:var(--deep);padding:34px max(6vw,1
 h1{font-size:min(50px,12.4vw)}#accueil .mot,.droite .mot,#banque .mot,.pas .mot{margin:0;max-width:none}blockquote{min-height:4.8em}
 #banque{min-height:520svh}#banque .mot{align-content:end}.acte{align-self:end;gap:12px}.butin{gap:12px}dt{font-size:22px}dd{font-size:16px;line-height:1.35;margin-top:2px}
 .ruban{padding-inline:9vw;gap:16px}.ruban figure{width:82vw}
-.pas{min-height:150svh}.pas .mot{gap:12px;min-height:100svh;padding-bottom:92px}.pas h2{font-size:36px}.pas p{font-size:16.5px;line-height:1.45}#etapes a{padding:10px 14px}#etapes span{display:none}#etapes a[aria-current] span{display:inline}}
+.vue.pas{min-height:150svh;padding-top:0}.pas .mot{gap:12px;min-height:100svh;padding-bottom:92px}.pas h2{font-size:36px}.pas p{font-size:16.5px;line-height:1.45}#etapes a{padding:10px 14px}#etapes span{display:none}#etapes a[aria-current] span{display:inline}}
 @media(hover:none){#accueil .pli:not(.attend) s{transform:rotateX(180deg);z-index:-4;filter:brightness(.62)}#accueil .pli i{transform:translateY(-37%)}}
 @media(max-height:680px) and (min-width:761px){.pli,#telecharger .pli{--l:310px}#telecharger h2{font-size:46px}h1{font-size:clamp(50px,7vw,84px)}.pas .mot{gap:12px;padding:64px 0 70px}.pas h2{font-size:38px}.pas p{font-size:16px;line-height:1.45}.butin{gap:12px}}
 .calme{scroll-behavior:auto}.calme :is(#scene,.btn,.pli,.pli i,.pli s,#etapes,.acte,.butin div){transition:none}.calme #banque{min-height:120svh}.calme #banque .mot{position:relative}.calme .acte{grid-area:auto;opacity:1;transform:none;pointer-events:auto}.calme .butin div{opacity:1;transform:none}.calme .acte+.acte{margin-top:28px}.calme :is(#forage,#percer){display:none}
+#haut #guide{display:block}.pas strong{color:var(--sand)}
+#telecharger .rang{justify-content:center}
+@media(max-width:760px){#haut{gap:14px}#haut .btn{padding:10px 15px;font-size:16px;max-width:54vw}#haut #guide{font-size:16px}#son{margin:0 0 0 auto}#accueil .mot{padding-top:70px}#telecharger .rang{gap:0 18px}#etapes a{padding:10px 12px}}
+@media(max-height:560px){.vue .mot{padding-top:80px}.pas .mot{padding-bottom:96px}}
+html:not(.pret) :is(#son,#compte){visibility:hidden}
+.sans3d :is(#scene,#voile,#son,#compte,#animer,#figer){display:none}
+.sans3d #haut .btn{margin-left:auto}
+.sans3d #garage{cursor:auto}
+.sans3d :is(.vue,#banque,#accueil){min-height:auto;padding-block:96px 56px}
+.sans3d :is(.vue,#banque) .mot{position:relative;min-height:auto;padding-block:0}
+.sans3d .vue{background:linear-gradient(90deg,#091c15e8,#091c1599),var(--fond,url(img/decor.jpg)) center/cover no-repeat}
+.sans3d #banque{--fond:url(img/banque.jpg)}.sans3d #garage{--fond:url(img/garage.jpg)}
+.sans3d #josephine{--fond:url(img/josephine.jpg)}.sans3d #telecharger{--fond:url(img/accueil.jpg)}
+.sans3d .pas{padding-bottom:105px}
+@media(max-width:760px){
+  h1,h2,h3{overflow-wrap:anywhere}
+  #etapes{padding-inline:8px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+  #etapes a{min-width:44px;justify-content:center}
+  .vue.pas .mot{padding-block:90px calc(88px + env(safe-area-inset-bottom))}.pas .mot::before{background:linear-gradient(#0b241900 27%,#0b2419e6 47%)}
+  .sans3d .vue.pas .mot{padding-block:0}
+}
+@media(max-width:355px){#etapes a{padding-inline:8px}#etapes span{font-size:15px}}
 </style>
+<noscript><style>#parler,#avant,#apres,#terminer,#etapes{display:none}</style></noscript>
 </head>
 <body>
 <div id="fond"></div><canvas id="scene" aria-hidden="true"></canvas><div id="voile"></div>
-<nav id="haut" aria-label="Principale"><a href="#banque">Le coffre</a><a href="#captures">Captures</a><a href="#installer">Installer</a><button id="son" aria-pressed="false" aria-label="Son" title="Son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="onde" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="muet" d="m17 9.5 5 5m0-5-5 5"/></svg></button><a class="btn" data-mod>Télécharger</a></nav>
+<nav id="haut" aria-label="Principale"><a href="#banque">Le coffre</a><a href="#captures">Captures</a><a href="#installer">Installer</a><a id="guide" href="guide.html">Guide</a><button id="son" aria-pressed="false" aria-label="Son" title="Son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="onde" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="muet" d="m17 9.5 5 5m0-5-5 5"/></svg></button><a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.0/Installer-CinquiemeEnveloppe-0.9.0.exe" data-mod>Télécharger</a></nav>
 
 <main>
 <section class="vue" data-plan="accueil" id="accueil"><div class="mot">
 <h1>La cinquième enveloppe</h1>
-<p>Treize missions, trois fins et un char d'assaut. Un mod en français pour Schedule I.</p>
-<a class="pli" data-mod><i aria-hidden="true">Gratuit</i><s aria-hidden="true"></s><b>Télécharger</b></a>
+<p>Treize missions, trois fins et une suite au casino, Les Sept Larmes. Un mod solo en français pour Schedule I.</p>
+<a class="pli" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.0/Installer-CinquiemeEnveloppe-0.9.0.exe" data-mod><i aria-hidden="true">Gratuit</i><s aria-hidden="true"></s><b>Télécharger</b></a>
 <p class="compte" id="compte" aria-live="polite"></p>
 <div class="rang" id="animer"><p>Ton appareil coupe les animations.</p><button class="key" data-anime="1">Les activer</button></div>
 </div></section>
 
 <section class="vue droite" data-plan="josephine" id="josephine"><div class="mot">
 <h2>Joséphine</h2>
-<p>Vingt obus et une mitrailleuse. Elle dort sous le manoir jusqu'à ce que tu trouves la clé.</p>
+<p>Gaston garde la clé du garage sous le manoir. Tu peux acheter son char après cinq défis ou poursuivre à pied.</p>
 <p class="prix">5 000 000 $</p>
 </div></section>
 
@@ -143,14 +166,14 @@ h1{font-size:min(50px,12.4vw)}#accueil .mot,.droite .mot,#banque .mot,.pas .mot{
 <button class="btn sable" id="percer">Percer le coffre</button>
 </div>
 <div class="acte" id="forage">
-<h3 id="etape">Étape 1 : la plaque</h3>
+<h3 id="etape">Étape 1 · la plaque</h3>
 <div class="jauge"><i id="mords"></i></div>
 <p id="alerte">La perceuse part. L'alarme aussi.</p>
 </div>
 <div class="acte">
 <h2>T'es dedans</h2>
 <dl class="butin">
-<div><dt>Un sac, 20 000 $</dt><dd>Pour toute l'équipe, une seule fois.</dd></div>
+<div><dt>Un sac, 20 000 $</dt><dd>Un seul versement à la livraison du sac.</dd></div>
 <div><dt>Cinq enveloppes</dt><dd>Quatre ont un matricule de police. CaseOh veut lire la dernière.</dd></div>
 <div><dt>La police t'attend</dt><dd>Sème-la, puis rapporte le sac au motel.</dd></div>
 <div><dt>Si tu te fais prendre</dt><dd>Zéro dollar, et sept jours avant de réessayer.</dd></div>
@@ -160,7 +183,7 @@ h1{font-size:min(50px,12.4vw)}#accueil .mot,.droite .mot,#banque .mot,.pas .mot{
 
 <section class="vue" data-plan="garage" id="garage"><div class="mot">
 <h2 id="cnom">Porsche 911 GT3 RS</h2>
-<p id="ctexte"></p><p class="prix" id="cprix"></p>
+<p id="ctexte">Débloquée à la mission 13. Sacha la livre sur le parvis.</p><p class="prix" id="cprix">1 650 000 $</p>
 <div class="rang" id="choix" role="group" aria-label="Choisir un véhicule"></div>
 </div></section>
 
@@ -171,47 +194,57 @@ h1{font-size:min(50px,12.4vw)}#accueil .mot,.droite .mot,#banque .mot,.pas .mot{
 </div></section>
 
 <section class="plein" data-plan="" id="captures">
-<div class="bord"><h2>Dans le jeu</h2></div>
-<div class="ruban" id="ruban" tabindex="0" aria-label="Captures du jeu"></div>
+<div class="bord"><h2>Dans le jeu</h2>
+<p style="margin-top:16px;max-width:65ch">Dix armes chez Frankie, sept véhicules chez Sacha et une piste à suivre jusqu’au casino. Les Sept Larmes commence après ton choix final au garage.</p></div>
+<div class="ruban" id="ruban" tabindex="0" aria-label="Captures du jeu">
+<figure><img src="img/portail.jpg" alt="Le portail de Corvo" loading="lazy"><figcaption>Le portail de Corvo</figcaption></figure>
+<figure><img src="img/banque.jpg" alt="La Banque Meridian" loading="lazy"><figcaption>La Banque Meridian</figcaption></figure>
+<figure><img src="img/braquage.jpg" alt="Le coffre, avec l'escouade en route" loading="lazy"><figcaption>Le coffre, avec l'escouade en route</figcaption></figure>
+<figure><img src="img/garage.jpg" alt="Clé d'or, chez Sacha" loading="lazy"><figcaption>Clé d'or, chez Sacha</figcaption></figure>
+<figure><img src="img/josephine.jpg" alt="Le garage sous le manoir" loading="lazy"><figcaption>Le garage sous le manoir</figcaption></figure>
+<figure><img src="img/boutique.jpg" alt="La boutique de Frankie" loading="lazy"><figcaption>La boutique de Frankie</figcaption></figure>
+<figure><img src="img/salon.jpg" alt="Le salon de la 9e escouade" loading="lazy"><figcaption>Le salon de la 9e escouade</figcaption></figure>
+<figure><img src="img/boss.jpg" alt="Silas Corvo" loading="lazy"><figcaption>Silas Corvo</figcaption></figure>
+</div>
 <div class="bord rang"><button class="key" id="avant">Précédente</button><button class="key" id="apres">Suivante</button></div>
 </section>
 
 <section class="vue" data-plan="telecharger" id="telecharger"><div class="mot">
-<h2>Joséphine t'attend</h2>
-<a class="pli" data-mod><i aria-hidden="true">Gratuit</i><s aria-hidden="true"></s><b>Télécharger</b></a>
-<p id="etat" aria-live="polite">Pour Schedule I 0.4.8f10 sur Windows, environ 110 Mo. MelonLoader et S1API sont déjà dedans.</p>
-<a class="key" href="#installer">Voir l'installation en 4 étapes</a>
+<h2>Joséphine t’attend</h2>
+<a class="pli" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.0/Installer-CinquiemeEnveloppe-0.9.0.exe" data-mod><i aria-hidden="true">Windows · 115 Mo</i><s aria-hidden="true"></s><b>Télécharger</b></a>
+<p id="etat" aria-live="polite">Version de test solo pour Windows 64 bits et Schedule I 0.4.9f5 sur Steam.</p>
+<div class="rang"><a class="key" href="#installer">Installation en 4 étapes</a><a class="key" href="guide.html#gestion">Mise à jour et retrait</a></div>
 </div></section>
 
 <section class="vue pas" data-plan="pas1" id="installer"><div class="mot">
-<h2>Copie tes sauvegardes</h2>
-<p>C'est une version de test, alors garde une copie. Ferme le jeu, appuie sur Windows + R, colle cette adresse, puis copie le dossier Saves sur ton bureau.</p>
-<div class="cmd"><code>%USERPROFILE%\AppData\LocalLow\TVGS\Schedule I</code><button class="key" id="copier">Copier</button></div>
-<button class="btn sable" data-suite="pas2">C'est fait, la suite</button>
+<h2>Ouvre l’installateur</h2>
+<p>Ferme le jeu, puis ouvre le fichier téléchargé. Vérifie le dossier qu’il a trouvé. S’il se trompe, choisis toi-même <code>Schedule I.exe</code>.</p>
+<p>Le fichier Windows est non signé. Avant de l’ouvrir, <a href="guide.html#fichiers">vérifie son empreinte</a>. Si elle diffère ou si Windows bloque le fichier, arrête l’installation.</p>
+<div class="rang"><a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.0/Installer-CinquiemeEnveloppe-0.9.0.exe" data-mod>Télécharger</a><a class="btn sable" href="#pas2" data-suite="pas2">C’est fait, la suite</a></div>
 </div></section>
 
 <section class="vue pas droite" data-plan="pas2" id="pas2"><div class="mot">
-<h2>Installe .NET 6</h2>
-<p>C'est gratuit, ça vient de Microsoft et le mod en a besoin pour démarrer. Ouvre le fichier et suis les boutons. Une version plus récente ne le remplace pas.</p>
-<div class="rang"><a class="btn" href="https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.36-windows-x64-installer">Obtenir .NET 6</a><button class="btn sable" data-suite="pas3">C'est fait, la suite</button></div>
+<h2>Clique sur Installer</h2>
+<p>Il met d’abord une copie de tes sauvegardes dans ton dossier Documents, puis il place MelonLoader, S1API et les deux campagnes au bon endroit.</p>
+<p>Si .NET 6 x64 manque, il le télécharge chez Microsoft. Windows peut demander une autorisation.</p>
+<a class="btn sable" href="#pas3" data-suite="pas3">C’est fait, la suite</a>
 </div></section>
 
 <section class="vue pas" data-plan="pas3" id="pas3"><div class="mot">
-<h2>Glisse le pack dans le jeu</h2>
-<p>Dans Steam, clic droit sur Schedule I, puis Gérer et Parcourir les fichiers locaux. Ouvre le ZIP, sélectionne tout et glisse-le dans ce dossier, à côté de Schedule I.exe. Accepte la fusion.</p>
-<p>Tu as déjà des mods ? Prends seulement CinquiemeEnveloppe.dll, dans le dossier Mods du ZIP.</p>
-<div class="rang"><a class="btn" data-mod>Télécharger</a><button class="btn sable" data-suite="pas4">C'est fait, la suite</button></div>
+<h2>Lance le jeu</h2>
+<p>Clique sur <strong>Lancer Schedule I</strong>. Reste connecté à Internet et laisse la fenêtre noire de MelonLoader ouverte. La première préparation peut prendre plusieurs minutes.</p>
+<p>Attends le menu principal, quitte normalement le jeu et <strong>relance-le une fois depuis Steam</strong>.</p>
+<a class="btn sable" href="#pas4" data-suite="pas4">C’est fait, la suite</a>
 </div></section>
 
 <section class="vue pas droite" data-plan="pas4" id="pas4"><div class="mot">
 <h2>Va au motel</h2>
-<p>Lance le jeu depuis Steam. Le premier démarrage est long et une console noire s'ouvre : laisse-la ouverte.</p>
-<p>Crée une nouvelle partie, termine l'accueil en ville, puis approche-toi des premières chambres du motel. Surveille ton téléphone.</p>
-<a class="key" href="guide.html">Commandes et dépannage</a>
+<p>Crée une nouvelle partie dans un emplacement libre. Termine l’accueil en ville, surveille ton téléphone, puis approche-toi à pied des premières chambres du motel pour rencontrer CaseOh.</p>
+<div class="rang"><button class="btn sable" id="terminer" aria-pressed="false">J’ai rejoint CaseOh</button><a class="key" href="guide.html#touches">Commandes et aide</a></div>
 </div></section>
 </main>
 <footer><p>Mod de fans gratuit et non officiel, conçu avec l'aide d'outils d'IA. Schedule I appartient à TVGS. MelonLoader est de LavaGang, S1API est de ifBars. Ni TVGS, ni les constructeurs, ni les personnes évoquées ne l'ont approuvé. Modèles 3D générés avec Meshy.</p><button class="key" id="figer" data-anime="0">Couper les animations</button></footer>
-<nav id="etapes" aria-label="Étapes d'installation"><a href="#installer"><b>1</b><span>Sauvegardes</span></a><a href="#pas2"><b>2</b><span>.NET 6</span></a><a href="#pas3"><b>3</b><span>Le pack</span></a><a href="#pas4"><b>4</b><span>Le motel</span></a></nav>
+<nav id="etapes" aria-label="Étapes d'installation"><a href="#installer"><b>1</b><span>Ouvrir</span></a><a href="#pas2"><b>2</b><span>Installer</span></a><a href="#pas3"><b>3</b><span>Lancer</span></a><a href="#pas4"><b>4</b><span>Le motel</span></a></nav>
 
 <script src="lien.js"></script>
 <script>
@@ -221,20 +254,24 @@ const $ = s => document.querySelector(s), tell = (n, d) => dispatchEvent(new Cus
 // On arrive au milieu de la section, la ou la camera est posee.
 const vers = id => { const s = document.getElementById(id); scrollTo({ top: s.offsetTop + Math.max(0, (s.offsetHeight - innerHeight) / 2), behavior: calme ? "auto" : "smooth" }); };
 
-const url = window.MOD_URL || "", final = $("#telecharger .pli");
-for (const b of document.querySelectorAll("[data-mod]")) {
-  if (url) { b.href = url; b.setAttribute("download", ""); } else b.href = "#telecharger";
-  b.addEventListener("click", () => {
-    tell("feu");
-    if (!url) return;
-    $("#etat").textContent = "Le téléchargement est parti. Voici comment l'installer.";
-    if (!b.closest(".pas")) setTimeout(vers, 1600, "installer");
-  });
-}
-if (!url) {
-  final.classList.add("attend"); final.removeAttribute("href"); final.setAttribute("aria-disabled", "true");
-  final.querySelector("b").textContent = "Bientôt prêt";
-  $("#etat").textContent = "Le pack passe ses derniers tests dans le jeu. Il sera ici dès qu'il est prêt.";
+// Le lien de la version reste utilisable si le chargement de lien.js échoue.
+const direct = document.querySelector("[data-mod]").getAttribute("href");
+const url = window.MOD_URL === "https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/latest/download/Installer-CinquiemeEnveloppe-0.9.0.exe" ? window.MOD_URL : direct;
+const final = $("#telecharger .pli");
+if (url) {
+  $("#etat").textContent = "Version de test solo pour Windows 64 bits et Schedule I 0.4.9f5 sur Steam.";
+  for (const b of document.querySelectorAll("[data-mod]")) {
+    b.href = url;
+    b.classList.remove("attend");
+    b.removeAttribute("aria-disabled");
+    b.setAttribute("aria-label","Télécharger l’installateur Windows 0.9.0");
+    (b.querySelector("b") || b).textContent = "Télécharger";
+    b.addEventListener("click", () => {
+      tell("feu");
+      $("#etat").textContent = "Une fois le téléchargement terminé, ouvre le fichier sur ton PC.";
+      if (!b.closest(".pas")) setTimeout(vers, 1600, "installer");
+    });
+  }
 }
 
 // L'enveloppe de l'accueil s'ouvre une fois apres la plongee de la camera, celle de la fin quand on arrive.
@@ -267,9 +304,7 @@ const mots = ["T’es dans ma lumière.", "Trois mains d’affilée. Cinquante m
 let mot = 0;
 $("#parler").onclick = () => { $("#replique").textContent = `« ${mots[mot++ % mots.length]} »`; tell("gaston"); };
 
-const vues = [["portail", "Le portail de Corvo"], ["banque", "La Banque Meridian"], ["braquage", "Le coffre, avec l'escouade en route"], ["garage", "Clé d'or, chez Sacha"], ["josephine", "Le garage sous le manoir"], ["boutique", "La boutique de Frankie"], ["salon", "Le salon de la 9e escouade"], ["boss", "Silas Corvo"]];
 const ruban = $("#ruban");
-ruban.innerHTML = vues.map(([f, t]) => `<figure><img src="img/${f}.jpg" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join("");
 // La section au milieu de l'ecran allume son lien, et la barre des etapes pendant l'installation.
 const liens = [...document.querySelectorAll('nav a[href^="#"]:not(.btn)')], pas = ["installer", "pas2", "pas3", "pas4"];
 let ici = "";
@@ -281,11 +316,24 @@ const vu = new IntersectionObserver(l => {
 }, { rootMargin: "-50% 0px -50% 0px" });
 document.querySelectorAll("section[id]").forEach(s => vu.observe(s));
 const etapes = [...document.querySelectorAll("#etapes a")];
-const coche = i => { etapes[i].classList.add("fait"); etapes[i].querySelector("b").textContent = "✓"; };
-etapes.forEach((_, i) => { try { if (localStorage.getItem("c5-pas" + i)) coche(i); } catch {} });
-for (const b of document.querySelectorAll("[data-suite]")) b.onclick = () => { const i = pas.indexOf(b.dataset.suite) - 1; coche(i); try { localStorage.setItem("c5-pas" + i, "1"); } catch {} vers(b.dataset.suite); };
+const cle = i => "ce-090-pas-" + (i + 1);
+const coche = (i, fait) => {
+  etapes[i].classList.toggle("fait", fait);
+  etapes[i].querySelector("b").textContent = fait ? "✓" : String(i + 1);
+  if (i === 3) {
+    $("#terminer").setAttribute("aria-pressed", String(fait));
+    $("#terminer").textContent = fait ? "✓ CaseOh rejoint" : "J’ai rejoint CaseOh";
+  }
+};
+const lireEtapes = () => etapes.forEach((_,i) => { try { coche(i, localStorage.getItem(cle(i)) === "1"); } catch {} });
+const noter = (i, fait) => { coche(i, fait); try { localStorage.setItem(cle(i), fait ? "1" : "0"); } catch {} };
+lireEtapes();
+addEventListener("storage", lireEtapes);
+addEventListener("pageshow", lireEtapes);
+for (const b of document.querySelectorAll("[data-suite]")) b.onclick = e => { e.preventDefault(); noter(pas.indexOf(b.dataset.suite) - 1, true); vers(b.dataset.suite); };
+$("#terminer").onclick = () => noter(3, !etapes[3].classList.contains("fait"));
 document.addEventListener("click", e => { const a = e.target.closest('a[href="#installer"],a[href="#telecharger"],#etapes a'); if (a) { e.preventDefault(); vers(a.hash.slice(1)); } });
-$("#copier").onclick = async e => { const b = e.currentTarget, c = b.previousElementSibling; try { await navigator.clipboard.writeText(c.textContent); b.textContent = "Copié"; } catch { getSelection().selectAllChildren(c); b.textContent = "Ctrl + C"; } setTimeout(() => b.textContent = "Copier", 2000); };
+
 
 // Le coffre suit le defilement : u va de 0 a 1 pendant que la section passe. coffre.js lit la meme valeur.
 const salle = $("#banque"), actes = [...salle.querySelectorAll(".acte")], lignes = [...salle.querySelectorAll(".butin div")], forage = [0.2, 0.48];
@@ -299,7 +347,7 @@ window.banque = {
     const acte = u < 0.17 ? 0 : u < 0.52 ? 1 : u < 0.655 ? 1.5 : 2, part = Math.min(1, Math.max(0, (u - forage[0]) / (forage[1] - forage[0]))), etage = Math.min(2, Math.floor(part * 3)), n = lignes.filter((_, i) => u >= 0.69 + i * 0.045).length;
     if (acte !== vuActe) { vuActe = acte; actes.forEach((a, i) => { a.classList.toggle("on", i === acte); a.classList.toggle("passe", i < acte); }); $("#percer").tabIndex = acte ? -1 : 0; }
     if (acte === 1) $("#mords").style.transform = `scaleX(${part})`;
-    if (etage !== vuEtage) { vuEtage = etage; $("#etape").textContent = `Étape ${etage + 1} : ${etages[etage][0]}`; $("#alerte").textContent = etages[etage][1]; }
+    if (etage !== vuEtage) { vuEtage = etage; $("#etape").textContent = `Étape ${etage + 1} · ${etages[etage][0]}`; $("#alerte").textContent = etages[etage][1]; }
     if (n !== vuLignes) { vuLignes = n; lignes.forEach((l, i) => l.classList.toggle("on", i < n)); }
   }
 };
@@ -316,10 +364,17 @@ $("#percer").onclick = () => {
 
 const plie = () => { if (calme) return; const m = innerWidth / 2; for (const f of ruban.children) { const b = f.offsetLeft - ruban.scrollLeft + f.offsetWidth / 2, d = Math.max(-1.4, Math.min(1.4, (b - m) / innerWidth * 1.5)); f.style.transform = `translateZ(${-Math.abs(d) * 260}px) rotateY(${-d * 38}deg)`; } };
 ruban.addEventListener("scroll", plie, { passive: true }); addEventListener("resize", plie); plie();
-const saute = n => ruban.scrollBy({ left: n * (ruban.children[0].offsetWidth + 26), behavior: calme ? "auto" : "smooth" });
+const saute = n => ruban.scrollBy({ left: n * (ruban.children[1].offsetLeft - ruban.children[0].offsetLeft), behavior: calme ? "auto" : "smooth" });
 $("#avant").onclick = () => saute(-1); $("#apres").onclick = () => saute(1);
 }
 </script>
-<script type="module">import("./scene.js").catch(e => console.error("Decor 3D indisponible", e));</script>
+<script type="module">
+function sans3d() {
+  document.documentElement.classList.remove("pret");
+  document.documentElement.classList.add("calme","sans3d");
+}
+document.getElementById("scene").addEventListener("webglcontextlost", sans3d, {once:true});
+import("./scene.js").catch(sans3d);
+</script>
 </body>
 </html>
