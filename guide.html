@@ -89,12 +89,93 @@ h1,h2,h3,.keys dt,.keys dd{overflow-wrap:anywhere}
 .steps h3 label::before{flex:none}
 .get .btn{max-width:100%;white-space:normal}
 }
+
+/* Le guide garde les couleurs et les titres de la campagne. */
+.info-win{font-size:16px;font-weight:600;text-underline-offset:4px}
+.safe .in{display:grid;grid-template-columns:minmax(0, .88fr) minmax(0,1.12fr);gap:clamp(22px,5vw,84px)}
+.safe h2{font-size:clamp(32px,3.4vw,53px);max-width:14ch;margin:0 0 20px}
+.safe .serie{margin-bottom:16px}
+.safe p,.safe summary,.steps li,.steps li>div,.cmd code{min-width:0;overflow-wrap:anywhere}
+.safe details{border-top:1px solid #f5dfa04d;padding:7px 0}
+.safe summary{display:flex;align-items:center;gap:13px;line-height:1.25;list-style:none;font-size:clamp(18px,1.7vw,24px);min-height:56px}
+.safe summary::-webkit-details-marker{display:none}
+.safe summary b{flex:none;white-space:nowrap;font:700 17px 'Barlow Condensed',sans-serif;color:var(--sand)}
+.safe summary:after{flex:none;content:'+';margin-left:auto;color:var(--sand);font-size:24px}
+.safe details[open] summary:after{content:'−'}
+.safe details p{max-width:57ch}
+.safe a{color:var(--sand);text-underline-offset:4px}
+.safe :focus-visible{outline-color:var(--sand)}
+.safe .pause{border-left:3px solid var(--sand);margin-top:20px;padding-left:16px}
+.safe .pause strong{color:var(--sand)}
+#controle{margin-top:12px}
+#controle[hidden]{display:none}
+#controle label{display:inline-flex;position:relative;align-items:center;padding:10px 14px;min-height:44px;border:2px solid var(--ink);border-radius:5px;font-weight:600;gap:9px;cursor:pointer;overflow:hidden}
+#controle input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+#controle label:is(:hover,:focus-within){background:var(--paper)}
+#controle label:focus-within{outline:3px solid var(--red);outline-offset:3px}
+#controle output{display:block;font-weight:600;max-width:53ch}
+#controle output:not(:empty){margin-top:10px;padding:10px 14px;border-left:4px solid;background:var(--paper)}
+#controle output[data-result="ok"]{color:#165b31}
+#controle output[data-result="stop"]{color:#962318}
+#controle p{font-size:15px;margin-top:7px}
+.pic{margin:0;min-width:0}
+.pic a{position:relative;display:block;background:var(--deep);border-radius:9px;overflow:hidden;box-shadow:0 6px 20px #071a1321;border:1px solid var(--line)}
+.pic img{width:100%;height:auto}
+.pic a:after{content:"↗";position:absolute;bottom:9px;left:9px;font-weight:600;line-height:29px;text-align:center;width:30px;border-radius:50%;color:var(--paper);background:var(--deep);opacity:0;transition:opacity .18s}
+.pic a:is(:hover,:focus-visible):after{opacity:1}
+.pic figcaption{font-size:15px;color:inherit;display:flex;gap:10px;align-items:baseline}
+.pic figcaption span{color:var(--red);font-weight:600}
+.pine .pic figcaption span{color:var(--sand)}
+#gestion .pic{margin-top:19px}
+#installer .steps>li{grid-template-columns:42px minmax(0,1fr) minmax(0,1.21fr);gap:18px 25px;padding:34px 0}
+.steps>li>div:first-of-type{padding-right:5%}
+#grand{border:0;padding:0;width:min(1140px,96vw);max-height:94dvh;border-radius:10px;color:var(--paper);background:var(--deep)}
+#grand::backdrop{background:#04170eee}
+#grand img{width:100%;max-height:77dvh;object-fit:contain}
+#grand header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;gap:8px}
+#grand button{background:var(--paper);color:var(--ink);border:0;font:inherit;font-weight:600;cursor:pointer;border-radius:5px;padding:9px 12px}
+@media(max-width:850px){
+.safe .in{grid-template-columns:minmax(0,1fr)}
+.safe h2{max-width:none}
+#installer .steps>li{grid-template-columns:38px minmax(0,1fr);column-gap:12px;row-gap:15px}
+#installer .pic{grid-column:1/-1}
+.steps>li>div:first-of-type{padding:0}
+}
+@media(max-width:560px){
+nav div{gap:18px}
+nav a{font-size:16px}
+.safe{padding-block:34px}
+#grand header{font-size:15px}
+}
+#ouvrir-menu{display:none}
+@media(max-width:980px){
+  #sommaire{mask-image:none;flex-wrap:wrap;gap:0 8px;justify-content:space-between;align-items:center;overflow:auto;max-height:75vh}
+  #sommaire a{flex:none;font-size:15px}
+  #sommaire.js #ouvrir-menu{display:flex;align-items:center;gap:9px;border:0;cursor:pointer;background:none;font:600 15px Barlow,system-ui,sans-serif;color:var(--sand);min-height:48px;padding:0;order:1}
+  #sommaire.js a:not(:first-of-type):not([href="#installer"]){display:none}
+  #sommaire.js.ouvert a:not(:first-of-type):not([href="#installer"]){display:block;order:2;flex-basis:100%;border-top:1px solid #f5dfa047;padding:10px 0}
+  #sommaire:not(.js) a{padding:8px 0}
+  nav:has(#sommaire:not(.js)){position:static}
+}
+@media(max-width:850px){
+  #installer .steps>li{align-items:center;padding:25px 0}
+  #installer .steps>li>div{display:contents}
+  #installer .steps>li>div>:not(h3),#installer .pic{grid-column:1/-1}
+  #installer .pic{grid-row:2}
+  #installer .pic figcaption{font-size:14px}
+  #installer .pic figcaption span{white-space:nowrap}
+  #installer .steps h3{grid-row:1;grid-column:2}
+  #installer .tree{max-width:100%}
+  #installer .steps code{white-space:nowrap}
+  #installer .steps p code{white-space:normal}
+}
 </style>
 <noscript><style>.progress,.cmd button,#partage{display:none}</style></noscript>
 </head>
 <body>
-<nav aria-label="Guide"><div>
-<a href="index.html">← Accueil</a><a href="#fichiers">Fichier</a><a href="#installer">Installation</a><a href="#gestion">Mise à jour et retrait</a><a href="#jeu">Campagnes</a><a href="#touches">Commandes</a><a href="#aide">Aide</a>
+<nav aria-label="Guide"><div id="sommaire">
+<button id="ouvrir-menu" aria-expanded="false" aria-controls="sommaire" hidden>Sommaire <span aria-hidden="true">☰</span></button>
+<a href="index.html">← Accueil</a><a href="#fichiers">Fichier</a><a href="#securite">Alertes Windows</a><a href="#installer">Installation</a><a href="#gestion">Mise à jour et retrait</a><a href="#jeu">Campagnes</a><a href="#touches">Commandes</a><a href="#aide">Aide</a>
 </div></nav>
 <header class="hero">
 <div class="visuel" role="img" aria-label="Joséphine face au portail du manoir de Corvo"></div>
@@ -102,7 +183,7 @@ h1,h2,h3,.keys dt,.keys dd{overflow-wrap:anywhere}
 <span class="serie">Guide solo · Windows · 0.9.0</span>
 <h1>La cinquième enveloppe</h1>
 <p>Quatre étapes pour rejoindre CaseOh au motel et débloquer la suite, Les Sept Larmes, après la première campagne.</p>
-<div class="btns"><a class="btn" href="#installer">Suivre les étapes</a><a class="btn alt" href="index.html#installer">Voir en 3D</a></div>
+<div class="btns"><a class="btn" href="#installer">Les 4 étapes en images</a><a class="btn alt" href="index.html#installer">Voir en 3D</a></div>
 </div>
 </header>
 
@@ -110,14 +191,21 @@ h1,h2,h3,.keys dt,.keys dd{overflow-wrap:anywhere}
 <section class="band sand get" id="fichiers"><div class="in">
 <div class="pkg">
 <h2>L'installateur 0.9.0</h2>
+<p><strong>Interface R2</strong> · Le contenu du mod reste en version 0.9.0.</p>
 <p>Prévu pour <strong>Schedule I 0.4.9f5</strong> sur Steam, branche normale IL2CPP, sous Windows 64 bits. Il contient MelonLoader 0.7.3, S1API Forked 3.3.0 et les deux campagnes.</p>
-<p><code>Installer-CinquiemeEnveloppe-0.9.0.exe</code> · 115 Mo environ</p>
-<div><a class="btn" id="mod" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.0/Installer-CinquiemeEnveloppe-0.9.0.exe">Télécharger l’installateur Windows</a></div>
+<p><code>Installer-CinquiemeEnveloppe-0.9.0-r2.exe</code> · 115 Mo environ</p>
+<div><a class="btn" id="mod" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.0/Installer-CinquiemeEnveloppe-0.9.0-r2.exe">Télécharger l’installateur Windows</a></div>
+<div id="controle" hidden>
+<label for="fichier-local"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6m-14-11 2 2 4-4"/></svg> Vérifier mon fichier<input id="fichier-local" type="file" accept=".exe,.zip" aria-describedby="aide-verif"></label>
+<p id="aide-verif">Choisis l’EXE ou le ZIP déjà téléchargé. Le calcul SHA-256 se fait sur ton appareil, sans envoyer le fichier.</p>
+<output id="verification" for="fichier-local" aria-live="polite"></output>
+</div>
+<p><a class="info-win" href="#securite">« Windows a protégé votre ordinateur » ou éditeur inconnu&nbsp;?</a></p>
 </div>
 <div>
-<details><summary>Comment vérifier le fichier&nbsp;?</summary>
+<details id="empreinte"><summary>Comment vérifier le fichier manuellement&nbsp;?</summary>
 <p>Vérifie que le fichier vient de la <a href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/tag/v0.9.0">version 0.9.0 du projet</a>. Dans PowerShell, tape <code>Get-FileHash</code> suivi d’un espace, glisse le fichier dans la fenêtre et appuie sur Entrée. Compare la valeur SHA-256 au code ci-dessous. Si elles diffèrent, n’ouvre pas le fichier.</p>
-<div class="cmd"><code>a35cbb83ab1b100ab01a67214f79481a580f576e3d692ccb589d80c04e6eaeb3</code><button type="button" aria-label="Copier l’empreinte SHA-256">Copier</button></div>
+<div class="cmd"><code>0d5e2dfc4bd76fc8fe61f3ae147ef232507ee4c736f2c711eb3179a0bf784c26</code><button type="button" aria-label="Copier l’empreinte SHA-256">Copier</button></div>
 </details>
 <details><summary>Tu utilises déjà des mods&nbsp;?</summary>
 <p>Vérifie leurs versions avant de procéder. L’installateur garde les versions plus récentes de MelonLoader et de S1API. Il remplace les plus anciennes et en met une copie de côté. La compatibilité avec chaque autre mod reste à vérifier.</p>
@@ -131,23 +219,50 @@ h1,h2,h3,.keys dt,.keys dd{overflow-wrap:anywhere}
 </div>
 </div></section>
 
+<section class="band pine safe" id="securite" aria-labelledby="titre-windows">
+<div class="in">
+<div>
+<p class="serie">Avant d’ouvrir le fichier</p>
+<h2 id="titre-windows">Pourquoi Windows m’avertit&nbsp;?</h2>
+<p>L’installateur du mod est récent et <strong>sans signature numérique</strong>. Windows peut manquer d’informations sur son origine. Le titre de la fenêtre permet de distinguer trois situations.</p>
+<p class="pause"><strong>En cas de blocage, arrête l’installation.</strong> Garde tes protections actives. Une empreinte identique confirme que tu as le fichier publié, sans garantir son innocuité.</p>
+</div>
+<div>
+<details open id="smartscreen">
+<summary><b>01</b> «&nbsp;Windows a protégé votre ordinateur&nbsp;»</summary>
+<p>SmartScreen tient compte de la réputation du fichier et de son éditeur. Cette version peut encore être peu connue. Cet avertissement seul ne permet pas de conclure à une infection.</p>
+<p>Ferme l’alerte. Vérifie la <a href="#fichiers">source et l’empreinte du fichier</a>. Si le doute persiste, attends une version vérifiée par ton système.</p>
+<p><a href="https://learn.microsoft.com/fr-fr/windows/security/threat-protection/windows-defender-smartscreen/windows-defender-smartscreen-overview">Comprendre SmartScreen chez Microsoft</a></p>
+</details>
+<details id="editeur">
+<summary><b>02</b> «&nbsp;Éditeur inconnu&nbsp;»</summary>
+<p>Le contrôle de compte d’utilisateur peut apparaître si le dossier Steam exige des droits supplémentaires. Sans signature, Windows ne peut pas certifier qui a publié ce programme.</p>
+<p>Refuse toute demande inattendue ou dont tu ne peux pas vérifier l’origine. Le composant .NET 6, s’il manque, provient de Microsoft et fait l’objet d’une vérification séparée.</p>
+<p><a href="https://support.microsoft.com/fr-fr/windows/security/user-account-control-settings">Les demandes d’autorisation de Windows</a></p>
+</details>
+<details id="antivirus">
+<summary><b>03</b> Menace détectée ou fichier en quarantaine</summary>
+<p>Si ton antivirus donne un nom de menace, n’ouvre pas le fichier. Laisse-le en quarantaine. Ne crée pas d’exclusion et n’essaie pas l’archive ZIP pour contourner l’alerte.</p>
+<p>Dans <strong>Sécurité Windows → Historique de protection</strong>, relève le nom de la détection, le fichier et la date. Masque les informations personnelles avant de signaler le problème.</p>
+<p><a href="https://support.microsoft.com/fr-fr/windows/security/windows-security/protection-history-in-the-windows-security-app">Consulter l’historique de protection chez Microsoft</a></p>
+</details>
+</div></div></section>
+
 <section class="band" id="installer"><div class="in">
 <h2>Du fichier au motel</h2>
-<p style="margin-top:12px">Coche les étapes à mesure. <span id="partage">La liste et la visite en 3D partagent ta progression dans ce navigateur.</span></p>
+<p style="margin-top:12px">Clique sur une image pour l’agrandir et coche les étapes à mesure. <span id="partage">La liste et la visite en 3D partagent ta progression dans ce navigateur.</span></p>
 <div class="progress"><output id="compteur" for="p1 p2 p3 p4" aria-live="polite">0 sur 4</output><progress id="avance" aria-label="Étapes terminées" max="4" value="0"></progress><button type="button" id="effacer" disabled>Tout décocher</button></div>
 <ol class="steps">
 <li><input type="checkbox" id="p1"><div>
 <h3><label for="p1">Ouvre l’installateur</label></h3>
-<p>Ferme Schedule I et laisse Steam ouvert. Télécharge le fichier Windows. Une fois le fichier vérifié, ouvre-le et vérifie le chemin du jeu.</p>
-<p>Le fichier est non signé. Vérifie sa provenance et <a href="#fichiers">son empreinte</a> avant de l’ouvrir. Si elle diffère ou si Windows le bloque, arrête l’installation.</p>
-</div><div>
+<p>Ferme Schedule I et laisse Steam ouvert. <a href="#fichiers">Télécharge le fichier Windows et vérifie-le</a>. Ouvre-le seulement si les contrôles sont concluants.</p>
+<p>Si une alerte apparaît, arrête-toi et <a href="#securite">identifie le message de Windows</a>. Dans l’installateur, vérifie que le dossier correspond à ta bibliothèque Steam.</p>
 <p>Si la détection échoue, clique sur <strong>Choisir le dossier du jeu</strong>. Si le chemin est incorrect, choisis <strong>Changer de dossier</strong>. Sélectionne ensuite <code>Schedule I.exe</code>.</p>
 <details><summary>Où est mon jeu&nbsp;?</summary><p>Dans Steam, fais un clic droit sur Schedule I, puis choisis <strong>Gérer</strong> et <strong>Parcourir les fichiers locaux</strong>.</p></details>
-</div></li>
+</div><figure class="pic"><a href="img/guide-dossier.png" data-title="Vérifie le dossier affiché." aria-label="Agrandir · Vérifie le dossier affiché."><img src="img/guide-dossier.png" alt="La mention Jeu détecté et le dossier de Schedule I au-dessus du bouton Installer." loading="lazy" decoding="async"></a><figcaption><span>Agrandir ↗</span>Vérifie le dossier affiché.</figcaption></figure></li>
 <li><input type="checkbox" id="p2"><div>
 <h3><label for="p2">Clique sur Installer</label></h3>
 <p>Le programme copie tes sauvegardes existantes dans un dossier daté sous <code>Documents\Schedule I - copies de sauvegarde</code>. Si Windows range tes Documents dans OneDrive, elles sont là. Il place ensuite le mod et les composants requis dans le dossier du jeu.</p>
-</div><div>
 <p>Si .NET 6 x64 manque, l’installateur le télécharge chez Microsoft. Windows peut demander une autorisation. Attends que le bouton <strong>Lancer Schedule I</strong> apparaisse.</p>
 <details><summary>Vérifier les fichiers installés</summary>
 <pre class="tree" tabindex="0" aria-label="Emplacements à vérifier dans le dossier du jeu">Schedule I
@@ -161,25 +276,25 @@ h1,h2,h3,.keys dt,.keys dd{overflow-wrap:anywhere}
 │  └ S1APILoader.MelonLoader.dll
 └ <b>UserLibs</b>
    └ S1Interop.Runtime.dll</pre>
-</details></div></li>
+</details>
+</div><figure class="pic"><a href="img/guide-progression.png" data-title="Attends la fin de la copie." aria-label="Agrandir · Attends la fin de la copie."><img src="img/guide-progression.png" alt="La barre indique l’avancement de la préparation des fichiers." loading="lazy" decoding="async"></a><figcaption><span>Agrandir ↗</span>Attends la fin de la copie.</figcaption></figure></li>
 <li id="premier-lancement"><input type="checkbox" id="p3"><div>
 <h3><label for="p3">Clique sur Lancer Schedule I</label></h3>
 <p>Reste connecté à Internet et laisse la fenêtre noire de MelonLoader ouverte. Attends le menu principal, quitte normalement le jeu, puis <strong>relance-le une fois depuis Steam</strong>.</p>
-</div><div>
-<p class="note">Le menu est apparu après 83 secondes sur le PC d’essai. Cette première préparation peut prendre plus longtemps. Si la mémoire manque, ferme les autres programmes lourds après avoir enregistré ton travail.</p>
-</div></li>
+<p class="note">Le menu est apparu après 85 secondes lors de notre essai de la version 0.9.0. Cette première préparation peut prendre plus longtemps. Si la mémoire manque, ferme les autres programmes lourds après avoir enregistré ton travail.</p>
+</div><figure class="pic"><a href="img/guide-lancer.png" data-title="Le bouton rouge lance le jeu." aria-label="Agrandir · Le bouton rouge lance le jeu."><img src="img/guide-lancer.png" alt="L’écran Tout est prêt affiche le bouton Lancer Schedule I." loading="lazy" decoding="async"></a><figcaption><span>Agrandir ↗</span>Le bouton rouge lance le jeu.</figcaption></figure></li>
 <li><input type="checkbox" id="p4"><div>
 <h3><label for="p4">Crée une nouvelle partie</label></h3>
 <p>Choisis un emplacement libre, termine l’accueil en ville et surveille ton téléphone. Approche-toi à pied des premières chambres du motel pour rencontrer CaseOh.</p>
-</div><div>
 <p>Garde ta partie principale à l’écart du premier essai. Les fois suivantes, lance le jeu normalement depuis Steam.</p>
-</div></li>
+</div><figure class="pic"><a href="img/guide-motel.png" data-title="Retrouve CaseOh devant le motel." aria-label="Agrandir · Retrouve CaseOh devant le motel."><img src="img/guide-motel.png" alt="CaseOh en noir devant le perron du motel, près des chambres 1 et 2." loading="lazy" decoding="async"></a><figcaption><span>Agrandir ↗</span>Retrouve CaseOh devant le motel.</figcaption></figure></li>
 </ol></div></section>
 
 <section class="band pine" id="gestion"><div class="in two">
 <div><h2>Mettre à jour</h2>
 <p>Ferme le jeu et ouvre l’installateur de la version voulue. Vérifie le dossier, puis clique sur <strong>Réinstaller ou mettre à jour</strong>. Le programme installe la version contenue dans le fichier que tu ouvres. Si le mod n’est pas dans ce dossier, le bouton s’appelle <strong>Installer</strong>.</p>
 <p>Les fichiers remplacés sont conservés sous <code>CinquiemeEnveloppe-Aide\avant-installation</code>, dans le dossier du jeu. Les copies de tes parties restent dans Documents.</p>
+<figure class="pic"><a href="img/guide-gestion.png" data-title="La gestion d’une installation existante." aria-label="Agrandir · La gestion d’une installation existante."><img src="img/guide-gestion.png" alt="Le mod est détecté. Les commandes Réinstaller ou mettre à jour et Retirer le mod sont disponibles." loading="lazy" decoding="async"></a><figcaption><span>Agrandir ↗</span>La gestion d’une installation existante.</figcaption></figure>
 </div>
 <div><h2>Retirer le mod</h2>
 <p>Termine l’activité en cours, reviens en ville à pied et quitte le jeu. Rouvre l’installateur, puis clique sur <strong>Retirer le mod</strong> et confirme avec <strong>OK</strong>.</p>
@@ -230,15 +345,16 @@ h1,h2,h3,.keys dt,.keys dd{overflow-wrap:anywhere}
 <p>La 0.9.0 est une version de test. Le lancement, plusieurs missions et des combats ont été vérifiés sur PC. Une campagne complète à vitesse normale et la compatibilité avec d’autres configurations restent à confirmer.</p></div>
 </div></section>
 </main>
-<footer><div class="in"><p>Mod de fans gratuit et non officiel. Schedule I appartient à TVGS. MelonLoader est de LavaGang et S1API de ifBars. Les captures proviennent du jeu avec le mod installé.</p><a href="index.html">Retour à l’accueil</a></div></footer>
+<footer><div class="in"><p>Mod de fans gratuit et non officiel. Schedule I appartient à TVGS. MelonLoader est de LavaGang et S1API de ifBars. Les illustrations montrent le mod en jeu et l’installateur R2 avec un dossier de démonstration.</p><a href="index.html">Retour à l’accueil</a></div></footer>
 
+<dialog id="grand" aria-labelledby="legende"><header><strong id="legende"></strong><button type="button" autofocus>Fermer ×</button></header><img alt=""></dialog>
 <script src="lien.js"></script>
 <script>
 {
 const mod = document.getElementById("mod");
 // Le lien de la version reste utilisable si le chargement de lien.js échoue.
 const direct = mod.getAttribute("href");
-const url = window.MOD_URL === "https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/latest/download/Installer-CinquiemeEnveloppe-0.9.0.exe" ? window.MOD_URL : direct;
+const url = window.MOD_URL === "https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/latest/download/Installer-CinquiemeEnveloppe-0.9.0-r2.exe" ? window.MOD_URL : direct;
 if (url) {
   mod.href = url;
   mod.removeAttribute("aria-disabled");
@@ -252,6 +368,72 @@ for (const b of document.querySelectorAll(".cmd button")) b.onclick = async () =
   catch { window.getSelection()?.selectAllChildren(b.previousElementSibling); b.textContent = "Texte sélectionné"; }
   setTimeout(() => b.textContent = "Copier", 2000);
 };
+
+// Le navigateur lit le fichier localement. Aucun formulaire ni envoi au serveur.
+const localFile = document.getElementById("fichier-local");
+if (window.crypto?.subtle && window.File && File.prototype.arrayBuffer) {
+  document.getElementById("controle").hidden = false;
+  const status = document.getElementById("verification");
+  const show = (message, result) => { status.textContent = message; status.dataset.result = result; };
+  localFile.addEventListener("change", async () => {
+    const file = localFile.files[0];
+    if (!file) return;
+    const type = file.name.split(".").pop().toLowerCase();
+    const zip = type === "zip";
+    const size = zip ? 114466674 : 114699264;
+    const expected = document.querySelector(zip ? "#zip .cmd code" : "#empreinte .cmd code").textContent.trim();
+    localFile.value = "";
+    if (!["exe","zip"].includes(type) || file.size !== size) {
+      show("Ce fichier ne correspond pas à la version proposée. Ne l’ouvre pas. Vérifie le téléchargement.", "stop");
+      return;
+    }
+    localFile.disabled = true;
+    show("Calcul de l’empreinte sur cet appareil…", "wait");
+    try {
+      const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+      const actual = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, "0")).join("");
+      if (actual === expected) {
+        show((zip ? "Archive ZIP" : "Installateur R2") + " identique au fichier publié. Cette comparaison ne remplace pas l’antivirus.", "ok");
+      } else {
+        show("Empreinte différente. N’ouvre pas ce fichier.", "stop");
+      }
+    } catch {
+      show("Comparaison impossible ici. Vérifie manuellement l’empreinte avant d’ouvrir le fichier.", "stop");
+    } finally { localFile.disabled = false; }
+  });
+}
+const menu = document.getElementById("sommaire");
+const openMenu = document.getElementById("ouvrir-menu");
+menu.classList.add("js");
+openMenu.hidden = false;
+function showMenu(open) {
+  menu.classList.toggle("ouvert", open);
+  openMenu.setAttribute("aria-expanded", String(open));
+  openMenu.querySelector("span").textContent = open ? "×" : "☰";
+}
+openMenu.onclick = () => showMenu(!menu.classList.contains("ouvert"));
+menu.addEventListener("click", e => { if (e.target.closest("a")) showMenu(false); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && menu.classList.contains("ouvert")) {showMenu(false);openMenu.focus();}
+});
+document.addEventListener("click", e => { if (!menu.contains(e.target) && menu.classList.contains("ouvert")) showMenu(false); });
+const viewer = document.getElementById("grand");
+if (typeof viewer.showModal === "function") {
+  for (const link of document.querySelectorAll(".pic a")) {
+    link.addEventListener("click", e => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+      e.preventDefault();
+      const image = viewer.querySelector("img");
+      image.src = link.href;
+      image.alt = link.querySelector("img").alt;
+      document.getElementById("legende").textContent = link.dataset.title;
+      viewer.showModal();
+    });
+  }
+  viewer.querySelector("button").onclick = () => viewer.close();
+  viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
+}
+
 const steps = [...document.querySelectorAll(".steps input")];
 const reset = document.getElementById("effacer");
 const key = i => "ce-090-pas-" + (i + 1);

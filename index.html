@@ -142,13 +142,13 @@ html:not(.pret) :is(#son,#compte){visibility:hidden}
 </head>
 <body>
 <div id="fond"></div><canvas id="scene" aria-hidden="true"></canvas><div id="voile"></div>
-<nav id="haut" aria-label="Principale"><a href="#banque">Le coffre</a><a href="#captures">Captures</a><a href="#installer">Installer</a><a id="guide" href="guide.html">Guide</a><button id="son" aria-pressed="false" aria-label="Son" title="Son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="onde" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="muet" d="m17 9.5 5 5m0-5-5 5"/></svg></button><a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.0/Installer-CinquiemeEnveloppe-0.9.0.exe" data-mod>Télécharger</a></nav>
+<nav id="haut" aria-label="Principale"><a href="#banque">Le coffre</a><a href="#captures">Captures</a><a href="#installer">Installer</a><a id="guide" href="guide.html">Guide</a><button id="son" aria-pressed="false" aria-label="Son" title="Son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="onde" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="muet" d="m17 9.5 5 5m0-5-5 5"/></svg></button><a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.0/Installer-CinquiemeEnveloppe-0.9.0-r2.exe" data-mod>Télécharger</a></nav>
 
 <main>
 <section class="vue" data-plan="accueil" id="accueil"><div class="mot">
 <h1>La cinquième enveloppe</h1>
 <p>Treize missions, trois fins et une suite au casino, Les Sept Larmes. Un mod solo en français pour Schedule I.</p>
-<a class="pli" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.0/Installer-CinquiemeEnveloppe-0.9.0.exe" data-mod><i aria-hidden="true">Gratuit</i><s aria-hidden="true"></s><b>Télécharger</b></a>
+<a class="pli" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.0/Installer-CinquiemeEnveloppe-0.9.0-r2.exe" data-mod><i aria-hidden="true">Gratuit</i><s aria-hidden="true"></s><b>Télécharger</b></a>
 <p class="compte" id="compte" aria-live="polite"></p>
 <div class="rang" id="animer"><p>Ton appareil coupe les animations.</p><button class="key" data-anime="1">Les activer</button></div>
 </div></section>
@@ -211,16 +211,16 @@ html:not(.pret) :is(#son,#compte){visibility:hidden}
 
 <section class="vue" data-plan="telecharger" id="telecharger"><div class="mot">
 <h2>Joséphine t’attend</h2>
-<a class="pli" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.0/Installer-CinquiemeEnveloppe-0.9.0.exe" data-mod><i aria-hidden="true">Windows · 115 Mo</i><s aria-hidden="true"></s><b>Télécharger</b></a>
+<a class="pli" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.0/Installer-CinquiemeEnveloppe-0.9.0-r2.exe" data-mod><i aria-hidden="true">Windows · 115 Mo</i><s aria-hidden="true"></s><b>Télécharger</b></a>
 <p id="etat" aria-live="polite">Version de test solo pour Windows 64 bits et Schedule I 0.4.9f5 sur Steam.</p>
 <div class="rang"><a class="key" href="#installer">Installation en 4 étapes</a><a class="key" href="guide.html#gestion">Mise à jour et retrait</a></div>
 </div></section>
 
 <section class="vue pas" data-plan="pas1" id="installer"><div class="mot">
 <h2>Ouvre l’installateur</h2>
-<p>Ferme le jeu, puis ouvre le fichier téléchargé. Vérifie le dossier qu’il a trouvé. S’il se trompe, choisis toi-même <code>Schedule I.exe</code>.</p>
-<p>Le fichier Windows est non signé. Avant de l’ouvrir, <a href="guide.html#fichiers">vérifie son empreinte</a>. Si elle diffère ou si Windows bloque le fichier, arrête l’installation.</p>
-<div class="rang"><a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.0/Installer-CinquiemeEnveloppe-0.9.0.exe" data-mod>Télécharger</a><a class="btn sable" href="#pas2" data-suite="pas2">C’est fait, la suite</a></div>
+<p>Ferme le jeu. <a href="guide.html#fichiers">Vérifie le fichier sur ton appareil</a>, puis suis le <a href="guide.html#installer">guide illustré</a> pour trouver le bon dossier Steam.</p>
+<p>Le fichier Windows est non signé. Si tu vois « Windows a protégé votre ordinateur » ou une autre alerte, arrête-toi et <a href="guide.html#securite">vérifie le message</a>.</p>
+<div class="rang"><a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.0/Installer-CinquiemeEnveloppe-0.9.0-r2.exe" data-mod>Télécharger</a><a class="btn sable" href="#pas2" data-suite="pas2">C’est fait, la suite</a></div>
 </div></section>
 
 <section class="vue pas droite" data-plan="pas2" id="pas2"><div class="mot">
@@ -256,7 +256,7 @@ const vers = id => { const s = document.getElementById(id); scrollTo({ top: s.of
 
 // Le lien de la version reste utilisable si le chargement de lien.js échoue.
 const direct = document.querySelector("[data-mod]").getAttribute("href");
-const url = window.MOD_URL === "https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/latest/download/Installer-CinquiemeEnveloppe-0.9.0.exe" ? window.MOD_URL : direct;
+const url = window.MOD_URL === "https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/latest/download/Installer-CinquiemeEnveloppe-0.9.0-r2.exe" ? window.MOD_URL : direct;
 const final = $("#telecharger .pli");
 if (url) {
   $("#etat").textContent = "Version de test solo pour Windows 64 bits et Schedule I 0.4.9f5 sur Steam.";
