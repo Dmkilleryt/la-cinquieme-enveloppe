@@ -8,7 +8,12 @@
 <meta name="description" content="Treize missions, trois fins et un char d'assaut. Mod solo en français pour Schedule I.">
 <meta property="og:title" content="La cinquième enveloppe + Les Sept Larmes">
 <meta property="og:description" content="Treize missions, trois fins et un char d'assaut. Mod solo en français pour Schedule I.">
-<meta property="og:image" content="img/accueil.jpg">
+<meta property="og:image" content="https://dmkilleryt.github.io/la-cinquieme-enveloppe/img/accueil.jpg">
+<meta property="og:url" content="https://dmkilleryt.github.io/la-cinquieme-enveloppe/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="img/icone.svg">
+<link rel="preload" as="image" href="img/decor.jpg">
 <meta name="theme-color" content="#091c15">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
@@ -24,11 +29,11 @@ h2{font-size:clamp(42px,6.4vw,96px);letter-spacing:-.01em}h3{font-size:28px;line
 p{margin:0;max-width:52ch;text-wrap:pretty}a{color:inherit}img,video{display:block;max-width:100%}
 :focus-visible{outline:3px solid var(--sand);outline-offset:3px}
 #fond,#scene,#voile{position:fixed;inset:0;width:100%;height:100%}
-#fond{background:var(--deep) url(img/accueil.jpg) center/cover}
+#fond{background:var(--deep) url(img/decor.jpg) 72% center/cover}
 #scene{opacity:0;transition:opacity .8s}.pret #scene{opacity:1}
 #voile{background:var(--deep);opacity:0;pointer-events:none}
 nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:24px;padding:14px max(4vw,16px);background:linear-gradient(#091c15e0,#091c1500)}
-nav a:not(.btn){text-decoration:none;font-weight:600;padding:10px 0}nav a:not(.btn):hover{text-decoration:underline}
+nav a:not(.btn){text-decoration:none;font-weight:600;padding:10px 0}nav a:not(.btn):hover,nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 nav button{margin-left:auto}
 .btn,.key{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:4px;font:600 18px Barlow,sans-serif;cursor:pointer;text-decoration:none}
 .btn{background:var(--red);color:#fff;transition:background .2s,transform .2s}.btn:hover{background:#9e2015}.btn:active{transform:translateY(2px)}
@@ -36,14 +41,14 @@ nav button{margin-left:auto}
 .btn.big:hover{transform:translateY(3px);box-shadow:0 5px 0 #6f150c}.btn.big:active{transform:translateY(8px);box-shadow:none}
 .key{background:#091c15b8;color:var(--paper);border:1px solid #fff9e880}.key:hover,.key[aria-pressed=true]{background:var(--sand);color:var(--ink)}
 main{position:relative;z-index:1}
-section{position:relative}
+section{position:relative}#garage{touch-action:pan-y}
 .vue{min-height:135svh;padding:110px max(6vw,18px) 60px}
 .vue:first-child{min-height:120svh}
 .mot{position:sticky;top:0;min-height:calc(100svh - 60px);max-width:660px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px}
 #josephine .mot,#gaston .mot{margin-left:auto;max-width:min(560px,40vw)}
 .vue::before{content:"";position:absolute;inset:0 38% 0 0;background:linear-gradient(90deg,#091c15d9,#091c1500);pointer-events:none}
 #josephine::before,#gaston::before{inset:0 0 0 38%;background:linear-gradient(270deg,#091c15d9,#091c1500)}
-#telecharger::before{inset:55% 0 0;background:linear-gradient(#091c1500,#091c15f2 55%)}
+#telecharger::before{inset:40% 0 0;background:linear-gradient(#091c1500,#091c15f2 42%)}
 #telecharger .mot{max-width:none;align-items:center;text-align:center;justify-content:flex-end;padding-bottom:5svh}
 .rang{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .compte{min-height:1.6em;font-weight:600;color:var(--sand)}
@@ -59,11 +64,11 @@ figcaption{padding-top:14px;font-weight:600}
 .pose{background:var(--deep);padding:clamp(60px,8vw,110px) 0}
 .cote{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:center;margin-top:40px}
 ol{margin:0;padding:0;list-style:none;display:grid;gap:22px}li{border-left:4px solid var(--red);padding-left:18px}
-li p{margin-top:4px}video{width:100%;aspect-ratio:16/9;background:#000}
+li p{margin-top:4px}li .rang{margin-top:12px}.besoin{max-width:46ch}video{width:100%;aspect-ratio:16/9;background:#000}
 footer{position:relative;z-index:1;background:var(--deep);padding:26px max(6vw,18px) 40px;font-size:15px;border-top:1px solid #fff9e833}footer p{max-width:90ch}
-@media(max-width:760px){nav{gap:14px}nav a:not(.btn){display:none}nav button{margin-left:0;margin-right:auto}
+@media(max-width:760px){nav{gap:14px;background:linear-gradient(#091c15f7 55%,#091c1500);padding-bottom:26px}nav a:not(.btn){display:none}nav button{margin-left:0;margin-right:auto}
 .vue{min-height:120svh}.mot{justify-content:flex-end;padding-bottom:9svh;gap:12px}.vue::before,#josephine::before,#gaston::before{inset:34% 0 0;background:linear-gradient(#091c1500,#091c15eb 55%)}
-#josephine .mot,#gaston .mot{margin:0;max-width:none}blockquote{min-height:5.8em}.cote{grid-template-columns:minmax(0,1fr)}.ruban{padding-inline:9vw;gap:16px}.ruban figure{width:82vw}}
+#josephine .mot,#gaston .mot{margin:0;max-width:none}blockquote{min-height:4.7em}.cote{grid-template-columns:minmax(0,1fr)}.ruban{padding-inline:9vw;gap:16px}.ruban figure{width:82vw}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#scene,.btn{transition:none}}
 </style>
 </head>
@@ -89,6 +94,7 @@ footer{position:relative;z-index:1;background:var(--deep);padding:26px max(6vw,1
 <h2 id="cnom">Porsche 911 GT3 RS</h2>
 <p id="ctexte"></p><p class="prix" id="cprix"></p>
 <div class="rang" id="choix" role="group" aria-label="Choisir un véhicule"></div>
+<p>Glisse sur l'image pour faire tourner le véhicule.</p>
 </div></section>
 
 <section class="vue" data-plan="gaston" id="gaston"><div class="mot">
@@ -107,17 +113,18 @@ footer{position:relative;z-index:1;background:var(--deep);padding:26px max(6vw,1
 <section class="vue" data-plan="telecharger" id="telecharger"><div class="mot">
 <h2>Joséphine t'attend</h2>
 <a class="btn big" data-mod>Télécharger</a>
-<p id="etat">Version 0.7.0 · Windows · environ 90 Mo</p>
+<p id="etat" aria-live="polite">Version 0.7.0 pour Windows, environ 90 Mo.</p>
+<p class="besoin">Il te faut aussi trois outils gratuits : .NET 6, MelonLoader et S1API. Leurs boutons sont <a href="#installer">juste en dessous</a>.</p>
 </div></section>
 
 <section class="pose" data-plan="" id="installer"><div class="bord">
 <h2>Quatre étapes, puis tu joues</h2>
 <div class="cote">
 <ol>
-<li><h3>Une copie de tes sauvegardes</h3><p>C'est une version de test. Le <a href="guide.html">guide complet</a> montre où elles sont et quoi faire si ça bloque.</p></li>
-<li><h3>MelonLoader 0.7.3</h3><p>Ouvre <a href="https://github.com/LavaGang/MelonLoader/releases/download/v0.7.3/MelonLoader.Installer.exe">son installateur</a>, choisis Schedule I et la version 0.7.3. Lance le jeu une fois, puis ferme-le. Il lui faut aussi <a href="https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.36-windows-x64-installer">.NET 6</a>.</p></li>
-<li><h3>S1API 3.3.0</h3><p>Extrais <a href="https://github.com/ifBars/S1API/releases/download/v3.3.0/S1API-Forked-3.3.0.zip">ce ZIP</a> et glisse ses trois dossiers dans celui du jeu.</p></li>
-<li><h3>Le mod</h3><p>Extrais le ZIP et dépose CinquiemeEnveloppe.dll dans le dossier Mods. Commence une nouvelle partie et va au motel.</p></li>
+<li><h3>Une copie de tes sauvegardes</h3><p>C'est une version de test. Le <a href="guide.html">guide complet</a> montre où elles sont et quoi faire si ça bloque. Il te faut Schedule I sur Steam, version 0.4.8f10.</p></li>
+<li><h3>.NET 6 et MelonLoader 0.7.3</h3><p>Installe .NET 6. Ouvre ensuite MelonLoader, choisis Schedule I et la version 0.7.3. Lance le jeu une fois, puis ferme-le.</p><div class="rang"><a class="key" href="https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.36-windows-x64-installer">Obtenir .NET 6</a><a class="key" href="https://github.com/LavaGang/MelonLoader/releases/download/v0.7.3/MelonLoader.Installer.exe">Obtenir MelonLoader</a></div></li>
+<li><h3>S1API 3.3.0</h3><p>Extrais le ZIP et glisse ses trois dossiers dans celui du jeu.</p><div class="rang"><a class="key" href="https://github.com/ifBars/S1API/releases/download/v3.3.0/S1API-Forked-3.3.0.zip">Obtenir S1API</a></div></li>
+<li><h3>Le mod</h3><p>Extrais le ZIP du mod. Dans son dossier module, prends CinquiemeEnveloppe.dll et dépose-le dans le dossier Mods du jeu. Commence une nouvelle partie et va au motel.</p></li>
 </ol>
 <video controls playsinline preload="none" poster="img/affiche.jpg" src="installation.mp4"></video>
 </div></div></section>
@@ -154,6 +161,9 @@ $("#parler").onclick = () => { $("#replique").textContent = `« ${mots[mot++ % 
 const vues = [["portail", "Le portail de Corvo"], ["banque", "La Banque Meridian"], ["braquage", "Le coffre, avec l'escouade en route"], ["garage", "Clé d'or, chez Sacha"], ["josephine", "Le garage sous le manoir"], ["boutique", "La boutique de Frankie"], ["salon", "Le salon de la 9e escouade"], ["boss", "Silas Corvo"]];
 const ruban = $("#ruban");
 ruban.innerHTML = vues.map(([f, t]) => `<figure><img src="img/${f}.jpg" alt="${t}" loading="lazy"><figcaption>${t}</figcaption></figure>`).join("");
+const liens = [...document.querySelectorAll('nav a[href^="#"]:not(.btn)')];
+const vu = new IntersectionObserver(l => { for (const e of l) { const a = liens.find(x => x.hash === "#" + e.target.id); if (a) e.isIntersecting ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); } }, { rootMargin: "-50% 0px -50% 0px" });
+document.querySelectorAll("section[id]").forEach(s => vu.observe(s));
 const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const plie = () => { if (calme) return; const m = innerWidth / 2; for (const f of ruban.children) { const b = f.offsetLeft - ruban.scrollLeft + f.offsetWidth / 2, d = Math.max(-1.4, Math.min(1.4, (b - m) / innerWidth * 1.5)); f.style.transform = `translateZ(${-Math.abs(d) * 260}px) rotateY(${-d * 38}deg)`; } };
 ruban.addEventListener("scroll", plie, { passive: true }); addEventListener("resize", plie); plie();

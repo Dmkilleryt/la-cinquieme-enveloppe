@@ -252,8 +252,8 @@ const gems = [], cards = [];
   const floor = part(new THREE.CircleGeometry(30, 40), new THREE.MeshStandardMaterial({ color: 0x4a1410, roughness: 0.8 }), 0, 0, 0);
   floor.rotation.x = -Math.PI / 2;
   casino.add(floor, gaston.root);
-  for (let i = 0; i < 26; i++) {
-    const fold = part(new THREE.CylinderGeometry(0.42, 0.5, 9, 10), flat(i % 2 ? 0x7d1a12 : 0x65130d, { flatShading: false }), (i - 12.5) * 0.74, 4.4, -4.6 - Math.cos((i - 12.5) * 0.12) * 1.1);
+  for (let i = 0; i < 52; i++) {
+    const fold = part(new THREE.CylinderGeometry(0.42, 0.5, 9, 10), flat(i % 2 ? 0x7d1a12 : 0x65130d, { flatShading: false }), (i - 25.5) * 0.74, 4.4, -4.6 - Math.cos((i - 25.5) * 0.12) * 1.1);
     casino.add(fold);
   }
   const felt = new THREE.Shape();
@@ -293,10 +293,10 @@ const D = Math.PI / 180;
 const stages = { route: road, garage, casino };
 const shots = {
   accueil: { stage: "route", a: 158 * D, r: 13.6, h: 4.4, y: 3.1, z: 3.2, sx: 0.16, sy: 0.03 },
-  josephine: { stage: "route", a: 322 * D, r: 13.4, h: 2.4, y: 1.8, z: 0, sx: -0.23, sy: 0.02 },
+  josephine: { stage: "route", a: 322 * D, r: 14.8, h: 2.5, y: 1.8, z: 0, sx: -0.26, sy: 0.02 },
   garage: { stage: "garage", a: 8 * D, r: 8.6, h: 2.3, y: 0.85, z: 0, sx: 0.19, sy: 0.05 },
-  gaston: { stage: "casino", a: -14 * D, r: 5, h: 1.75, y: 1.36, z: 0.2, sx: -0.24, sy: 0.04 },
-  telecharger: { stage: "route", a: 360 * D, r: 12.5, h: 1.5, y: 1.9, z: 0, sx: 0, sy: -0.17 }
+  gaston: { stage: "casino", a: -14 * D, r: 5.3, h: 1.75, y: 1.36, z: 0.2, sx: -0.27, sy: 0.04 },
+  telecharger: { stage: "route", a: 360 * D, r: 16.5, h: 1.7, y: 1.9, z: 0, sx: 0, sy: -0.24 }
 };
 Object.values(stages).forEach(g => { g.visible = false; scene.add(g); });
 let stage = null, wantedStage = null, dark = 1;
@@ -345,8 +345,8 @@ addEventListener("pointermove", e => {
   mouse.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2);
   if (drag !== null) { spin = (e.clientX - drag) * 0.012; cars[car].yaw += spin; drag = e.clientX; }
 });
-addEventListener("pointerdown", e => { if (stage === "garage" && e.pointerType === "mouse" && !e.target.closest("a,button")) drag = e.clientX; });
-addEventListener("pointerup", () => drag = null);
+addEventListener("pointerdown", e => { if (stage === "garage" && plan === "garage" && !e.target.closest("a,button")) drag = e.clientX; });
+for (const end of ["pointerup", "pointercancel"]) addEventListener(end, () => drag = null);
 addEventListener("click", e => {
   if (stage !== "route" || wantedStage !== "route" || e.target.closest("a,button,input,video,summary")) return;
   mouse.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2);
@@ -484,7 +484,8 @@ function tick(ms) {
   frameFor();
   if (!wantedStage) return;
   clock += dt;
-  if (wantedStage !== stage) {
+  if (!stage) { enter(wantedStage); dark = 0; }
+  else if (wantedStage !== stage) {
     dark = calm ? 1 : Math.min(1, dark + dt * 5);
     if (dark >= 1) enter(wantedStage);
   } else if (tank.turret) dark = Math.max(0, dark - dt * 3);
@@ -503,7 +504,7 @@ function tick(ms) {
   eye.set(Math.sin(a) * r, lens.h * (tall ? 1.2 : 1), Math.cos(a) * r + lens.z * 0.3);
   camera.position.copy(eye).add(v.set(rnd(-1, 1), rnd(-1, 1), 0).multiplyScalar(shake * 0.07));
   camera.lookAt(0, lens.y, lens.z);
-  const w = innerWidth, h = innerHeight, sx = tall ? 0 : lens.sx, sy = tall ? (lens.sy < -0.1 ? -0.16 : -0.19) : lens.sy;
+  const w = innerWidth, h = innerHeight, sx = tall ? 0 : lens.sx, sy = tall ? (stage === "casino" ? -0.25 : lens.sy < -0.1 ? -0.16 : -0.19) : lens.sy;
   camera.setViewOffset(w, h, -sx * w, -sy * h, w, h);
 
   pop.userData.flash = near(pop.userData.flash || 0, 0, 13, dt);
