@@ -1,10 +1,9 @@
-// Deux plateaux de plus : le coffre de la Banque Meridian et l'atelier d'installation.
-// Dans l'atelier, chaque etape est une petite scene pilotee par son temps t (en secondes), rejouee en boucle.
+// L'atelier d'installation : chaque etape est une petite scene pilotee par son temps t (en secondes), rejouee en boucle.
 import * as THREE from "three";
 
 export const GAP = 20;
 
-export function decors({ part, flat, paint, ease, rnd, calm, billMat, boom }) {
+export function decors({ part, flat, paint, ease, calm, boom }) {
   const seg = (t, a, b) => ease((t - a) / (b - a));
   const mix = (a, b, k) => a + (b - a) * k;
   const metal = (color, roughness = 0.34, metalness = 0.85) => new THREE.MeshStandardMaterial({ color, roughness, metalness });
@@ -21,93 +20,7 @@ export function decors({ part, flat, paint, ease, rnd, calm, billMat, boom }) {
     return m;
   };
 
-  // ---- Le coffre de la Banque Meridian ----
-
-  const banque = new THREE.Group();
-  const vault = { t: 0, want: 0, wait: 0, seen: false };
-  const Y = 2.7, R = 2.3, BILLS = 90;
-  const flying = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.62, 0.3), billMat, BILLS);
-  const seeds = Array.from({ length: BILLS }, () => [Math.random(), rnd(-1, 1), rnd(-1, 1), rnd(0.12, 0.24), rnd(1, 4)]);
-  let door, wheel;
-  const rods = [];
-  {
-    const steel = metal(0xaab7b0), dark = metal(0x4a5a53, 0.45), brass = metal(0xd9a93c, 0.3);
-    const floor = part(new THREE.CircleGeometry(40, 48), new THREE.MeshStandardMaterial({ color: 0x1f4433, roughness: 0.75, metalness: 0 }));
-    floor.rotation.x = -Math.PI / 2;
-    const shape = new THREE.Shape([new THREE.Vector2(-18, 0), new THREE.Vector2(18, 0), new THREE.Vector2(18, 12), new THREE.Vector2(-18, 12)]);
-    const hole = new THREE.Path();
-    hole.absarc(0, Y, R, 0, Math.PI * 2, true);
-    shape.holes.push(hole);
-    const wall = part(new THREE.ExtrudeGeometry(shape, { depth: 0.7, bevelEnabled: false, curveSegments: 48 }), smooth(0x1c4635, { roughness: 0.8 }), 0, 0, -0.7);
-    banque.add(floor, wall, part(new THREE.TorusGeometry(R + 0.1, 0.16, 12, 72), brass, 0, Y, 0.02), part(new THREE.TorusGeometry(R + 0.62, 0.07, 10, 72), dark, 0, Y, 0.02));
-    for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; banque.add(part(new THREE.SphereGeometry(0.09, 10, 8), brass, Math.cos(a) * (R + 0.37), Y + Math.sin(a) * (R + 0.37), 0.04, false)); }
-    for (const x of [-9.4, -6.4, 6.4, 9.4]) banque.add(part(new THREE.BoxGeometry(0.7, 12, 0.5), smooth(0x15382a), x, 6, 0.1));
-    const name = tag("BANQUE MERIDIAN", 6.4, 0.9, 250, "#f2cf74");
-    name.position.set(0, 6.35, 0.1);
-    banque.add(name);
-
-    // La salle : lingots et liasses.
-    const room = part(new THREE.BoxGeometry(8, 5.6, 6), new THREE.MeshStandardMaterial({ color: 0x8a6424, roughness: 0.8, side: THREE.BackSide, emissive: 0x3a2404 }), 0, 2.75, -3.75, false);
-    room.receiveShadow = true;
-    banque.add(room, part(new THREE.BoxGeometry(5.6, 1, 1.4), smooth(0x5b3d17), 0, 0.5, -3.2));
-    const gold = new THREE.MeshStandardMaterial({ color: 0xffc64a, metalness: 0.75, roughness: 0.28, emissive: 0x6b4300 });
-    const cash = smooth(0x86c594, { emissive: 0x15371f });
-    for (const x of [-1.7, 1.7]) for (let row = 0; row < 5; row++) for (let i = 0; i < 5 - row; i++) banque.add(part(new THREE.BoxGeometry(0.42, 0.2, 0.7), gold, x + (i - (4 - row) / 2) * 0.46, 1.12 + row * 0.22, -3.1));
-    for (let i = 0; i < 24; i++) banque.add(part(new THREE.BoxGeometry(0.46, 0.15, 0.24), cash, (i % 3 - 1) * 0.5, 1.09 + Math.floor(i / 3) * 0.17 - (i % 3 === 1 ? 0 : 0.0), -3.1 + (i % 2) * 0.05));
-
-    // La porte, charniere a droite.
-    door = new THREE.Group();
-    door.position.set(R + 0.14, Y, 0.16);
-    const leaf = new THREE.Group();
-    leaf.position.x = -(R + 0.14);
-    door.add(leaf);
-    const disc = (r, d, mat, z) => { const m = part(new THREE.CylinderGeometry(r, r, d, 64), mat, 0, 0, z); m.rotation.x = Math.PI / 2; return m; };
-    leaf.add(disc(R - 0.05, 0.5, steel, 0), disc(R * 0.86, 0.12, dark, 0.29), disc(R * 0.36, 0.2, steel, 0.4), part(new THREE.TorusGeometry(R * 0.86, 0.05, 10, 72), brass, 0, 0, 0.35), disc(R * 0.8, 0.08, dark, -0.27));
-    for (let i = 0; i < 10; i++) {
-      const arm = new THREE.Group(), rod = part(new THREE.CylinderGeometry(0.1, 0.1, 0.95, 14), steel, 0, 1.36, 0.44);
-      arm.rotation.z = i / 10 * Math.PI * 2;
-      arm.add(rod, part(new THREE.BoxGeometry(0.34, 0.2, 0.2), brass, 0, 1.2, 0.42));
-      rods.push(rod);
-      leaf.add(arm);
-    }
-    wheel = new THREE.Group();
-    wheel.position.z = 0.66;
-    wheel.add(part(new THREE.TorusGeometry(0.66, 0.07, 12, 48), brass), disc(0.17, 0.24, brass, 0));
-    for (let i = 0; i < 5; i++) {
-      const s = new THREE.Group();
-      s.rotation.z = i / 5 * Math.PI * 2;
-      s.add(part(new THREE.CylinderGeometry(0.045, 0.045, 0.9, 10), brass, 0, 0.45, 0), part(new THREE.SphereGeometry(0.11, 14, 10), brass, 0, 0.92, 0));
-      wheel.add(s);
-    }
-    leaf.add(wheel);
-    flying.frustumCulled = false;
-    banque.add(door, flying);
-  }
-  const tell = () => document.dispatchEvent(new CustomEvent("coffre", { detail: vault.want }));
-  addEventListener("coffre", () => { vault.want = vault.want ? 0 : 1; vault.seen = true; tell(); });
   const d = new THREE.Object3D();
-  function driveBanque(dt, clock, active) {
-    if (active && !vault.seen && (vault.wait += dt) > 0.7) { vault.seen = true; vault.want = 1; tell(); }
-    const before = vault.t;
-    vault.t = calm ? vault.want : Math.min(1, Math.max(0, vault.t + (vault.want ? dt / 2.8 : -dt / 1.7)));
-    if (before < 0.42 && vault.t >= 0.42) boom(0.35, 40, 0.9);
-    if (before > 0.02 && vault.t <= 0.02) boom(0.5, 34, 1.2);
-    wheel.rotation.z = -seg(vault.t, 0, 0.4) * 7.5;
-    const pull = seg(vault.t, 0.28, 0.42);
-    for (const r of rods) r.position.y = 1.36 - pull * 0.34;
-    const open = seg(vault.t, 0.42, 1);
-    door.rotation.y = open * 1.95;
-    seeds.forEach(([p, x, y, speed, turn], i) => {
-      const u = (p + (calm ? 0 : clock * speed)) % 1, s = open * Math.sin(u * Math.PI);
-      d.position.set(x * (0.7 + u * 4.2), Y + y * (0.6 + u * 1.7) + Math.sin(clock + i) * 0.1, mix(-2.4, 7.5, u));
-      d.rotation.set(clock * turn * 0.6 + i, clock * turn * 0.4, i);
-      d.scale.setScalar(Math.max(s, 0.0001));
-      d.updateMatrix();
-      flying.setMatrixAt(i, d.matrix);
-    });
-    flying.instanceMatrix.needsUpdate = true;
-    return 5 + open * 34;
-  }
 
   // ---- L'atelier : quatre etapes en ligne ----
 
@@ -406,5 +319,5 @@ export function decors({ part, flat, paint, ease, rnd, calm, billMat, boom }) {
     s.run(s.t, clock);
   }
 
-  return { banque, atelier, driveBanque, driveAtelier, park };
+  return { atelier, driveAtelier, park };
 }

@@ -1,15 +1,16 @@
-// Decor 3D du site. Cinq plateaux partagent la meme scene : la route, le garage et le casino ici, la banque et l'atelier dans decors.js.
+// Decor 3D du site. Cinq plateaux partagent la meme scene : la route, le garage et le casino ici, la banque dans coffre.js, l'atelier dans decors.js.
 // La section visible choisit le plateau et le cadrage ; on ne dessine rien quand une section opaque couvre tout.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { decors, GAP } from "./decors.js";
+import { coffre } from "./coffre.js";
 
 // Les lettres peintes dans le decor ont besoin de la police du site.
 await Promise.race([Promise.allSettled([document.fonts.load("700 60px 'Barlow Condensed'"), document.fonts.load("600 30px Barlow")]), new Promise(r => setTimeout(r, 1500))]);
 
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const calm = document.documentElement.classList.contains("calme"); // choisi dans index.html
 const $ = s => document.querySelector(s);
 const canvas = $("#scene"), veil = $("#voile");
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
@@ -33,7 +34,10 @@ key.shadow.bias = -0.0004;
 key.shadow.normalBias = 0.03;
 Object.assign(key.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 70 });
 const pop = new THREE.PointLight(0xffb45a, 0, 40, 1.6);
-scene.add(hemi, key, key.target, pop);
+// Toujours presente, meme eteinte : changer le nombre de lumieres ferait saccader.
+const gyro = new THREE.PointLight(0xff2a18, 0, 30, 1.4);
+gyro.position.set(0, 2.9, -0.9);
+scene.add(hemi, key, key.target, pop, gyro);
 
 const flat = (color, more) => new THREE.MeshStandardMaterial({ color, roughness: 0.9, flatShading: true, ...more });
 const part = (geo, mat, x = 0, y = 0, z = 0, shadow = true) => {
@@ -188,6 +192,24 @@ function boom(power = 0.5, hz = 52, long = 1.1) {
   source.start();
 }
 
+// Le moteur de la foreuse, seulement quand le son est allume.
+let motor = null, level = 0;
+function hum(wish) {
+  const next = loud ? Math.round(wish * 20) / 20 : 0;
+  if (next === level || (!motor && !next)) return;
+  level = next;
+  if (!motor) {
+    audio ||= new AudioContext();
+    const low = audio.createBiquadFilter();
+    low.frequency.value = 850;
+    motor = audio.createGain();
+    motor.gain.value = 0;
+    for (const hz of [74, 111.5, 223]) { const o = audio.createOscillator(); o.type = "sawtooth"; o.frequency.value = hz; o.connect(low); o.start(); }
+    low.connect(motor).connect(audio.destination);
+  }
+  motor.gain.setTargetAtTime(level * 0.08, audio.currentTime, 0.08);
+}
+
 function fire(target) {
   if (!tank.gun || clock < tank.ready) return;
   tank.ready = clock + 0.55;
@@ -291,19 +313,20 @@ function play(name, once) {
 }
 addEventListener("gaston", () => play("Parler", true));
 
-const plus = decors({ part, flat, paint, ease, rnd, calm, billMat, boom });
+const plus = decors({ part, flat, paint, ease, calm, boom });
+const bank = coffre({ part, flat, paint, ease, rnd, calm, billMat, envelopeArt, boom, hum });
 
 // ---- Cadrages ----
 // x : position du sujet, a : angle autour, r : distance, h : hauteur, y : hauteur visee, sx/sy : place a l'ecran.
 
 const D = Math.PI / 180;
-const stages = { route: road, garage, casino, banque: plus.banque, atelier: plus.atelier };
+const stages = { route: road, garage, casino, banque: bank.root, atelier: plus.atelier };
 const shots = {
   accueil: { stage: "route", a: 158 * D, r: 13.6, h: 4.4, y: 3.1, z: 3.2, sx: 0.16, sy: 0.03 },
   josephine: { stage: "route", a: 322 * D, r: 14.8, h: 2.5, y: 1.8, z: 0, sx: -0.26, sy: 0.02 },
   garage: { stage: "garage", a: 8 * D, r: 8.6, h: 2.3, y: 0.85, z: 0, sx: 0.19, sy: 0.05 },
-  gaston: { stage: "casino", a: -14 * D, r: 5.3, h: 1.75, y: 1.36, z: 0.2, sx: -0.27, sy: 0.04 },
-  telecharger: { stage: "route", a: 360 * D, r: 16.5, h: 1.7, y: 1.9, z: 0, sx: 0, sy: -0.24 },
+  gaston: { stage: "casino", a: -14 * D, r: 4.1, h: 1.95, y: 1.42, z: 0.1, sx: -0.25, sy: 0.05 },
+  telecharger: { stage: "route", a: 360 * D, r: 21, h: 1.9, y: 1.9, z: 0, sx: 0, sy: -0.31 },
   banque: { stage: "banque", a: -15 * D, r: 16, h: 3.1, y: 3.1, z: 0, sx: 0.17, sy: -0.02 },
   pas1: { stage: "atelier", a: -9 * D, r: 12.8, h: 3.3, y: 1.75, z: 0, sx: 0.22, sy: 0.03 },
   pas2: { stage: "atelier", x: GAP, a: 11 * D, r: 12.2, h: 3.1, y: 1.95, z: 0, sx: -0.22, sy: 0.03 },
@@ -333,6 +356,9 @@ function enter(name) {
   scene.background = new THREE.Color(l.bg);
   pop.userData.base = l.pop;
   if (l.at) pop.position.set(...l.at);
+  pop.color.set(0xffb45a);
+  key.target.position.z = gyro.intensity = 0;
+  if (name === "banque") heist = window.banque.lis();
   if (name === "garage" && cars[car].state === "out") show(car);
   Object.assign(lens, wanted);
 }
@@ -379,7 +405,7 @@ addEventListener("son", e => { loud = e.detail; });
 // ---- Image par image ----
 
 let intro = calm ? 1 : 0;
-let clock = 0, travelled = 0, sway = 0, dust = 0;
+let clock = 0, travelled = 0, sway = 0, dust = 0, heist = 0;
 const v = new THREE.Vector3(), dummy = new THREE.Object3D(), eye = new THREE.Vector3();
 
 function driveRoad(dt) {
@@ -498,10 +524,10 @@ function tick(ms) {
   const dt = Math.min((ms - last) / 1000, 0.05);
   slow = mix(slow, ms - last, 0.04);
   last = ms;
-  if (document.hidden) { slow = 16; return; }
+  if (document.hidden) { slow = 16; hum(0); return; }
   if (slow > 30 && sharp > 0.55 && clock > 2) { sharp *= 0.8; slow = 16; resize(); }
   frameFor();
-  if (!wantedStage) return;
+  if (!wantedStage) { hum(0); return; }
   clock += dt;
   if (!stage) { enter(wantedStage); dark = 0; }
   else if (wantedStage !== stage) {
@@ -517,17 +543,28 @@ function tick(ms) {
   for (const k of Object.keys(lens)) lens[k] = near(lens[k], wanted[k], calm ? 60 : 7, dt);
   sway = near(sway, calm ? 0 : mouse.x, 2.5, dt);
   shake = near(shake, 0, 7, dt);
+  const tall = camera.aspect < 0.9;
+  let film = null;
+  if (stage !== "banque") hum(0);
   if (stage === "route") driveRoad(dt); else if (stage === "garage") driveGarage(dt); else if (stage === "casino") driveCasino(dt);
-  else if (stage === "banque") pop.userData.base = plus.driveBanque(dt, clock, plan === "banque");
+  else if (stage === "banque") {
+    heist = window.FIGE?.coffre ?? near(heist, window.banque.lis(), calm ? 60 : 6, dt);
+    window.banque.montre(heist);
+    film = bank.drive(dt, clock, heist, tall, camera.aspect);
+    hemi.intensity = film.hemi;
+    key.position.set(...film.key);
+    key.target.position.z = film.keyZ;
+    pop.position.copy(film.popAt); pop.color.copy(film.popColor); pop.userData.base = film.pop;
+    gyro.intensity = film.gyro; gyro.color.copy(film.gyroColor);
+  }
   else {
     plus.driveAtelier(dt, clock, ["pas1", "pas2", "pas3", "pas4"].indexOf(plan));
     pop.position.x = lens.x + 3;
   }
-  key.position.x = looks[stage].key[2][0] + lens.x;
+  if (!film) key.position.x = looks[stage].key[2][0] + lens.x;
   key.target.position.x = lens.x;
 
-  const tall = camera.aspect < 0.9;
-  let r = lens.r * (tall ? ({ garage: 2, banque: 1.6, atelier: 1.72 }[stage] || 1.55) : clamp(1.7 / camera.aspect, 1, 1.35));
+  let r = lens.r * (tall ? ({ garage: 2, atelier: 1.72 }[stage] || 1.55) : clamp(1.7 / camera.aspect, 1, 1.35));
   if (stage === "garage") r *= mix(0.62, 1, clamp((cars[car].long - 2.4) / 2.3, 0, 1));
   // Plongee d'ouverture : la camera descend du ciel jusqu'au char.
   intro = stage === "route" && scrollY < innerHeight * 0.4 ? window.FIGE?.intro ?? Math.min(1, intro + dt / 3.6) : 1;
@@ -537,8 +574,14 @@ function tick(ms) {
   eye.set(lens.x + Math.sin(a) * r, lens.h * (tall ? 1.2 : 1) + dive * 15, Math.cos(a) * r + lens.z * 0.3);
   camera.position.copy(eye).add(v.set(rnd(-1, 1), rnd(-1, 1), 0).multiplyScalar(shake * 0.07));
   camera.lookAt(lens.x, lens.y, lens.z);
-  const w = innerWidth, h = innerHeight, sx = tall ? 0 : lens.sx * (1 - dive), sy = tall ? (stage === "casino" || stage === "atelier" ? -0.25 : lens.sy < -0.1 ? -0.16 : -0.19) : lens.sy;
-  camera.setViewOffset(w, h, -sx * w, -sy * h, w, h);
+  if (film) {
+    camera.position.copy(film.eye).add(v.set(rnd(-1, 1), rnd(-1, 1), 0).multiplyScalar(film.shake * 0.03));
+    camera.position.x += sway * 0.12;
+    camera.lookAt(film.look);
+  }
+  camera.fov = film ? film.fov : 38;
+  const w = innerWidth, h = innerHeight, sx = tall ? 0 : film ? film.sx : lens.sx * (1 - dive), sy = tall ? (film ? film.sy : stage === "casino" || stage === "atelier" ? -0.25 : lens.sy < -0.1 ? -0.16 : -0.19) : lens.sy;
+  camera.setViewOffset(w, h, -sx * w, -sy * h, w, h); // met aussi la focale a jour
 
   pop.userData.flash = near(pop.userData.flash || 0, 0, 13, dt);
   pop.intensity = (pop.userData.base || 0) + pop.userData.flash * 900;

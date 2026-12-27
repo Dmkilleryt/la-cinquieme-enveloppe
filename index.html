@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="fr-CA">
+<html lang="fr-CA" class="calme">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>La cinquième enveloppe</title>
-<meta name="claude:search" content="Site 3D du mod La cinquième enveloppe et Les Sept Larmes pour Schedule I. Un char roule sur une route forestière au coucher du soleil et tire sur cinq enveloppes. On y voit aussi le garage Clé d'or, Gaston au casino, le coffre de la Banque Meridian, des captures du jeu, le bouton Télécharger et l'installation racontée en quatre scènes 3D.">
-<meta name="description" content="Treize missions, trois fins et un char d'assaut. Mod solo en français pour Schedule I.">
+<meta name="claude:search" content="Site 3D du mod La cinquième enveloppe et Les Sept Larmes pour Schedule I. Un char roule sur une route forestière au coucher du soleil et tire sur cinq enveloppes. En défilant, une foreuse perce le coffre de la Banque Meridian et on entre dedans. On y voit aussi le garage Clé d'or, Gaston au casino, des captures du jeu, le bouton Télécharger et l'installation racontée en quatre scènes 3D.">
+<meta name="description" content="Treize missions, trois fins et un char d'assaut. Mod gratuit en français pour Schedule I.">
 <meta property="og:title" content="La cinquième enveloppe + Les Sept Larmes">
-<meta property="og:description" content="Treize missions, trois fins et un char d'assaut. Mod solo en français pour Schedule I.">
+<meta property="og:description" content="Treize missions, trois fins et un char d'assaut. Mod gratuit en français pour Schedule I.">
 <meta property="og:image" content="https://dmkilleryt.github.io/la-cinquieme-enveloppe/img/accueil.jpg">
 <meta property="og:url" content="https://dmkilleryt.github.io/la-cinquieme-enveloppe/">
 <meta property="og:type" content="website">
@@ -16,101 +16,158 @@
 <link rel="preload" as="image" href="img/decor.jpg">
 <meta name="theme-color" content="#091c15">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap">
+<script>
+// Les animations suivent le reglage de l'appareil, sauf si le visiteur choisit autrement ici (bouton, ou ?anime=1 dans l'adresse).
+{
+  const lu = new URLSearchParams(location.search).get("anime");
+  let choix = lu;
+  try { if (lu) localStorage.setItem("c5-anime", lu); else choix = localStorage.getItem("c5-anime"); } catch {}
+  if (choix === "1" || (choix !== "0" && !matchMedia("(prefers-reduced-motion: reduce)").matches)) document.documentElement.classList.remove("calme");
+}
+</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
-:root{color-scheme:dark;--deep:#091c15;--pine:#0f2b20;--sand:#f5dfa0;--paper:#fff9e8;--ink:#14231b;--red:#c22c1e}
+/* Une seule chose rouge par ecran : le telechargement. */
+:root{color-scheme:dark;--deep:#091c15;--sand:#f5dfa0;--paper:#fff6dc;--ink:#14231b;--red:#c22c1e;--titre:Shrikhand,Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--deep);color:var(--paper);font:18px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;line-height:.95;margin:0;text-wrap:balance}
-h1{font-size:clamp(54px,9.4vw,148px);letter-spacing:-.015em}
-h2{font-size:clamp(42px,6.4vw,96px);letter-spacing:-.01em}h3{font-size:28px;line-height:1.05}
-p{margin:0;max-width:52ch;text-wrap:pretty}a{color:inherit}img,video{display:block;max-width:100%}
-:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+body{margin:0;background:var(--deep);color:var(--paper);font:19px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--titre);font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(50px,6.7vw,116px);letter-spacing:-.01em;text-shadow:.035em .045em 0 #0b2419}
+h2{font-size:clamp(42px,5.8vw,92px);letter-spacing:-.01em}
+p{margin:0;max-width:38ch;text-wrap:pretty}a{color:inherit}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--sand);outline-offset:4px}
 #fond,#scene,#voile{position:fixed;inset:0;width:100%;height:100%}
 #fond{background:var(--deep) url(img/decor.jpg) 72% center/cover}
 #scene{opacity:0;transition:opacity .8s}.pret #scene{opacity:1}
 #voile{background:var(--deep);opacity:0;pointer-events:none}
-nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:24px;padding:14px max(4vw,16px);background:linear-gradient(#091c15e0,#091c1500)}
-nav a:not(.btn){text-decoration:none;font-weight:600;padding:10px 0}nav a:not(.btn):hover,nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
-nav button{margin-left:auto}
-.btn,.key{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:4px;font:600 18px Barlow,sans-serif;cursor:pointer;text-decoration:none}
-.btn{background:var(--red);color:#fff;transition:background .2s,transform .2s}.btn:hover{background:#9e2015}.btn:active{transform:translateY(2px)}
-.btn.big{font:700 clamp(30px,4vw,48px)/1 "Barlow Condensed",Impact,sans-serif;padding:22px 44px;box-shadow:0 8px 0 #6f150c}
-.btn.big:hover{transform:translateY(3px);box-shadow:0 5px 0 #6f150c}.btn.big:active{transform:translateY(8px);box-shadow:none}
-.key{background:#091c15b8;color:var(--paper);border:1px solid #fff9e880}.key:hover,.key[aria-pressed=true]{background:var(--sand);color:var(--ink)}
+
+nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:30px;padding:16px max(4vw,16px)}
+#haut::before{content:"";position:absolute;inset:0 0 -30px;z-index:-1;background:linear-gradient(#091c15c7,#091c1500);pointer-events:none}
+#haut a:not(.btn){text-decoration:none;font-weight:600;padding:10px 0}#haut a:not(.btn):hover,#haut a[aria-current]{color:var(--sand);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+#son{margin-left:auto;width:48px;height:48px;padding:11px;border:0;background:none;color:var(--paper);cursor:pointer}#son:hover{color:var(--sand)}
+#son svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#son[aria-pressed=true] .muet,#son[aria-pressed=false] .onde{display:none}
+#haut .btn{transition:opacity .25s,visibility .25s,background .2s}.pli-vu #haut .btn{opacity:0;visibility:hidden}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:0;border-radius:5px;background:var(--red);color:#fff;font:600 18px/1.2 Barlow,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s}.btn:hover{background:#a02216}
+.btn.sable{background:var(--sand);color:var(--ink)}.btn.sable:hover{background:var(--paper)}
+.key{display:inline-flex;align-items:center;min-height:48px;padding:6px 0;border:0;background:none;color:inherit;font:600 18px/1.2 Barlow,sans-serif;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px;cursor:pointer}.key:hover{color:var(--sand)}
+
+/* Le bouton de telechargement est la cinquieme enveloppe : elle s'ouvre quand on s'approche. */
+.pli{--l:min(380px,82vw);position:relative;isolation:isolate;display:block;width:var(--l);aspect-ratio:380/152;margin-top:calc(var(--l)*.19);perspective:900px;color:#fff;text-decoration:none;filter:drop-shadow(0 7px 0 #5a1009);transition:translate .2s,filter .2s}
+.pli::before,.pli::after{content:"";position:absolute;inset:0;border-radius:6px}
+.pli::before{z-index:-3;background:#6d140b}
+.pli::after{z-index:-1;background:conic-gradient(at 50% 50%,#ad2417 111.8deg,var(--red) 0 248.2deg,#ad2417 0);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+.pli i{position:absolute;z-index:-2;inset:9% 5% 12%;padding-top:2.5%;border-radius:3px;background:var(--paper);color:var(--ink);font:400 calc(var(--l)*.066)/1.2 var(--titre);text-align:center;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.pli s{position:absolute;z-index:0;inset:0 0 auto;height:58%;border-radius:6px 6px 0 0;background:linear-gradient(#d23a2b,#c8321f);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .35s,z-index 0s .12s}
+.pli b{position:absolute;inset:auto 0 9%;font:400 calc(var(--l)*.125)/1.1 var(--titre);text-align:center;text-shadow:0 2px 0 #7d170d}
+.pli:is(:hover,:focus-visible,.ouvre) s{transform:rotateX(180deg);z-index:-4;filter:brightness(.62)}
+.pli:is(:hover,:focus-visible,.ouvre) i{transform:translateY(-37%)}
+.pli:active{translate:0 5px;filter:drop-shadow(0 2px 0 #5a1009)}
+.pli.attend{pointer-events:none}.pli.attend b{font-size:calc(var(--l)*.105);bottom:12%}
+
 main{position:relative;z-index:1}
-section{position:relative}#garage{touch-action:pan-y}
-.vue{min-height:135svh;padding:110px max(6vw,18px) 60px}
-.vue:first-child{min-height:120svh}
-.mot{position:sticky;top:0;min-height:calc(100svh - 60px);max-width:660px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:20px}
-.droite .mot{margin-left:auto;max-width:min(560px,40vw)}
-.vue::before{content:"";position:absolute;inset:0 38% 0 0;background:linear-gradient(90deg,#091c15d9,#091c1500);pointer-events:none}
-.droite::before{inset:0 0 0 38%;background:linear-gradient(270deg,#091c15d9,#091c1500)}
-#telecharger::before{inset:40% 0 0;background:linear-gradient(#091c1500,#091c15f2 42%)}
-#telecharger .mot{max-width:none;align-items:center;text-align:center;justify-content:flex-end;padding-bottom:5svh}
-.rang{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.compte{min-height:1.6em;font-weight:600;color:var(--sand)}
-.prix{font:700 34px/1 "Barlow Condensed",Impact,sans-serif;color:var(--sand)}
-blockquote{margin:0;font:600 clamp(27px,3vw,42px)/1.15 "Barlow Condensed",Impact,sans-serif;min-height:3.5em;max-width:21ch}
-.plein{background:var(--sand);color:var(--ink);padding:clamp(60px,9vw,130px) 0;overflow:hidden}
+section{position:relative}#garage{touch-action:pan-y;cursor:grab}
+.vue{min-height:130svh;padding:100px max(6vw,18px) 60px}
+.mot{position:sticky;top:0;min-height:calc(100svh - 60px);max-width:640px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:22px}
+.droite .mot{margin-left:auto;max-width:min(540px,40vw)}
+.vue::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b2419e0,#0b241999 30%,#0b241900 58%);pointer-events:none}
+.droite::before{transform:scaleX(-1)}
+#accueil{min-height:120svh}#accueil .mot{max-width:min(860px,60vw)}
+#accueil::before{background:radial-gradient(78% 74% at 0 58%,#0b2419eb,#0b2419a6 45%,#0b241900)}
+#telecharger::before{background:linear-gradient(#0b241900 38%,#0b2419f2 72%)}
+#telecharger .mot{max-width:none;align-items:center;text-align:center;justify-content:flex-end;padding-bottom:2svh;gap:14px}#telecharger p{max-width:none}
+#telecharger h2{font-size:clamp(38px,4.7vw,74px)}#telecharger .pli{--l:min(420px,84vw)}#telecharger .attend{margin-top:6px}
+.rang{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center}
+.compte{font-weight:600;color:var(--sand);min-height:1.6em}
+.prix{font:400 38px/1.1 var(--titre);color:var(--sand)}
+#choix .key{text-decoration-color:#0000}#choix [aria-pressed=true]{color:var(--sand);text-decoration-color:currentColor}
+blockquote{margin:0;font:400 clamp(28px,3vw,44px)/1.18 var(--titre);min-height:3.6em;max-width:19ch}
+#animer{display:none}.calme #animer{display:flex}
+
+#banque{min-height:600svh}#banque .mot{display:grid;align-content:center;max-width:min(500px,38vw)}
+.acte{grid-area:1/1;align-self:center;display:grid;gap:22px;justify-items:start;opacity:0;transform:translateY(26px);transition:opacity .4s,transform .4s;pointer-events:none}.acte.on{opacity:1;transform:none;pointer-events:auto}.acte.passe{transform:translateY(-26px)}
+.acte h3{font-size:clamp(32px,3.6vw,54px)}.jauge{width:100%;height:12px;border-radius:6px;overflow:hidden;background:#fff6dc33}.jauge i{display:block;height:100%;background:var(--sand);transform:scaleX(0);transform-origin:left}
+.butin{margin:0;display:grid;gap:22px}.butin div{opacity:0;transform:translateX(-22px);transition:opacity .4s,transform .4s}.butin .on{opacity:1;transform:none}dt{font:400 27px/1.1 var(--titre);color:var(--sand)}dd{margin:4px 0 0;max-width:38ch}
+
+.plein{background:#0b2419;padding:clamp(60px,8vw,120px) 0;overflow:hidden}
 .plein .bord{padding:0 max(6vw,18px)}
 .ruban{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:44px 22vw 30px;perspective:1300px;scrollbar-width:none}
-.ruban figure{flex:none;width:min(860px,72vw);margin:0;scroll-snap-align:center;transform-style:preserve-3d}
-.ruban img{width:100%;aspect-ratio:16/9;object-fit:cover;box-shadow:0 26px 50px #14231b66}
+.ruban figure{flex:none;width:min(860px,72vw);margin:0;scroll-snap-align:center}
+.ruban img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px;box-shadow:0 26px 50px #04100b99}
 figcaption{padding-top:14px;font-weight:600}
-.plein .key{background:none;color:var(--ink);border-color:var(--ink)}.plein .key:hover{background:var(--ink);color:var(--paper)}
-.besoin{max-width:46ch}
-#banque .mot{max-width:min(520px,40vw)}.pas{min-height:185svh}.pas .mot{max-width:min(560px,42vw)}.pas h2{font-size:clamp(40px,5.4vw,82px)}
-.cmd{display:flex;gap:12px;align-items:center;justify-content:space-between;width:100%;background:#091c15d9;border:1px solid #fff9e840;border-radius:4px;padding:10px 10px 10px 16px}code{font:600 15px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.cmd .key{flex:none}
-#etapes{inset:auto 0 0;justify-content:center;gap:8px;padding:12px 16px;background:linear-gradient(#091c1500,#091c15e0);transform:translateY(110%);visibility:hidden;transition:transform .35s,visibility .35s}
+
+.pas{min-height:165svh}.pas .mot{max-width:min(540px,42vw)}.pas h2{font-size:clamp(38px,4.8vw,76px)}.pas p{max-width:44ch}
+.cmd{display:flex;gap:16px;align-items:center;justify-content:space-between;width:100%;background:#091c15d9;border-radius:5px;padding:6px 18px}code{font:600 15px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.cmd .key{flex:none}
+#etapes{inset:auto 0 0;justify-content:center;gap:4px;padding:14px 16px;transform:translateY(110%);visibility:hidden;transition:transform .35s,visibility .35s}
 [data-pas] #etapes{transform:none;visibility:visible}
-#etapes a{display:flex;gap:8px;align-items:center;min-height:44px;padding:10px 18px;border-radius:4px;background:#091c15d9;border:1px solid #fff9e840;text-decoration:none}
-#etapes a:hover{border-color:var(--sand)}#etapes a[aria-current]{background:var(--sand);color:var(--ink);border-color:var(--sand)}#etapes a.fait b{color:#7fdc9d}#etapes a.fait[aria-current] b{color:#1b6a38}
-footer{position:relative;z-index:1;background:var(--deep);padding:26px max(6vw,18px) 40px;font-size:15px;border-top:1px solid #fff9e833}footer p{max-width:90ch}
-@media(max-width:760px){nav{gap:14px;background:linear-gradient(#091c15f7 55%,#091c1500);padding-bottom:26px}nav a:not(.btn){display:none}nav button{margin-left:0;margin-right:auto}
-.vue{min-height:120svh}.mot{justify-content:flex-end;padding-bottom:9svh;gap:12px}.vue::before,.droite::before{inset:34% 0 0;background:linear-gradient(#091c1500,#091c15eb 55%)}
-.droite .mot,#banque .mot,.pas .mot{margin:0;max-width:none}.pas{min-height:165svh}.pas .mot{gap:10px;min-height:100svh;padding-bottom:88px}.pas h2{font-size:38px}.pas p{font-size:16.5px;line-height:1.45}#etapes a{padding:10px 14px}#etapes span{display:none}#etapes a[aria-current] span{display:inline}blockquote{min-height:4.7em}.ruban{padding-inline:9vw;gap:16px}.ruban figure{width:82vw}}
-@media(max-width:760px){#etapes a{display:flex}}@media(max-height:680px) and (min-width:761px){.pas .mot{gap:12px;padding:64px 0 70px}.pas h2{font-size:40px}.pas p{font-size:16px;line-height:1.45}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#scene,.btn,#etapes{transition:none}}
+#etapes a{display:flex;gap:8px;align-items:center;min-height:46px;padding:10px 18px;border-radius:5px;background:#091c15d9;text-decoration:none}
+#etapes a:hover{color:var(--sand)}#etapes a[aria-current]{background:var(--sand);color:var(--ink)}#etapes a.fait b{color:#7fdc9d}#etapes a.fait[aria-current] b{color:#1b6a38}
+footer{position:relative;z-index:1;background:var(--deep);padding:34px max(6vw,18px) 90px;font-size:15px}footer p{max-width:90ch}footer .key{font-size:15px}
+
+@media(max-width:760px){body{font-size:17.5px}#haut a:not(.btn){display:none}#son{margin:0 auto 0 -11px}
+.vue{min-height:120svh}.mot{justify-content:flex-end;padding-bottom:7svh;gap:14px}.vue::before{display:none}.mot::before{content:"";position:absolute;inset:0 calc(-1*max(6vw,18px)) -60px;z-index:-1;background:linear-gradient(#0b241900 34%,#0b2419e6 62%);pointer-events:none}
+h1{font-size:min(50px,12.4vw)}#accueil .mot,.droite .mot,#banque .mot,.pas .mot{margin:0;max-width:none}blockquote{min-height:4.8em}
+#banque{min-height:520svh}#banque .mot{align-content:end}.acte{align-self:end;gap:12px}.butin{gap:12px}dt{font-size:22px}dd{font-size:16px;line-height:1.35;margin-top:2px}
+.ruban{padding-inline:9vw;gap:16px}.ruban figure{width:82vw}
+.pas{min-height:150svh}.pas .mot{gap:12px;min-height:100svh;padding-bottom:92px}.pas h2{font-size:36px}.pas p{font-size:16.5px;line-height:1.45}#etapes a{padding:10px 14px}#etapes span{display:none}#etapes a[aria-current] span{display:inline}}
+@media(hover:none){#accueil .pli:not(.attend) s{transform:rotateX(180deg);z-index:-4;filter:brightness(.62)}#accueil .pli i{transform:translateY(-37%)}}
+@media(max-height:680px) and (min-width:761px){.pli,#telecharger .pli{--l:310px}#telecharger h2{font-size:46px}h1{font-size:clamp(50px,7vw,84px)}.pas .mot{gap:12px;padding:64px 0 70px}.pas h2{font-size:38px}.pas p{font-size:16px;line-height:1.45}.butin{gap:12px}}
+.calme{scroll-behavior:auto}.calme :is(#scene,.btn,.pli,.pli i,.pli s,#etapes,.acte,.butin div){transition:none}.calme #banque{min-height:120svh}.calme #banque .mot{position:relative}.calme .acte{grid-area:auto;opacity:1;transform:none;pointer-events:auto}.calme .butin div{opacity:1;transform:none}.calme .acte+.acte{margin-top:28px}.calme :is(#forage,#percer){display:none}
 </style>
 </head>
 <body>
 <div id="fond"></div><canvas id="scene" aria-hidden="true"></canvas><div id="voile"></div>
-<nav aria-label="Principale"><a href="#banque">Banque</a><a href="#garage">Garage</a><a href="#gaston">Gaston</a><a href="#captures">Captures</a><a href="#installer">Installer</a><button class="key" id="son" aria-pressed="false">Son</button><a class="btn" data-mod>Télécharger</a></nav>
+<nav id="haut" aria-label="Principale"><a href="#banque">Le coffre</a><a href="#captures">Captures</a><a href="#installer">Installer</a><button id="son" aria-pressed="false" aria-label="Son" title="Son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="onde" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="muet" d="m17 9.5 5 5m0-5-5 5"/></svg></button><a class="btn" data-mod>Télécharger</a></nav>
 
 <main>
-<section class="vue" data-plan="accueil"><div class="mot">
+<section class="vue" data-plan="accueil" id="accueil"><div class="mot">
 <h1>La cinquième enveloppe</h1>
-<p>Treize missions, trois fins et un char d'assaut. Un mod solo en français pour Schedule I.</p>
-<div class="rang"><a class="btn big" data-mod>Télécharger</a><button class="key" id="feu">Tirer</button></div>
-<p class="compte" id="compte" aria-live="polite">Vise avec la souris et abats les cinq enveloppes.</p>
+<p>Treize missions, trois fins et un char d'assaut. Un mod en français pour Schedule I.</p>
+<a class="pli" data-mod><i aria-hidden="true">Gratuit</i><s aria-hidden="true"></s><b>Télécharger</b></a>
+<p class="compte" id="compte" aria-live="polite"></p>
+<div class="rang" id="animer"><p>Ton appareil coupe les animations.</p><button class="key" data-anime="1">Les activer</button></div>
 </div></section>
 
 <section class="vue droite" data-plan="josephine" id="josephine"><div class="mot">
 <h2>Joséphine</h2>
-<p>Vingt obus et une mitrailleuse. Elle dort sous le manoir jusqu'à ce que tu trouves la clé, et cinq millions.</p>
+<p>Vingt obus et une mitrailleuse. Elle dort sous le manoir jusqu'à ce que tu trouves la clé.</p>
 <p class="prix">5 000 000 $</p>
 </div></section>
 
 <section class="vue" data-plan="banque" id="banque"><div class="mot">
+<div class="acte on">
 <h2>La Banque Meridian</h2>
-<p>Le hall accueille les clients de 8 h à 18 h. Tu peux entrer, regarder et repartir. Le jeu te montre le risque avant que tu touches au coffre.</p>
-<button class="key" id="coffre">Ouvrir le coffre</button>
+<p>Entre comme un client. Ou descends au coffre avec une perceuse.</p>
+<button class="btn sable" id="percer">Percer le coffre</button>
+</div>
+<div class="acte" id="forage">
+<h3 id="etape">Étape 1 : la plaque</h3>
+<div class="jauge"><i id="mords"></i></div>
+<p id="alerte">La perceuse part. L'alarme aussi.</p>
+</div>
+<div class="acte">
+<h2>T'es dedans</h2>
+<dl class="butin">
+<div><dt>Un sac, 20 000 $</dt><dd>Pour toute l'équipe, une seule fois.</dd></div>
+<div><dt>Cinq enveloppes</dt><dd>Quatre ont un matricule de police. CaseOh veut lire la dernière.</dd></div>
+<div><dt>La police t'attend</dt><dd>Sème-la, puis rapporte le sac au motel.</dd></div>
+<div><dt>Si tu te fais prendre</dt><dd>Zéro dollar, et sept jours avant de réessayer.</dd></div>
+</dl>
+</div>
 </div></section>
 
 <section class="vue" data-plan="garage" id="garage"><div class="mot">
 <h2 id="cnom">Porsche 911 GT3 RS</h2>
 <p id="ctexte"></p><p class="prix" id="cprix"></p>
 <div class="rang" id="choix" role="group" aria-label="Choisir un véhicule"></div>
-<p>Glisse sur l'image pour faire tourner le véhicule.</p>
 </div></section>
 
 <section class="vue droite" data-plan="gaston" id="gaston"><div class="mot">
 <h2>Gaston</h2>
-<blockquote id="replique" aria-live="polite">« Je perds pas. Je surveille. C’est plus cher. »</blockquote>
-<p>Il attend à la table de blackjack. Il connaît l'histoire des Sept Larmes, et il ne la raconte pas au premier venu.</p>
-<button class="key" id="parler">Lui parler</button>
+<blockquote id="replique" aria-live="polite">« Je perds pas. Je surveille. C’est plus cher. »</blockquote>
+<button class="btn sable" id="parler">Lui parler</button>
 </div></section>
 
 <section class="plein" data-plan="" id="captures">
@@ -121,57 +178,83 @@ footer{position:relative;z-index:1;background:var(--deep);padding:26px max(6vw,1
 
 <section class="vue" data-plan="telecharger" id="telecharger"><div class="mot">
 <h2>Joséphine t'attend</h2>
-<a class="btn big" data-mod>Télécharger</a>
-<p id="etat" aria-live="polite">Version 0.7.0 pour Windows, environ 110 Mo.</p>
-<p class="besoin">MelonLoader et S1API sont dans le pack. Il te faut aussi Schedule I sur Steam, version 0.4.8f10, et .NET 6, gratuit. <a href="#installer">Voir l'installation en 3D</a></p>
+<a class="pli" data-mod><i aria-hidden="true">Gratuit</i><s aria-hidden="true"></s><b>Télécharger</b></a>
+<p id="etat" aria-live="polite">Pour Schedule I 0.4.8f10 sur Windows, environ 110 Mo. MelonLoader et S1API sont déjà dedans.</p>
+<a class="key" href="#installer">Voir l'installation en 4 étapes</a>
 </div></section>
 
 <section class="vue pas" data-plan="pas1" id="installer"><div class="mot">
 <h2>Copie tes sauvegardes</h2>
 <p>C'est une version de test, alors garde une copie. Ferme le jeu, appuie sur Windows + R, colle cette adresse, puis copie le dossier Saves sur ton bureau.</p>
 <div class="cmd"><code>%USERPROFILE%\AppData\LocalLow\TVGS\Schedule I</code><button class="key" id="copier">Copier</button></div>
-<button class="key" data-suite="pas2">C'est fait, la suite</button>
+<button class="btn sable" data-suite="pas2">C'est fait, la suite</button>
 </div></section>
 
 <section class="vue pas droite" data-plan="pas2" id="pas2"><div class="mot">
 <h2>Installe .NET 6</h2>
-<p>C'est un programme gratuit de Microsoft, et le mod en a besoin pour démarrer. Ouvre le fichier et suis les boutons. Une version plus récente ne le remplace pas.</p>
-<div class="rang"><a class="btn" href="https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.36-windows-x64-installer">Obtenir .NET 6</a><button class="key" data-suite="pas3">C'est fait, la suite</button></div>
+<p>C'est gratuit, ça vient de Microsoft et le mod en a besoin pour démarrer. Ouvre le fichier et suis les boutons. Une version plus récente ne le remplace pas.</p>
+<div class="rang"><a class="btn" href="https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-6.0.36-windows-x64-installer">Obtenir .NET 6</a><button class="btn sable" data-suite="pas3">C'est fait, la suite</button></div>
 </div></section>
 
 <section class="vue pas" data-plan="pas3" id="pas3"><div class="mot">
 <h2>Glisse le pack dans le jeu</h2>
 <p>Dans Steam, clic droit sur Schedule I, puis Gérer et Parcourir les fichiers locaux. Ouvre le ZIP, sélectionne tout et glisse-le dans ce dossier, à côté de Schedule I.exe. Accepte la fusion.</p>
-<p>Tu as déjà des mods ? Prends seulement CinquiemeEnveloppe.dll, dans le dossier Mods du ZIP.</p>
-<div class="rang"><a class="btn" data-mod>Télécharger le pack</a><button class="key" data-suite="pas4">C'est fait, la suite</button></div>
+<p>Tu as déjà des mods ? Prends seulement CinquiemeEnveloppe.dll, dans le dossier Mods du ZIP.</p>
+<div class="rang"><a class="btn" data-mod>Télécharger</a><button class="btn sable" data-suite="pas4">C'est fait, la suite</button></div>
 </div></section>
 
 <section class="vue pas droite" data-plan="pas4" id="pas4"><div class="mot">
 <h2>Va au motel</h2>
-<p>Lance le jeu depuis Steam. Le premier démarrage est long et une console noire s'ouvre : laisse-la ouverte.</p>
+<p>Lance le jeu depuis Steam. Le premier démarrage est long et une console noire s'ouvre : laisse-la ouverte.</p>
 <p>Crée une nouvelle partie, termine l'accueil en ville, puis approche-toi des premières chambres du motel. Surveille ton téléphone.</p>
 <a class="key" href="guide.html">Commandes et dépannage</a>
 </div></section>
 </main>
-<footer><p>Mod de fans gratuit et non officiel, conçu avec l'aide d'outils d'IA. Schedule I appartient à TVGS. MelonLoader est de LavaGang, S1API est de ifBars. Ni TVGS, ni les constructeurs, ni les personnes évoquées ne l'ont approuvé. Modèles 3D générés avec Meshy.</p></footer>
+<footer><p>Mod de fans gratuit et non officiel, conçu avec l'aide d'outils d'IA. Schedule I appartient à TVGS. MelonLoader est de LavaGang, S1API est de ifBars. Ni TVGS, ni les constructeurs, ni les personnes évoquées ne l'ont approuvé. Modèles 3D générés avec Meshy.</p><button class="key" id="figer" data-anime="0">Couper les animations</button></footer>
 <nav id="etapes" aria-label="Étapes d'installation"><a href="#installer"><b>1</b><span>Sauvegardes</span></a><a href="#pas2"><b>2</b><span>.NET 6</span></a><a href="#pas3"><b>3</b><span>Le pack</span></a><a href="#pas4"><b>4</b><span>Le motel</span></a></nav>
 
 <script src="lien.js"></script>
 <script>
 {
-const invite = matchMedia("(pointer: coarse)").matches ? "Touche les cinq enveloppes pour les abattre." : "Vise avec la souris et abats les cinq enveloppes.";
-const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const calme = document.documentElement.classList.contains("calme");
 const $ = s => document.querySelector(s), tell = (n, d) => dispatchEvent(new CustomEvent(n, { detail: d }));
-const url = window.MOD_URL || "";
-for (const b of document.querySelectorAll("[data-mod]")) {
-  if (url) { b.href = url; b.setAttribute("download", ""); }
-  else { b.href = "#telecharger"; }
-  b.addEventListener("click", () => { tell("feu"); if (url) $("#etat").textContent = "Le téléchargement est parti. L'installation t'attend juste en dessous."; });
-}
-if (!url) $("#etat").textContent = "Le pack final arrive bientôt. Version 0.7.0 pour Windows, environ 110 Mo.";
+// On arrive au milieu de la section, la ou la camera est posee.
+const vers = id => { const s = document.getElementById(id); scrollTo({ top: s.offsetTop + Math.max(0, (s.offsetHeight - innerHeight) / 2), behavior: calme ? "auto" : "smooth" }); };
 
+const url = window.MOD_URL || "", final = $("#telecharger .pli");
+for (const b of document.querySelectorAll("[data-mod]")) {
+  if (url) { b.href = url; b.setAttribute("download", ""); } else b.href = "#telecharger";
+  b.addEventListener("click", () => {
+    tell("feu");
+    if (!url) return;
+    $("#etat").textContent = "Le téléchargement est parti. Voici comment l'installer.";
+    if (!b.closest(".pas")) setTimeout(vers, 1600, "installer");
+  });
+}
+if (!url) {
+  final.classList.add("attend"); final.removeAttribute("href"); final.setAttribute("aria-disabled", "true");
+  final.querySelector("b").textContent = "Bientôt prêt";
+  $("#etat").textContent = "Le pack passe ses derniers tests dans le jeu. Il sera ici dès qu'il est prêt.";
+}
+
+// L'enveloppe de l'accueil s'ouvre une fois apres la plongee de la camera, celle de la fin quand on arrive.
+const plis = [...document.querySelectorAll(".pli")], vus = new Set();
+const guet = new IntersectionObserver(l => {
+  for (const e of l) { e.isIntersecting ? vus.add(e.target) : vus.delete(e.target); if (url && e.target === final) final.classList.toggle("ouvre", e.isIntersecting); }
+  document.documentElement.classList.toggle("pli-vu", vus.size > 0);
+}, { threshold: 0.4 });
+plis.forEach(p => guet.observe(p));
+if (!calme) setTimeout(() => { plis[0].classList.add("ouvre"); setTimeout(() => plis[0].classList.remove("ouvre"), 2600); }, 4200);
+
+// Choix du visiteur pour les animations, garde pour la prochaine visite.
+if (calme) { $("#figer").dataset.anime = "1"; $("#figer").textContent = "Activer les animations"; }
+for (const b of document.querySelectorAll("[data-anime]")) b.onclick = () => {
+  const n = b.dataset.anime;
+  try { localStorage.setItem("c5-anime", n); history.replaceState(null, "", location.pathname + location.hash); location.reload(); } catch { location.search = "?anime=" + n; }
+};
+
+const invite = matchMedia("(pointer: coarse)").matches ? "Touche les enveloppes pour tirer." : "Clique sur les enveloppes pour tirer.";
 $("#compte").textContent = invite;
-$("#feu").onclick = () => tell("feu");
 $("#son").onclick = e => { const on = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", on); tell("son", on); };
 document.addEventListener("enveloppe", e => { $("#compte").textContent = e.detail === 0 ? invite : e.detail === 5 ? "La cinquième enveloppe est à toi." : `${e.detail} sur 5`; });
 
@@ -182,7 +265,7 @@ pick(0);
 
 const mots = ["T’es dans ma lumière.", "Trois mains d’affilée. Cinquante mille la main. Les égalités comptent pas.", "Une égratignure, pis tu repars à pied.", "Prends soin d’elle. Elle tire un peu à gauche. Comme ma femme.", "Je perds pas. Je surveille. C’est plus cher."];
 let mot = 0;
-$("#parler").onclick = () => { $("#replique").textContent = `« ${mots[mot++ % mots.length]} »`; tell("gaston"); };
+$("#parler").onclick = () => { $("#replique").textContent = `« ${mots[mot++ % mots.length]} »`; tell("gaston"); };
 
 const vues = [["portail", "Le portail de Corvo"], ["banque", "La Banque Meridian"], ["braquage", "Le coffre, avec l'escouade en route"], ["garage", "Clé d'or, chez Sacha"], ["josephine", "Le garage sous le manoir"], ["boutique", "La boutique de Frankie"], ["salon", "Le salon de la 9e escouade"], ["boss", "Silas Corvo"]];
 const ruban = $("#ruban");
@@ -196,17 +279,41 @@ const vu = new IntersectionObserver(l => {
   if (n < 0) delete document.body.dataset.pas; else document.body.dataset.pas = n + 1;
   for (const a of liens) { const la = a.hash.slice(1); (la === ici || (n >= 0 && la === "installer" && !a.closest("#etapes"))) ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); }
 }, { rootMargin: "-50% 0px -50% 0px" });
+document.querySelectorAll("section[id]").forEach(s => vu.observe(s));
 const etapes = [...document.querySelectorAll("#etapes a")];
 const coche = i => { etapes[i].classList.add("fait"); etapes[i].querySelector("b").textContent = "✓"; };
 etapes.forEach((_, i) => { try { if (localStorage.getItem("c5-pas" + i)) coche(i); } catch {} });
-// On arrive au milieu de la section, la ou la camera est posee.
-const vers = id => { const s = document.getElementById(id); scrollTo({ top: s.offsetTop + Math.max(0, (s.offsetHeight - innerHeight) / 2), behavior: calme ? "auto" : "smooth" }); };
 for (const b of document.querySelectorAll("[data-suite]")) b.onclick = () => { const i = pas.indexOf(b.dataset.suite) - 1; coche(i); try { localStorage.setItem("c5-pas" + i, "1"); } catch {} vers(b.dataset.suite); };
-document.addEventListener("click", e => { const a = e.target.closest('a[href="#installer"],#etapes a'); if (a) { e.preventDefault(); vers(a.hash.slice(1)); } });
+document.addEventListener("click", e => { const a = e.target.closest('a[href="#installer"],a[href="#telecharger"],#etapes a'); if (a) { e.preventDefault(); vers(a.hash.slice(1)); } });
 $("#copier").onclick = async e => { const b = e.currentTarget, c = b.previousElementSibling; try { await navigator.clipboard.writeText(c.textContent); b.textContent = "Copié"; } catch { getSelection().selectAllChildren(c); b.textContent = "Ctrl + C"; } setTimeout(() => b.textContent = "Copier", 2000); };
-$("#coffre").onclick = () => tell("coffre");
-document.addEventListener("coffre", e => { $("#coffre").textContent = e.detail ? "Refermer le coffre" : "Ouvrir le coffre"; });
-document.querySelectorAll("section[id]").forEach(s => vu.observe(s));
+
+// Le coffre suit le defilement : u va de 0 a 1 pendant que la section passe. coffre.js lit la meme valeur.
+const salle = $("#banque"), actes = [...salle.querySelectorAll(".acte")], lignes = [...salle.querySelectorAll(".butin div")], forage = [0.2, 0.48];
+const etages = [["la plaque", "La perceuse part. L'alarme aussi."], ["le mécanisme", "La mèche fume. Change-la, puis repars."], ["les gonds", "Reste proche de la perceuse. La police arrive."]];
+let vuActe = 0, vuEtage = 0, vuLignes = 0;
+window.banque = {
+  forage,
+  lis: () => { if (calme) return 0.87; const b = salle.getBoundingClientRect(); return Math.min(1, Math.max(0, (innerHeight / 2 - b.top) / b.height)); },
+  montre(u) {
+    if (calme) return;
+    const acte = u < 0.17 ? 0 : u < 0.52 ? 1 : u < 0.655 ? 1.5 : 2, part = Math.min(1, Math.max(0, (u - forage[0]) / (forage[1] - forage[0]))), etage = Math.min(2, Math.floor(part * 3)), n = lignes.filter((_, i) => u >= 0.69 + i * 0.045).length;
+    if (acte !== vuActe) { vuActe = acte; actes.forEach((a, i) => { a.classList.toggle("on", i === acte); a.classList.toggle("passe", i < acte); }); $("#percer").tabIndex = acte ? -1 : 0; }
+    if (acte === 1) $("#mords").style.transform = `scaleX(${part})`;
+    if (etage !== vuEtage) { vuEtage = etage; $("#etape").textContent = `Étape ${etage + 1} : ${etages[etage][0]}`; $("#alerte").textContent = etages[etage][1]; }
+    if (n !== vuLignes) { vuLignes = n; lignes.forEach((l, i) => l.classList.toggle("on", i < n)); }
+  }
+};
+// Sans le decor 3D, le texte suit quand meme.
+addEventListener("scroll", () => { if (!document.documentElement.classList.contains("pret")) window.banque.montre(window.banque.lis()); }, { passive: true });
+// Le bouton fait defiler tout le casse ; un geste du visiteur reprend la main.
+let film = 0;
+for (const n of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(n, () => cancelAnimationFrame(film), { passive: true });
+$("#percer").onclick = () => {
+  const de = scrollY, a = salle.offsetTop + salle.offsetHeight * 0.87 - innerHeight / 2, t0 = performance.now();
+  const avance = t => { const k = Math.min(1, (t - t0) / 13000); scrollTo({ top: de + (a - de) * k, behavior: "instant" }); if (k < 1) film = requestAnimationFrame(avance); };
+  film = requestAnimationFrame(avance);
+};
+
 const plie = () => { if (calme) return; const m = innerWidth / 2; for (const f of ruban.children) { const b = f.offsetLeft - ruban.scrollLeft + f.offsetWidth / 2, d = Math.max(-1.4, Math.min(1.4, (b - m) / innerWidth * 1.5)); f.style.transform = `translateZ(${-Math.abs(d) * 260}px) rotateY(${-d * 38}deg)`; } };
 ruban.addEventListener("scroll", plie, { passive: true }); addEventListener("resize", plie); plie();
 const saute = n => ruban.scrollBy({ left: n * (ruban.children[0].offsetWidth + 26), behavior: calme ? "auto" : "smooth" });
