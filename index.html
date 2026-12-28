@@ -10,186 +10,83 @@
 <meta property="og:image" content="https://dmkilleryt.github.io/la-cinquieme-enveloppe/img/apercu.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Gaston à sa table de blackjack, des billets plein les airs, pendant que le char Joséphine entre dans le casino.">
+<meta property="og:image:alt" content="Le char Joséphine roule vers Hyland Point au coucher du soleil, sous cinq enveloppes en vol.">
 <meta property="og:url" content="https://dmkilleryt.github.io/la-cinquieme-enveloppe/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="img/icone.svg">
-<link rel="preload" as="image" href="img/decor.jpg">
+<link rel="preload" as="image" href="img/decor.jpg" fetchpriority="high">
 <meta name="theme-color" content="#091c15">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Barlow+Condensed:wght@700&family=Barlow:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css">
 <script>
-// Les animations suivent le reglage de l'appareil, sauf si le visiteur choisit autrement ici (bouton, ou ?anime=1 dans l'adresse).
+// Les animations suivent le réglage de l'appareil, sauf si le visiteur choisit autrement ici (bouton, ou ?anime=1 dans l'adresse).
 {
-  document.documentElement.classList.remove("sans3d");
-  const lu = new URLSearchParams(location.search).get("anime");
+  const h = document.documentElement, lu = new URLSearchParams(location.search).get("anime");
+  h.classList.remove("sans3d"); h.classList.add("charge");
   let choix = lu;
   try { if (lu) localStorage.setItem("c5-anime", lu); else choix = localStorage.getItem("c5-anime"); } catch {}
-  if (choix === "1" || (choix !== "0" && !matchMedia("(prefers-reduced-motion: reduce)").matches)) document.documentElement.classList.remove("calme");
+  if (choix === "1" || (choix !== "0" && !matchMedia("(prefers-reduced-motion: reduce)").matches)) h.classList.remove("calme");
 }
 </script>
 <script type="importmap">{"imports":{"three":"./lib/three-0.170.0/three.module.min.js","three/addons/":"./lib/three-0.170.0/addons/"}}</script>
-<style>
-/* Une seule chose rouge par ecran : ce qui fait avancer. */
-:root{color-scheme:dark;--deep:#091c15;--vert:#0b2419;--sand:#f5dfa0;--paper:#fff6dc;--ink:#14231b;--red:#c22c1e;--titre:Shrikhand,Georgia,serif;--marge:max(5vw,18px)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--deep);color:var(--paper);font:19px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:var(--titre);font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
-h2{font-size:clamp(42px,5.4vw,88px);letter-spacing:-.01em;text-shadow:0 .03em .3em #091c1599}
-p{margin:0;max-width:40ch;text-wrap:pretty}a{color:inherit;text-underline-offset:4px}img{display:block;max-width:100%}
-:focus-visible{outline:3px solid var(--sand);outline-offset:4px}
-#fond,#scene,#voile{position:fixed;inset:0;width:100%;height:100%}
-#fond{background:var(--deep) url(img/decor.jpg) 72% center/cover}
-#scene{visibility:hidden}.pret #scene{visibility:visible}
-#voile{background:var(--deep);opacity:0;pointer-events:none}
-
-/* Boutons : plein, contour, lien. Rien d'autre. */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:8px 26px;border:0;border-radius:6px;background:var(--red);color:#fff;font:600 18px/1.2 Barlow,sans-serif;text-decoration:none;cursor:pointer;transition:background .18s,box-shadow .18s}
-.btn:hover{background:#a52317}
-.btn.clair{background:#091c1580;color:var(--paper);box-shadow:inset 0 0 0 2px #fff6dc66}.btn.clair:hover{background:#091c15b8;box-shadow:inset 0 0 0 2px var(--paper)}
-.btn svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.key{display:inline-flex;align-items:center;min-height:48px;padding:6px 0;border:0;background:none;color:inherit;font:600 18px/1.2 Barlow,sans-serif;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px;cursor:pointer}.key:hover{color:var(--sand)}
-
-nav{--trou:32px;position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:var(--trou);padding:16px var(--marge)}
-#haut::before{content:"";position:absolute;inset:0 0 -34px;z-index:-1;background:linear-gradient(#091c15e6 30%,#091c1500);pointer-events:none}
-#haut a:not(.btn,.marque){text-decoration:none;font-weight:600;padding:12px 0}#haut a:not(.btn,.marque):hover,#haut a[aria-current]{color:var(--sand)}
-#haut a[aria-current]:not(.marque){text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
-.marque{display:flex;align-items:center;gap:12px;margin-right:auto;min-height:48px;font:400 21px/1 var(--titre);text-decoration:none}.marque svg{width:38px;height:38px;flex:none}
-.marque span{transition:opacity .25s}[data-ici=accueil] .marque span{opacity:0}
-#son{width:48px;height:48px;padding:11px;margin:0 -12px;border:0;background:none;color:var(--paper);cursor:pointer}#son:hover{color:var(--sand)}
-#son svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#son[aria-pressed=true] .muet,#son[aria-pressed=false] .onde{display:none}
-#haut .btn{min-height:48px;max-width:180px;overflow:hidden;white-space:nowrap;padding-inline:22px;transition:opacity .25s,visibility .25s,background .18s,max-width .3s,padding .3s,margin .3s}:is(.fichier-vu,[data-pas]) #haut .btn{opacity:0;visibility:hidden;max-width:0;padding-inline:0;margin-left:calc(-1*var(--trou))}
-
-main{position:relative;z-index:1}
-section{position:relative}#garage{touch-action:pan-y;cursor:grab}
-.vue{min-height:130svh;padding:100px var(--marge) 60px}
-.mot{position:sticky;top:0;min-height:calc(100svh - 60px);max-width:620px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px}
-.droite .mot{margin-left:auto;max-width:min(540px,40vw)}
-.vue::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b2419e6,#0b2419a3 30%,#0b241900 58%);pointer-events:none}
-.droite::before{transform:scaleX(-1)}
-.rang{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}.rang .key{margin-left:10px}
-.fin{font-size:16px;line-height:1.5;color:#fff6dccc}.fin a{color:var(--sand);font-weight:600}
-.prix{font:400 40px/1.1 var(--titre);color:var(--sand)}
-
-/* L'ouverture : le titre est peint comme l'affiche d'un jeu. */
-#accueil{min-height:125svh}#accueil .mot{max-width:min(820px,58vw);gap:26px}
-#accueil::before{background:radial-gradient(74% 82% at 0 56%,#0b2419f0,#0b2419b0 46%,#0b241900)}
-.titre{font-size:clamp(50px,6.9vw,124px);line-height:.93;letter-spacing:-.015em;rotate:-2.5deg;transform-origin:0 50%;text-shadow:.012em .014em 0 var(--red),.024em .028em 0 var(--red),.036em .042em 0 var(--red),.048em .056em 0 #b5281b,.06em .07em 0 #8c1a12,.072em .084em 0 #8c1a12,.09em .14em .22em #04100bcc}
-.titre span{display:block}.titre span+span{margin-left:.42em}
-.titre small{display:block;margin:.34em 0 0 1em;font-size:.44em;line-height:1;letter-spacing:0;color:var(--sand);text-shadow:.03em .05em 0 var(--vert),0 .1em .5em #04100b}
-.accroche{font-size:clamp(20px,1.55vw,25px);line-height:1.42;max-width:33ch}
-.cible{position:absolute;right:var(--marge);top:88px;padding:11px 18px;border-radius:6px;background:#091c15b3;display:flex;align-items:center;gap:16px;font-weight:600}
-.cible ol{display:flex;gap:7px;margin:0;padding:0;list-style:none}.cible li{width:30px;height:21px;border-radius:3px;background:linear-gradient(to top right,#0000 48%,#fff6dc 49% 53%,#0000 54%) 0 0/50% 62% no-repeat,linear-gradient(to top left,#0000 48%,#fff6dc 49% 53%,#0000 54%) 100% 0/50% 62% no-repeat;box-shadow:inset 0 0 0 2px var(--paper);opacity:.7;transition:background .2s,opacity .2s}
-.cible li{background-image:linear-gradient(to bottom left,#0000 47%,#fff6dc 48% 55%,#0000 56%),linear-gradient(to bottom right,#0000 47%,#fff6dc 48% 55%,#0000 56%)}
-.cible li.eu{opacity:1;background-color:var(--red)}
-.pret:not(.calme) .cible{animation:vient .6s 6.6s both}@keyframes vient{from{opacity:0}}
-#animer{display:none}.calme #animer{display:flex}
-
-#message{position:fixed;z-index:6;left:50%;bottom:28px;translate:-50% 24px;width:max-content;max-width:min(560px,calc(100vw - 32px));padding:14px 22px;border-radius:6px;background:var(--paper);color:var(--ink);font-weight:600;text-align:center;opacity:0;visibility:hidden;transition:opacity .25s,translate .25s,visibility .25s}
-#message.on{opacity:1;visibility:visible;translate:-50% 0}[data-pas] #message{bottom:92px}
-
-/* Le choix d'un vehicule : des onglets. */
-.onglets{display:flex;flex-wrap:wrap;gap:8px}.onglets button{min-height:48px;padding:6px 18px;border:0;border-radius:6px;background:#091c1580;box-shadow:inset 0 0 0 2px #fff6dc4d;color:var(--paper);font:600 17px/1.2 Barlow,sans-serif;cursor:pointer;transition:background .18s,box-shadow .18s}
-.onglets button:hover{box-shadow:inset 0 0 0 2px var(--paper)}.onglets [aria-pressed=true]{background:var(--sand);color:var(--ink);box-shadow:none}
-
-blockquote{margin:0;font:400 clamp(28px,3vw,44px)/1.18 var(--titre);min-height:3.6em;max-width:19ch;text-shadow:0 .03em .4em #091c15b3}
-#presence{display:flex;gap:11px;align-items:baseline;min-height:3.1em;font-weight:600}#presence::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#8b9a8c;transition:background .4s}#presence.la::before{background:#7fdc9d}.vise,.vise #gaston{cursor:pointer}
-
-#banque{min-height:680svh}#banque .mot{display:grid;align-content:center;max-width:min(500px,38vw)}
-.acte{grid-area:1/1;align-self:center;display:grid;gap:24px;justify-items:start;opacity:0;transform:translateY(26px);transition:opacity .4s,transform .4s;pointer-events:none}.acte.on{opacity:1;transform:none;pointer-events:auto}.acte.passe{transform:translateY(-26px)}
-.acte h3{font-size:clamp(32px,3.6vw,54px)}.jauge{width:100%;height:12px;border-radius:6px;overflow:hidden;background:#fff6dc33}.jauge i{display:block;height:100%;background:var(--sand);transform:scaleX(0);transform-origin:left}
-.butin{margin:0;display:grid;gap:22px}.butin div{opacity:0;transform:translateX(-22px);transition:opacity .4s,transform .4s}.butin .on{opacity:1;transform:none}dt{font:400 27px/1.1 var(--titre);color:var(--sand)}dd{margin:4px 0 0;max-width:38ch}
-
-/* Les captures, comme sur la page d'un jeu. */
-.plein{--large:clamp(720px,calc((100svh - 290px)*1.778 + 206px),1500px);background:var(--vert);padding:clamp(84px,7vw,120px) var(--marge)}.plein>*{max-width:var(--large);margin-inline:auto}
-.plein .tete{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 60px;margin-bottom:30px}.plein .tete p{max-width:56ch}
-.galerie{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:16px}
-#grande{position:relative;margin:0;border-radius:6px;overflow:hidden;background:var(--deep)}#grande img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:opacity .2s}#grande.change img{opacity:.15}
-figcaption{position:absolute;inset:auto 0 0;padding:56px 26px 20px;background:linear-gradient(#091c1500,#091c15e0);font:400 26px/1.15 var(--titre);pointer-events:none}
-.fleches{position:absolute;right:16px;bottom:14px;display:flex;gap:8px}.fleches button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:6px;background:#091c15b3;box-shadow:inset 0 0 0 2px #fff6dc4d;color:var(--paper);cursor:pointer}.fleches button:hover{box-shadow:inset 0 0 0 2px var(--paper)}.fleches svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-#vignettes{position:relative;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#fff6dc55 #0000}#vignettes div{position:absolute;inset:0 6px auto 0;display:grid;gap:10px;padding:3px}#vignettes a{display:block;border-radius:5px;overflow:hidden;opacity:.6;transition:opacity .18s}#vignettes a:hover{opacity:1}#vignettes [aria-current]{opacity:1;box-shadow:0 0 0 3px var(--sand)}#vignettes img{width:100%;aspect-ratio:16/9;object-fit:cover}
-
-#telecharger{min-height:135svh}#telecharger::before{background:linear-gradient(#0b241900 24%,#0b2419f2 60%)}
-#telecharger .mot{max-width:1120px;margin-inline:auto;align-items:stretch;justify-content:flex-end;padding-bottom:2svh;gap:30px}#telecharger h2{text-align:center;font-size:clamp(40px,4.9vw,78px)}
-.editions{display:grid;grid-template-columns:1fr 1fr}.editions>div{display:grid;gap:14px;justify-items:start;align-content:start;padding:4px clamp(20px,4vw,60px)}.editions>div+div{border-left:2px solid #fff6dc33}
-.editions h3{font-size:clamp(28px,2.6vw,40px);color:var(--sand)}.editions .btn{margin:6px 0 2px}
-#etat{max-width:none;text-align:center;font-size:16px;color:#fff6dccc}
-
-.pas{min-height:165svh}.pas .mot{max-width:min(540px,42vw)}.pas h2{font-size:clamp(38px,4.8vw,76px)}.pas p{max-width:44ch}.pas strong{color:var(--sand)}
-#etapes{--trou:6px;inset:auto 0 0;justify-content:center;padding:14px 16px;transform:translateY(110%);visibility:hidden;transition:transform .35s,visibility .35s}
-[data-pas] #etapes{transform:none;visibility:visible}
-#etapes a{display:flex;gap:9px;align-items:center;min-height:48px;padding:8px 20px;border-radius:6px;background:#091c15e0;font-weight:600;text-decoration:none}
-#etapes a:hover{color:var(--sand)}#etapes a[aria-current]{background:var(--sand);color:var(--ink)}#etapes a.fait b{color:#7fdc9d}#etapes a.fait[aria-current] b{color:#1b6a38}
-footer{position:relative;z-index:1;display:grid;gap:18px;background:var(--deep);padding:44px var(--marge) 100px;font-size:15px}footer p{max-width:92ch;color:#fff6dcb3}footer .rang{gap:4px 28px}footer .rang .key{margin:0}footer .key{font-size:16px;min-height:44px;margin:0}
-
-@media(max-width:1060px){.plein{--large:none}#haut{--trou:22px}.galerie{grid-template-columns:1fr}#vignettes{overflow:visible}#vignettes div{position:static;grid-template-columns:repeat(8,1fr);padding:0}}
-@media(max-width:760px){
-  body{font-size:17.5px}#haut{--trou:18px;padding-block:11px}#haut a:not(.btn,.marque,#guide),.marque span{display:none}#haut .btn{padding-inline:16px;font-size:16px}
-  .vue{min-height:120svh}.mot{justify-content:flex-end;padding-bottom:7svh;gap:16px}.vue::before{display:none}.mot::before{content:"";position:absolute;inset:0 calc(-1*var(--marge)) -60px;z-index:-1;background:linear-gradient(#0b241900 30%,#0b2419e8 60%);pointer-events:none}
-  #accueil .mot,.droite .mot,#banque .mot,.pas .mot{margin:0;max-width:none}#accueil .mot{gap:18px;padding-bottom:64px}.titre{font-size:min(62px,12.5vw)}.accroche{font-size:18.5px}
-  #accueil .rang .btn{flex:1 1 100%}.cible{right:auto;left:var(--marge);top:25svh;padding:8px 12px;font-size:15px;gap:12px}.cible li{width:25px;height:18px}
-  blockquote{min-height:4.8em}.rang .key{margin-left:0}
-  #banque{min-height:600svh}#banque .mot{align-content:end}.acte{align-self:end;gap:14px}.butin{gap:12px}dt{font-size:22px}dd{font-size:16px;line-height:1.35;margin-top:2px}
-  .onglets{display:grid;grid-template-columns:1fr 1fr;width:100%}.pas .rang .btn{flex:1 1 100%}.pas .mot>.btn{align-self:stretch}.plein{padding-top:104px}
-  #vignettes div{grid-template-columns:repeat(4,1fr);gap:8px}#grande{overflow:visible;background:none}#grande img{border-radius:6px}figcaption{position:static;display:flex;align-items:center;min-height:64px;padding:8px 116px 4px 0;background:none;font-size:22px}.fleches{right:0;bottom:4px}
-  #telecharger .mot{gap:18px;min-height:112svh}.editions{grid-template-columns:1fr;gap:20px}.editions>div{padding:0;gap:9px}.editions>div+div{border:0;border-top:2px solid #fff6dc33;padding-top:18px}.editions .btn{width:100%}#telecharger .mot::before{background:linear-gradient(#0b241900 12%,#0b2419f0 34%)}
-  .vue.pas{min-height:150svh;padding-top:0}.pas .mot{gap:14px;min-height:100svh}.pas h2{font-size:36px}.pas p{font-size:16.5px;line-height:1.45}
-  h2,h3{overflow-wrap:anywhere}#etapes{padding-inline:8px;padding-bottom:max(14px,env(safe-area-inset-bottom))}#etapes a{min-width:48px;padding:8px 13px;justify-content:center}#etapes span{display:none}#etapes a[aria-current] span{display:inline}
-  .vue.pas .mot{padding-block:90px calc(88px + env(safe-area-inset-bottom))}.pas .mot::before{background:linear-gradient(#0b241900 24%,#0b2419e8 46%)}
-}
-@media(max-width:355px){#etapes a{padding-inline:9px}#haut #guide{display:none}.titre{font-size:11.7vw}}
-@media(max-height:680px) and (min-width:761px){.titre{font-size:clamp(46px,6vw,80px)}#accueil .mot{gap:18px}#telecharger h2{font-size:42px}.pas .mot{gap:14px;padding:64px 0 70px}.pas h2{font-size:38px}.pas p{font-size:16px;line-height:1.45}.butin{gap:12px}}
-@media(max-width:760px) and (max-height:740px){.cible{display:none}}
-@media(max-height:560px){.vue .mot{padding-top:80px}.pas .mot{padding-bottom:96px}}
-.calme{scroll-behavior:auto}.calme :is(.btn,#etapes,.acte,.butin div,#message,#grande img,.marque span){transition:none}.calme #banque{min-height:120svh}.calme #banque .mot{position:relative}.calme .acte{grid-area:auto;opacity:1;transform:none;pointer-events:auto}.calme .butin div{opacity:1;transform:none}.calme .acte+.acte{margin-top:28px}.calme :is(#forage,#percer){display:none}
-html:not(.pret) :is(#son,.cible){visibility:hidden}
-.sans3d :is(#scene,#voile,#son,.cible,#animer,#figer){display:none}
-.sans3d #garage{cursor:auto}
-.sans3d :is(.vue,#banque,#accueil){min-height:auto;padding-block:96px 56px}
-.sans3d :is(.vue,#banque) .mot{position:relative;min-height:auto;padding-block:0}
-.sans3d .vue{background:linear-gradient(90deg,#091c15e8,#091c1599),var(--fond,url(img/decor.jpg)) center/cover no-repeat}
-.sans3d #banque{--fond:url(img/banque.jpg)}.sans3d #garage{--fond:url(img/garage.jpg)}
-.sans3d #josephine{--fond:url(img/josephine.jpg)}.sans3d #gaston{--fond:url(img/gaston.jpg);background-position:16% 50%}.sans3d #telecharger{--fond:url(img/accueil.jpg)}
-.sans3d .pas{padding-bottom:105px}
-</style>
-<noscript><style>#parler,#toucher,.fleches,#terminer,#etapes{display:none}</style></noscript>
+<noscript><style>#larmes,#carnet,#descendre,#forage,#parler,#toucher,.fleches,#terminer,#etapes,#figer{display:none!important}</style></noscript>
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs>
+<symbol id="i-prendre" viewBox="0 0 24 24"><path class="fleche" d="M12 3v11m-5-5 5 5 5-5"/><path d="M4 20h16"/></symbol>
+<symbol id="i-larme" viewBox="0 0 24 30"><path d="M12 2C10.5 7 3 13 3 19a9 9 0 0 0 18 0C21 13 13.5 7 12 2Z"/></symbol>
+<symbol id="i-cire" viewBox="0 0 64 64"><path d="M32 3c6-1 8 4 13 5s9 3 9 9 6 8 7 14-4 8-5 13-1 10-7 12-8 5-14 5-9-3-14-4-9-3-10-9-7-8-7-14 5-8 5-13 2-10 8-11 9-6 15-7z"/></symbol>
+<symbol id="i-cinq" viewBox="0 0 64 64"><path d="M41 19H27l-2 12c2.5-1.5 5-2.2 7.500-2.2 6 0 10 3.7 10 8.9 0 5.3-4.200 9.1-10.200 9.1-4 0-7.200-1.4-9.3-4" pathLength="100"/></symbol>
+<symbol id="i-gauche" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+<symbol id="i-droite" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+</defs></svg>
 <div id="fond"></div><canvas id="scene" aria-hidden="true"></canvas><div id="voile"></div>
-<nav id="haut" aria-label="Principale"><a class="marque" href="#accueil" aria-label="La cinquième enveloppe, retour en haut"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3c6-1 8 4 13 5s9 3 9 9 6 8 7 14-4 8-5 13-1 10-7 12-8 5-14 5-9-3-14-4-9-3-10-9-7-8-7-14 5-8 5-13 2-10 8-11 9-6 15-7z" fill="#c22c1e"/><circle cx="32" cy="32" r="19" fill="none" stroke="#7d150c" stroke-width="3"/><path d="M20 24l12 9 12-9v17H20z" fill="none" stroke="#f5dfa0" stroke-width="3.4" stroke-linejoin="round"/></svg><span>La cinquième enveloppe</span></a><a href="#banque">Le coffre</a><a href="#captures">Captures</a><a href="#installer">Installer</a><a id="guide" href="guide.html">Guide</a><button id="son" aria-pressed="false" aria-label="Son" title="Son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="onde" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="muet" d="m17 9.5 5 5m0-5-5 5"/></svg></button><a class="btn" href="#telecharger">Télécharger</a></nav>
+<a class="saut" href="#accueil">Passer au contenu</a>
+<nav id="haut" aria-label="Principale">
+<a class="marque" href="#accueil" aria-label="La cinquième enveloppe · Accueil"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-cire" fill="#c22c1e"/><use href="#i-cinq" class="cinq"/></svg><span>La cinquième enveloppe</span></a>
+<div class="liens"><a href="#banque">Le coffre</a><a href="#captures">Captures</a><a href="#installer">Installer</a><a href="guide.html">Guide</a></div>
+<button id="carnet" type="button" popovertarget="larmes"><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#i-larme"/></svg><span aria-hidden="true">0/7</span><span class="sr">Menu et lieux visités</span></button>
+<button id="son" type="button" aria-pressed="false" aria-label="Son" title="Son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="onde" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="muet" d="m17 9.5 5 5m0-5-5 5"/></svg></button>
+<a class="btn" href="#telecharger">Télécharger</a>
+</nav>
 
 <main>
-<section class="vue" data-plan="accueil" id="accueil"><div class="mot">
-<h1 class="titre"><span>La cinquième</span> <span>enveloppe</span> <small>+ Les Sept Larmes</small></h1>
-<p class="accroche">Chaque semaine, cinq enveloppes partent de la banque. Quatre paient la police. La cinquième porte ton nom.</p>
-<div class="rang fichiers" role="group" aria-label="Télécharger l’installateur Windows">
-<a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod aria-label="Télécharger le solo 0.9.1 pour Windows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>Télécharger le solo</a>
-<a class="btn clair" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.10.0-beta.2/Installer-CinquiemeEnveloppe-0.10.0-beta.2-COOP.exe" data-coop aria-label="Télécharger la bêta coop 0.10.0 pour Windows">Essayer la bêta coop</a>
-</div>
-<p class="fin">Mod gratuit en français pour Schedule I, sur Steam et Windows. Treize missions, trois fins, puis une suite au casino. <a href="guide.html">Lire le guide</a></p>
-<div class="rang" id="animer"><p>Ton appareil coupe les animations.</p><button class="btn clair" data-anime="1">Les activer</button></div>
-</div>
+<section class="vue" data-plan="accueil" id="accueil" aria-labelledby="t-accueil"><div class="mot">
+<h1 class="titre" id="t-accueil"><span>La cinquième</span> <span>enveloppe</span> <small>+ Les Sept Larmes</small></h1>
 <div class="cible"><span id="compte" aria-live="polite"></span><ol id="touches" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol></div>
+<div class="dit">
+<p class="accroche">Chaque semaine, cinq enveloppes partent de la banque. Quatre paient la police. La cinquième porte ton nom.</p>
+<div class="rang fichiers" role="group" aria-label="Télécharger pour Windows">
+<a class="btn grand" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/lanceur-v1.0.0/Lanceur-CinquiemeEnveloppe-1.0.0.exe" data-mod><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-prendre"/></svg>Télécharger le lanceur</a>
+<a class="btn grand clair" href="#telecharger">Voir les autres fichiers</a>
+</div>
+<p class="fin">Mod gratuit en français pour Schedule I, sur Steam et Windows. Treize missions, trois fins, puis une suite au casino. Solo et bêta coop dans le même fichier. <a href="guide.html">Lire le guide</a></p>
+<div class="rang" id="animer"><p>Ton appareil coupe les animations.</p><button class="key" type="button" data-anime="1">Les activer</button></div>
+</div></div>
+<div id="sceau" role="progressbar" aria-label="Chargement du décor" aria-valuemin="0" aria-valuemax="100"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="piste" cx="60" cy="60" r="55"/><circle class="tour" cx="60" cy="60" r="55" pathLength="100"/><g class="cire"><use href="#i-cire" x="20" y="20" width="80" height="80"/></g><use class="cinq" href="#i-cinq" x="20" y="20" width="80" height="80"/></svg><span aria-hidden="true">On cachette l’enveloppe</span></div>
 </section>
 
-<section class="vue droite" data-plan="josephine" id="josephine"><div class="mot">
-<h2>Joséphine</h2>
+<section class="vue droite" data-plan="josephine" id="josephine" aria-labelledby="t-josephine"><div class="mot"><div class="dit">
+<h2 id="t-josephine">Joséphine</h2>
 <p>Gaston garde la clé du garage sous le manoir. Tu peux acheter son char après cinq défis ou poursuivre à pied.</p>
 <p class="prix">5 000 000 $</p>
-</div></section>
+</div></div></section>
 
-<section class="vue" data-plan="banque" id="banque"><div class="mot">
+<section class="vue" data-plan="banque" id="banque" aria-labelledby="t-banque"><div class="mot"><div class="dit">
 <div class="acte on">
-<h2>La Banque Meridian</h2>
+<h2 id="t-banque">La Banque Meridian</h2>
 <p>Entre comme un client. Ou descends au coffre avec une perceuse.</p>
-<button class="btn clair" id="percer">Percer le coffre</button>
+<button class="btn clair" type="button" id="descendre">Descendre au coffre</button>
 </div>
 <div class="acte" id="forage">
-<h3 id="etape">Étape 1 · la plaque</h3>
-<div class="jauge"><i id="mords"></i></div>
+<h3 id="etape">La plaque</h3>
+<div class="jauge" id="jauge" role="img" aria-label="Étape 1 sur 3"><i></i><i></i><i></i></div>
 <p id="alerte">Ça, c’est Gaston. Il jure que non.</p>
+<div id="outil"><button class="btn clair" type="button" id="percer"><i aria-hidden="true"></i><span>Maintiens pour percer</span></button><div class="chaleur" aria-hidden="true"><span>Chaleur de la mèche</span><b><i></i></b></div></div>
+<p class="sr" id="surchauffe" role="status"></p>
 </div>
 <div class="acte">
 <h2>T’es dedans</h2>
@@ -200,251 +97,126 @@ html:not(.pret) :is(#son,.cible){visibility:hidden}
 <div><dt>Si tu te fais prendre</dt><dd>Zéro dollar, et sept jours avant de réessayer.</dd></div>
 </dl>
 </div>
-</div></section>
+</div></div></section>
 
-<section class="vue" data-plan="garage" id="garage"><div class="mot">
+<section class="vue" data-plan="garage" id="garage" aria-labelledby="cnom"><div class="mot"><div class="dit">
 <h2 id="cnom">Porsche 911 GT3 RS</h2>
-<p id="ctexte">Débloquée à la mission 13. Sacha la livre sur le parvis.</p><p class="prix" id="cprix">1 650 000 $</p>
+<p id="ctexte">Débloquée à la mission 13. Sacha la livre sur le parvis.</p>
+<p class="prix" id="cprix">1 650 000 $</p>
 <div class="onglets" id="choix" role="group" aria-label="Choisir un véhicule"></div>
-</div></section>
+<p class="sr" id="cdit" role="status"></p>
+</div></div></section>
 
-<section class="vue droite" data-plan="gaston" id="gaston"><div class="mot">
-<h2>Gaston</h2>
+<section class="vue droite" data-plan="gaston" id="gaston" aria-labelledby="t-gaston"><div class="mot"><div class="dit">
+<h2 id="t-gaston">Gaston</h2>
 <blockquote id="replique" aria-live="polite">«&#8239;Je perds pas. Je surveille. C’est plus cher.&#8239;»</blockquote>
 <p id="presence">Des soirs il est là, des soirs non. Ça dépend de lui.</p>
-<div class="rang"><button class="btn clair" id="parler">Lui parler</button><button class="btn clair" id="toucher">Toucher à sa chaise</button></div>
-</div></section>
+<div class="rang"><button class="btn clair" type="button" id="parler">Lui parler</button><button class="btn clair" type="button" id="toucher">Toucher à sa chaise</button></div>
+</div></div></section>
 
-<section class="plein" data-plan="" id="captures">
-<div class="tete"><h2>Dans le jeu</h2>
+<section class="plein" data-plan="" id="captures" aria-labelledby="t-captures">
+<div class="tete"><h2 id="t-captures">Dans le jeu</h2>
 <p>Dix armes chez Frankie, sept véhicules chez Sacha et une piste à suivre jusqu’au casino. Les Sept Larmes commence après ton choix final au garage.</p></div>
 <div class="galerie">
-<figure id="grande"><img src="img/portail.jpg" alt="Le portail de Corvo" loading="lazy" width="1600" height="900"><figcaption aria-live="polite">Le portail de Corvo</figcaption>
-<div class="fleches"><button id="avant" aria-label="Capture précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button id="apres" aria-label="Capture suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></figure>
-<div id="vignettes" role="group" aria-label="Toutes les captures"><div>
-<a href="img/portail.jpg" aria-current="true"><img src="img/portail.jpg" alt="Le portail de Corvo" loading="lazy"></a>
-<a href="img/banque.jpg"><img src="img/banque.jpg" alt="La Banque Meridian" loading="lazy"></a>
-<a href="img/braquage.jpg"><img src="img/braquage.jpg" alt="Le coffre, avec l’escouade en route" loading="lazy"></a>
-<a href="img/garage.jpg"><img src="img/garage.jpg" alt="Clé d’or, chez Sacha" loading="lazy"></a>
-<a href="img/josephine.jpg"><img src="img/josephine.jpg" alt="Le garage sous le manoir" loading="lazy"></a>
-<a href="img/boutique.jpg"><img src="img/boutique.jpg" alt="La boutique de Frankie" loading="lazy"></a>
-<a href="img/salon.jpg"><img src="img/salon.jpg" alt="Le salon de la 9e escouade" loading="lazy"></a>
-<a href="img/boss-091.jpg"><img src="img/boss-091.jpg" alt="Silas Corvo" loading="lazy"></a>
-</div></div>
+<figure id="grande"><a id="agrandir" href="img/portail.jpg" draggable="false" aria-describedby="legende"><img src="img/portail.jpg" alt="Le portail de Corvo" loading="lazy" width="1600" height="900" draggable="false"><span>Plein écran</span></a>
+<figcaption><span><span id="legende" aria-live="polite">Le portail de Corvo</span> <small id="numero">Pièce 1 sur 8</small></span>
+<span class="fleches"><button type="button" data-pas="-1" aria-label="Capture précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gauche"/></svg></button><button type="button" data-pas="1" aria-label="Capture suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-droite"/></svg></button></span></figcaption></figure>
+<ol id="vignettes" aria-label="Toutes les captures">
+<li><a href="img/portail.jpg" aria-current="true"><img src="img/mini-portail.jpg" alt="Le portail de Corvo" loading="lazy" width="400" height="225"></a></li>
+<li><a href="img/jeu-banque.jpg"><img src="img/mini-banque.jpg" alt="La Banque Meridian" loading="lazy" width="400" height="225"></a></li>
+<li><a href="img/braquage.jpg"><img src="img/mini-braquage.jpg" alt="Le coffre, avec l’escouade en route" loading="lazy" width="400" height="225"></a></li>
+<li><a href="img/jeu-garage.jpg"><img src="img/mini-garage.jpg" alt="Clé d’or, chez Sacha" loading="lazy" width="400" height="225"></a></li>
+<li><a href="img/jeu-josephine.jpg"><img src="img/mini-josephine.jpg" alt="Le garage sous le manoir" loading="lazy" width="400" height="225"></a></li>
+<li><a href="img/boutique.jpg"><img src="img/mini-boutique.jpg" alt="La boutique de Frankie" loading="lazy" width="400" height="225"></a></li>
+<li><a href="img/salon.jpg"><img src="img/mini-salon.jpg" alt="Le salon de la 9e escouade" loading="lazy" width="400" height="225"></a></li>
+<li><a href="img/boss-091.jpg"><img src="img/mini-boss.jpg" alt="Silas Corvo" loading="lazy" width="400" height="225"></a></li>
+</ol>
 </div>
 </section>
 
-<section class="vue" data-plan="telecharger" id="telecharger"><div class="mot">
-<h2>Joséphine t’attend</h2>
-<div class="editions fichiers">
-<div><h3>En solo</h3><p>La campagne complète : treize missions, trois fins, puis Les Sept Larmes.</p>
-<a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod aria-label="Télécharger le solo 0.9.1 pour Windows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>Télécharger le solo</a>
-<p class="fin">Version 0.9.1, 124 Mo. <a href="#installer">L’installer en quatre étapes</a></p></div>
-<div><h3>En coop, à l’essai</h3><p>La même campagne avec un ami. Chacun installe la bêta sur son PC, et vous jouez sur une partie d’essai.</p>
-<a class="btn clair" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.10.0-beta.2/Installer-CinquiemeEnveloppe-0.10.0-beta.2-COOP.exe" data-coop aria-label="Télécharger la bêta coop 0.10.0 pour Windows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>Télécharger la bêta coop</a>
-<p class="fin">Version 0.10.0 bêta 2, 124 Mo. <a href="guide.html#coop">Inviter un ami</a></p></div>
+<section class="vue" data-plan="telecharger" id="telecharger" aria-labelledby="t-telecharger"><div class="mot"><div class="dit">
+<h2 id="t-telecharger">Joséphine t’attend</h2>
+<div class="dossiers fichiers">
+<div class="dossier" role="group" aria-labelledby="t-lanceur"><p class="onglet">Version 1.0.0, 339 Mo</p>
+<h3 id="t-lanceur">Le lanceur</h3><p>Un seul fichier pour installer le mod, le réparer, le retirer et lancer le jeu. Tu choisis le solo ou la bêta coop dedans.</p>
+<dl><div><dt>Il te faut</dt><dd>Schedule I 0.4.9f5 sur Steam, Windows 64 bits</dd></div><div><dt>Tes parties</dt><dd>Copiées avant chaque installation</dd></div></dl>
+<div class="rang"><a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/lanceur-v1.0.0/Lanceur-CinquiemeEnveloppe-1.0.0.exe" data-mod><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-prendre"/></svg>Télécharger le lanceur</a><a class="key" href="#installer">L’installer en quatre étapes</a></div></div>
+<div class="dossier coop" role="group" aria-labelledby="t-separes"><p class="onglet">124 Mo chacun</p>
+<h3 id="t-separes">Les installateurs</h3><p>Un fichier par mode, plus léger et sans décor 3D.</p>
+<dl><div><dt>Solo</dt><dd>0.9.1, la campagne complète pour une personne</dd></div><div><dt>Coop</dt><dd>0.10.0 bêta 2, jamais essayée avec deux vrais joueurs. <a href="guide.html#coop">Inviter un ami</a></dd></div></dl>
+<div class="rang"><a class="btn clair" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-prendre"/></svg>Solo</a><a class="btn clair" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.10.0-beta.2/Installer-CinquiemeEnveloppe-0.10.0-beta.2-COOP.exe" data-coop><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-prendre"/></svg>Bêta coop</a></div></div>
 </div>
-<p id="etat" aria-live="polite">Pour Windows 64 bits et Schedule I 0.4.9f5 sur Steam. Déjà installé ? <a href="guide.html#gestion">Mettre à jour ou retirer le mod</a></p>
-</div></section>
+<p id="etat">Ces fichiers ne sont pas signés. Si Windows affiche une alerte, arrête-toi et <a href="guide.html#securite">vérifie le message</a>. Déjà installé ? <a href="guide.html#gestion">Mettre à jour ou retirer le mod</a>. <button class="key" type="button" id="partager" hidden>Envoyer la page à mon PC</button></p>
+</div></div></section>
 
-<section class="vue pas" data-plan="pas1" id="installer"><div class="mot">
-<h2>Ouvre l’installateur solo</h2>
-<p>Ferme le jeu. <a href="guide.html#fichiers">Vérifie le fichier sur ton appareil</a>, puis suis le <a href="guide.html#installer">guide illustré</a> pour trouver le bon dossier Steam.</p>
-<p>Le fichier Windows est non signé. Si tu vois « Windows a protégé votre ordinateur » ou une autre alerte, arrête-toi et <a href="guide.html#securite">vérifie le message</a>.</p>
-<div class="rang"><a class="btn" href="#pas2" data-suite="pas2">C’est fait, la suite</a><a class="btn clair" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>Télécharger le solo</a></div>
-<p class="fin">Tu joues avec un ami ? <a href="guide.html#coop">Suis plutôt le guide de la coop</a></p>
-</div></section>
+<section class="vue pas" data-plan="pas1" id="installer" aria-labelledby="t-pas1"><div class="mot"><div class="dit">
+<h2 id="t-pas1">Ouvre le lanceur</h2>
+<p id="reprise" hidden>Tu étais rendu à l’étape <span></span>. <a href="#pas2">Reprendre là</a></p>
+<p>Ferme le jeu, puis ouvre le fichier. Le lanceur trouve Schedule I dans ta bibliothèque Steam. Tu peux d’abord <a href="guide.html#lanceur">vérifier le fichier</a>.</p>
+<p>Le fichier Windows est non signé. Si tu vois « Windows a protégé votre ordinateur » ou une autre alerte, arrête-toi et <a href="guide.html?mode=solo#securite">vérifie le message</a>.</p>
+<div class="rang"><a class="btn" href="#pas2" data-suite="pas2">C’est fait, la suite</a><a class="btn clair" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/lanceur-v1.0.0/Lanceur-CinquiemeEnveloppe-1.0.0.exe" data-mod><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-prendre"/></svg>Télécharger le lanceur</a></div>
+<p class="fin">Tu as pris un installateur séparé ? <a href="guide.html?mode=solo#installer">Suis le guide illustré</a></p>
+</div></div></section>
 
-<section class="vue pas droite" data-plan="pas2" id="pas2"><div class="mot">
-<h2>Clique sur Installer</h2>
-<p>Il met d’abord une copie de tes sauvegardes dans ton dossier Documents, puis il place MelonLoader, S1API et les deux campagnes au bon endroit.</p>
-<p>Si .NET 6 x64 manque, il le télécharge chez Microsoft. Windows peut demander une autorisation.</p>
-<a class="btn" href="#pas3" data-suite="pas3">C’est fait, la suite</a>
-</div></section>
+<section class="vue pas droite" data-plan="pas2" id="pas2" aria-labelledby="t-pas2"><div class="mot"><div class="dit">
+<h2 id="t-pas2">Clique sur Installer</h2>
+<p>Choisis <strong>Solo</strong> ou <strong>Coop</strong> à côté du bouton. Le lanceur copie d’abord tes parties, puis il place MelonLoader, S1API et les deux campagnes au bon endroit.</p>
+<p>Si .NET 6 x64 manque, il le télécharge chez Microsoft et l’installe. Clique sur <strong>Oui</strong> quand Windows demande ton accord.</p>
+<div class="rang"><a class="btn" href="#pas3" data-suite="pas3">C’est fait, la suite</a><a class="key" href="#installer">Étape précédente</a></div>
+</div></div></section>
 
-<section class="vue pas" data-plan="pas3" id="pas3"><div class="mot">
-<h2>Lance le jeu</h2>
-<p>Clique sur <strong>Lancer Schedule I</strong>. Reste connecté à Internet et laisse la fenêtre noire de MelonLoader ouverte. La première préparation peut prendre plusieurs minutes.</p>
+<section class="vue pas" data-plan="pas3" id="pas3" aria-labelledby="t-pas3"><div class="mot"><div class="dit">
+<h2 id="t-pas3">Lance le jeu</h2>
+<p>Clique sur <strong>Jouer</strong>. Reste connecté à Internet et laisse la fenêtre noire de MelonLoader ouverte. La première préparation peut prendre plusieurs minutes.</p>
 <p>Attends le menu principal, quitte normalement le jeu et <strong>relance-le une fois depuis Steam</strong>.</p>
-<a class="btn" href="#pas4" data-suite="pas4">C’est fait, la suite</a>
-</div></section>
+<div class="rang"><a class="btn" href="#pas4" data-suite="pas4">C’est fait, la suite</a><a class="key" href="#pas2">Étape précédente</a></div>
+</div></div></section>
 
-<section class="vue pas droite" data-plan="pas4" id="pas4"><div class="mot">
-<h2>Va au motel</h2>
+<section class="vue pas droite" data-plan="pas4" id="pas4" aria-labelledby="t-pas4"><div class="mot"><div class="dit">
+<h2 id="t-pas4">Va au motel</h2>
 <p>Pour commencer, crée une partie dans un emplacement libre et rejoins CaseOh au motel après son texto. Si tu viens de mettre à jour le mod, reprends ta partie.</p>
-<div class="rang"><button class="btn" id="terminer" aria-pressed="false">J’ai rejoint CaseOh</button><a class="key" href="guide.html#touches">Commandes et aide</a></div>
-</div></section>
+<div class="rang"><button class="btn" type="button" id="terminer" aria-pressed="false">J’ai rejoint CaseOh</button><a class="key" href="#pas3">Étape précédente</a></div>
+<p class="fin"><a href="guide.html#touches">Commandes</a> et <a href="guide.html#aide">aide</a> dans le guide</p>
+</div></div></section>
 </main>
-<footer><div class="rang"><a class="key" href="guide.html">Guide complet</a><a class="key" href="guide.html#gestion">Mise à jour et retrait</a><a class="key" href="guide.html#aide">Aide</a><button class="key" id="figer" data-anime="0">Couper les animations</button></div><p>Mod de fans gratuit et non officiel, conçu avec l’aide d’outils d’IA. Schedule I appartient à TVGS. MelonLoader est de LavaGang, S1API est de ifBars. Ni TVGS, ni les constructeurs, ni les personnes évoquées ne l’ont approuvé. Modèles 3D générés avec Meshy.</p></footer>
+
+<nav id="etapes" aria-label="Étapes d’installation"><a href="#installer" aria-label="Étape 1 sur 4 · Ouvrir le fichier"><b>1</b><span>Ouvrir</span></a><a href="#pas2" aria-label="Étape 2 sur 4 · Installer le mod"><b>2</b><span>Installer</span></a><a href="#pas3" aria-label="Étape 3 sur 4 · Lancer le jeu"><b>3</b><span>Lancer</span></a><a href="#pas4" aria-label="Étape 4 sur 4 · Le motel, rejoindre CaseOh"><b>4</b><span>Le motel</span></a></nav>
+<nav id="larmes" popover aria-label="Les sept lieux"><ol>
+<li><a href="#accueil"><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#i-larme"/><use class="or" href="#i-larme"/></svg><span>La route</span></a></li>
+<li><a href="#josephine"><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#i-larme"/><use class="or" href="#i-larme"/></svg><span>Joséphine</span></a></li>
+<li><a href="#banque"><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#i-larme"/><use class="or" href="#i-larme"/></svg><span>La banque</span></a></li>
+<li><a href="#garage"><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#i-larme"/><use class="or" href="#i-larme"/></svg><span>Le garage</span></a></li>
+<li><a href="#gaston"><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#i-larme"/><use class="or" href="#i-larme"/></svg><span>Gaston</span></a></li>
+<li><a href="#captures"><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#i-larme"/><use class="or" href="#i-larme"/></svg><span>Dans le jeu</span></a></li>
+<li><a href="#installer"><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#i-larme"/><use class="or" href="#i-larme"/></svg><span>L’installation</span></a></li>
+</ol><button type="button" id="pli" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-cire" fill="#c22c1e"/><use href="#i-cinq" class="cinq"/></svg><span>Une enveloppe pour toi</span></button><a class="plus" href="guide.html">Guide complet</a></nav>
+
+<footer><div class="rang"><a class="key" href="guide.html">Guide complet</a><a class="key" href="guide.html#gestion">Mise à jour et retrait</a><a class="key" href="guide.html#aide">Aide</a><button class="key" type="button" id="figer" data-anime="0">Couper les animations</button></div><p>Mod de fans gratuit et non officiel, conçu avec l’aide d’outils d’IA. Schedule I appartient à TVGS. MelonLoader est de LavaGang, S1API est de ifBars. Ni TVGS, ni les constructeurs, ni les personnes évoquées ne l’ont approuvé. Modèles 3D générés avec Meshy.</p></footer>
 <div id="message" role="status"></div>
-<nav id="etapes" aria-label="Étapes d'installation"><a href="#installer" aria-label="Étape 1 sur 4 · Ouvrir le fichier"><b>1</b><span>Ouvrir</span></a><a href="#pas2" aria-label="Étape 2 sur 4 · Installer le mod"><b>2</b><span>Installer</span></a><a href="#pas3" aria-label="Étape 3 sur 4 · Lancer le jeu"><b>3</b><span>Lancer</span></a><a href="#pas4" aria-label="Étape 4 sur 4 · Rejoindre CaseOh au motel"><b>4</b><span>Le motel</span></a></nav>
+
+<dialog id="visionneuse" aria-labelledby="v-legende"><header><h2 id="v-legende">Le portail de Corvo</h2><span id="v-numero"></span><button type="button" class="key" data-ferme autofocus>Fermer</button></header>
+<div class="toile"><img alt="" draggable="false"></div>
+<button type="button" class="avant" data-pas="-1" aria-label="Capture précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gauche"/></svg></button><button type="button" class="apres" data-pas="1" aria-label="Capture suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-droite"/></svg></button></dialog>
+<dialog id="lettre" aria-labelledby="l-titre"><h2 id="l-titre">T’as fait le tour</h2>
+<p>Sept places, sept larmes. J’ai compté deux fois.</p><p>Les quatre premières enveloppes sont parties à la police. Celle-là, c’est la cinquième. Tu cherchais de l’argent dedans ? Moi aussi. Je l’ai ouverte avant toi.</p><p>Garde les larmes. C’est pas de l’or, je me suis renseigné.</p><p class="signe">Bob</p><p>(pas Gaston)</p>
+<div class="rang"><button type="button" class="btn" data-ferme autofocus>Refermer</button><button type="button" class="key" id="vider">Vider les larmes</button></div></dialog>
 
 <script src="lien.js"></script>
-<script>
-{
-const calme = document.documentElement.classList.contains("calme");
-const $ = s => document.querySelector(s), tell = (n, d) => dispatchEvent(new CustomEvent(n, { detail: d }));
-// On arrive au milieu de la section, la ou la camera est posee.
-const vers = id => { const s = document.getElementById(id); scrollTo({ top: s.offsetTop + Math.max(0, (s.offsetHeight - innerHeight) / 2), behavior: calme ? "auto" : "smooth" }); };
-
-// Le lien de la version reste utilisable si le chargement de lien.js échoue.
-const direct = document.querySelector("[data-mod]").getAttribute("href");
-const url = direct; // Même version que le fichier et son empreinte, y compris après une nouvelle publication.
-let minuterie = 0;
-const annonce = t => { const m = $("#message"); m.textContent = t; m.classList.add("on"); clearTimeout(minuterie); minuterie = setTimeout(() => m.classList.remove("on"), 7000); };
-for (const b of document.querySelectorAll("[data-coop]")) b.addEventListener("click", () => { tell("feu"); annonce("Le téléchargement part. Ton ami doit installer la même bêta, et vous jouez sur une partie d’essai."); });
-for (const b of document.querySelectorAll("[data-mod]")) {
-  b.href = url; // Le bouton garde toujours une adresse directe, meme si lien.js manque.
-  b.addEventListener("click", () => {
-    tell("feu");
-    annonce("Le téléchargement part. Ouvre ensuite le fichier sur ton PC.");
-    if (!b.closest(".pas")) setTimeout(vers, 1600, "installer");
-  });
-}
-
-// Le bouton du haut s'efface quand les vrais boutons sont a l'ecran.
-const vus = new Set(), guet = new IntersectionObserver(l => {
-  for (const e of l) e.isIntersecting ? vus.add(e.target) : vus.delete(e.target);
-  document.documentElement.classList.toggle("fichier-vu", vus.size > 0);
-}, { threshold: 0.4 });
-document.querySelectorAll(".fichiers").forEach(p => guet.observe(p));
-
-// Choix du visiteur pour les animations, garde pour la prochaine visite.
-if (calme) { $("#figer").dataset.anime = "1"; $("#figer").textContent = "Activer les animations"; }
-for (const b of document.querySelectorAll("[data-anime]")) b.onclick = () => {
-  const n = b.dataset.anime;
-  try { localStorage.setItem("c5-anime", n); history.replaceState(null, "", location.pathname + location.hash); location.reload(); } catch { location.search = "?anime=" + n; }
-};
-
-const invite = matchMedia("(pointer: coarse)").matches ? "Touche pour tirer" : "Clique sur les enveloppes pour tirer";
-$("#compte").textContent = invite;
-$("#son").onclick = e => { const on = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", on); tell("son", on); };
-document.addEventListener("enveloppe", e => { $("#compte").textContent = e.detail === 0 ? invite : e.detail === 5 ? "La cinquième enveloppe est à toi" : `${e.detail} sur 5`; [...$("#touches").children].forEach((p, i) => p.classList.toggle("eu", i < e.detail)); });
-
-const autos = [["Porsche 911 GT3 RS", "GT3 RS", "Débloquée à la mission 13. Sacha la livre sur le parvis.", "1 650 000 $"], ["Mercedes-AMG", "AMG", "Longue, basse et pas discrète. Débloquée à la mission 13.", "1 180 000 $"], ["Microcar verte", "Microcar", "Petite, verte et facile à stationner. Débloquée à la mission 12.", "37 500 $"], ["Tondeuse autoportée", "Tondeuse", "Elle ne coupe pas le gazon. Elle fait la route quand même.", "12 500 $"]];
-const pick = i => { const [nom, , texte, prix] = autos[i]; $("#cnom").textContent = nom; $("#ctexte").textContent = texte; $("#cprix").textContent = prix; [...$("#choix").children].forEach((b, k) => b.setAttribute("aria-pressed", k === i)); };
-autos.forEach(([, court], i) => { const b = document.createElement("button"); b.textContent = court; b.onclick = () => { if (b.getAttribute("aria-pressed") === "true") return; pick(i); tell("voiture", i); }; $("#choix").append(b); });
-pick(0);
-
-const mots = ["T’es dans ma lumière.", "Trois mains d’affilée. Cinquante mille la main. Les égalités comptent pas.", "Une égratignure, pis tu repars à pied.", "Prends soin d’elle. Elle tire un peu à gauche. Comme ma femme.", "Je perds pas. Je surveille. C’est plus cher."];
-// casino.js dit s'il est la. Tant qu'il n'a rien dit (sans 3D, par exemple), Gaston repond comme d'habitude.
-const absent = ["Sa chaise répond pas. Gaston est pas là.", "Y a personne. Les machines jasent toutes seules.", "Il est pas là. Attends un peu, il finit toujours par revenir perdre."];
-const bob = ["Moi, c’est pas Gaston. C’est écrit dans mon dos.", "Gaston ? Connais pas. Bel homme, par exemple.", "C’est du linge sale. Touche pas.", "Quel coffre ?"];
-const chaiseVide = ["La chaise a bougé. Il va le savoir.", "Elle craque. Lui aussi, il va craquer.", "Trois fois. Là, t’as fait exprès."];
-const chaisePrise = ["Hé. C’est MA chaise.", "Touche encore, pour voir.", "Tu veux t’asseoir ? Gagne-la.", "J’ai percé un coffre pour m’asseoir ici."], chaiseBob = ["Hé. C’est la chaise à… à Gaston. Un ami.", "Touche pas. Gaston aimerait pas ça, qu’on m’a dit.", "J’ai une drill, tu sais."];
-let mot = 0, vain = 0, gaston = null, essais = 0, colere = 0;
-const dit = t => { $("#replique").textContent = `«\u202f${t}\u202f»`; };
-document.addEventListener("gaston-etat", e => {
-  const avant = gaston;
-  gaston = e.detail;
-  $("#presence").textContent = gaston.texte;
-  $("#presence").classList.toggle("la", gaston.la);
-  if (avant && !avant.la && gaston.la) { essais = 0; dit(gaston.chaise ? "J’AI DIT : touche pas à ma chaise." : gaston.masque ? "Bonsoir. Moi, c’est Bob. Je viens pour la plomberie." : "Tasse-toi. T’es dans ma lumière."); }
-  if (!gaston.la && (!avant || avant.la)) dit("Touche pas à ma chaise. Je reviens.");
-});
-$("#parler").onclick = () => {
-  if (gaston && !gaston.la) { $("#replique").textContent = absent[vain++ % absent.length]; return; }
-  const l = gaston?.masque ? bob : mots;
-  dit(l[mot++ % l.length]);
-  tell("gaston");
-};
-// Sa chaise : le bouton, ou un clic dessus dans le decor.
-const touche = () => {
-  if (gaston && !gaston.la) $("#replique").textContent = chaiseVide[essais++ % chaiseVide.length];
-  else { const l = gaston?.masque ? chaiseBob : chaisePrise; dit(l[colere++ % l.length]); }
-  tell("chaise");
-};
-$("#toucher").onclick = touche;
-document.addEventListener("chaise-touchee", touche);
-
-// La section au milieu de l'ecran allume son lien, et la barre des etapes pendant l'installation.
-const liens = [...document.querySelectorAll('nav a[href^="#"]:not(.btn,.marque)')], pas = ["installer", "pas2", "pas3", "pas4"];
-let ici = "";
-const vu = new IntersectionObserver(l => {
-  for (const e of l) { if (e.isIntersecting) ici = e.target.id; else if (ici === e.target.id) ici = ""; }
-  const n = pas.indexOf(ici);
-  document.body.dataset.ici = ici;
-  if (n < 0) delete document.body.dataset.pas; else document.body.dataset.pas = n + 1;
-  for (const a of liens) { const la = a.hash.slice(1); (la === ici || (n >= 0 && la === "installer" && !a.closest("#etapes"))) ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); }
-}, { rootMargin: "-50% 0px -50% 0px" });
-document.querySelectorAll("section[id]").forEach(s => vu.observe(s));
-const etapes = [...document.querySelectorAll("#etapes a")];
-const cle = i => "ce-091-pas-" + (i + 1);
-const coche = (i, fait) => {
-  etapes[i].classList.toggle("fait", fait);
-  const label = etapes[i].getAttribute("aria-label").replace(/ · terminée$/, "");
-  etapes[i].setAttribute("aria-label", label + (fait ? " · terminée" : ""));
-  etapes[i].querySelector("b").textContent = fait ? "✓" : String(i + 1);
-  if (i === 3) {
-    $("#terminer").setAttribute("aria-pressed", String(fait));
-    $("#terminer").textContent = fait ? "✓ CaseOh rejoint" : "J’ai rejoint CaseOh";
-  }
-};
-const lireEtapes = () => etapes.forEach((_,i) => { try { coche(i, localStorage.getItem(cle(i)) === "1"); } catch {} });
-const noter = (i, fait) => { coche(i, fait); try { localStorage.setItem(cle(i), fait ? "1" : "0"); } catch {} };
-lireEtapes();
-addEventListener("storage", lireEtapes);
-addEventListener("pageshow", lireEtapes);
-for (const b of document.querySelectorAll("[data-suite]")) b.onclick = e => { e.preventDefault(); noter(pas.indexOf(b.dataset.suite) - 1, true); vers(b.dataset.suite); };
-$("#terminer").onclick = () => noter(3, !etapes[3].classList.contains("fait"));
-document.addEventListener("click", e => { const a = e.target.closest('a[href="#installer"],a[href="#telecharger"],#etapes a'); if (a) { e.preventDefault(); vers(a.hash.slice(1)); } });
-
-
-// Le coffre suit le defilement : u va de 0 a 1 pendant que la section passe. coffre.js lit la meme valeur.
-const salle = $("#banque"), actes = [...salle.querySelectorAll(".acte")], lignes = [...salle.querySelectorAll(".butin div")], forage = [0.2, 0.48];
-const etages = [["la plaque", "Ça, c’est Gaston. Il jure que non."], ["le mécanisme", "La mèche fume. Change-la, puis repars."], ["les gonds", "Reste proche de la perceuse. La police arrive."]];
-let vuActe = 0, vuEtage = 0, vuLignes = 0;
-window.banque = {
-  forage,
-  lis: () => { if (calme) return 0.87; const b = salle.getBoundingClientRect(); return Math.min(1, Math.max(0, (innerHeight / 2 - b.top) / b.height)); },
-  montre(u) {
-    if (calme) return;
-    const acte = u < 0.17 ? 0 : u < 0.52 ? 1 : u < 0.655 ? 1.5 : 2, part = Math.min(1, Math.max(0, (u - forage[0]) / (forage[1] - forage[0]))), etage = Math.min(2, Math.floor(part * 3)), n = lignes.filter((_, i) => u >= 0.69 + i * 0.045).length;
-    if (acte !== vuActe) { vuActe = acte; actes.forEach((a, i) => { a.classList.toggle("on", i === acte); a.classList.toggle("passe", i < acte); }); $("#percer").tabIndex = acte ? -1 : 0; }
-    if (acte === 1) $("#mords").style.transform = `scaleX(${part})`;
-    if (etage !== vuEtage) { vuEtage = etage; $("#etape").textContent = `Étape ${etage + 1} · ${etages[etage][0]}`; $("#alerte").textContent = etages[etage][1]; }
-    if (n !== vuLignes) { vuLignes = n; lignes.forEach((l, i) => l.classList.toggle("on", i < n)); }
-  }
-};
-// Sans le decor 3D, le texte suit quand meme.
-addEventListener("scroll", () => { if (!document.documentElement.classList.contains("pret")) window.banque.montre(window.banque.lis()); }, { passive: true });
-// Le bouton fait defiler tout le casse ; un geste du visiteur reprend la main.
-let film = 0;
-for (const n of ["wheel", "touchstart", "pointerdown", "keydown"]) addEventListener(n, () => cancelAnimationFrame(film), { passive: true });
-const arreterFilm = () => cancelAnimationFrame(film);
-addEventListener("blur", arreterFilm);
-document.addEventListener("visibilitychange", () => { if (document.hidden) arreterFilm(); });
-$("#percer").onclick = () => {
-  const de = scrollY, a = salle.offsetTop + salle.offsetHeight * 0.87 - innerHeight / 2, t0 = performance.now();
-  const avance = t => { const k = Math.min(1, (t - t0) / 21000); scrollTo({ top: de + (a - de) * k, behavior: "instant" }); if (k < 1) film = requestAnimationFrame(avance); };
-  film = requestAnimationFrame(avance);
-};
-
-// Les captures : une grande image, des vignettes.
-const grande = $("#grande"), photo = grande.querySelector("img"), legende = grande.querySelector("figcaption"), vignettes = [...document.querySelectorAll("#vignettes a")];
-let ouverte = 0;
-const expose = n => {
-  ouverte = (n + vignettes.length) % vignettes.length;
-  const v = vignettes[ouverte], suivante = new Image();
-  vignettes.forEach(a => a === v ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
-  grande.classList.add("change");
-  suivante.onload = suivante.onerror = () => { if (vignettes[ouverte] !== v) return; photo.src = v.href; photo.alt = legende.textContent = v.firstElementChild.alt; grande.classList.remove("change"); };
-  suivante.src = v.href;
-  const boite = $("#vignettes"); if (boite.scrollHeight > boite.clientHeight + 4) boite.scrollTo({ top: v.offsetTop - boite.clientHeight / 2 + v.offsetHeight / 2, behavior: calme ? "auto" : "smooth" });
-};
-vignettes.forEach((a, i) => a.addEventListener("click", e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); expose(i); }));
-$("#avant").onclick = () => expose(ouverte - 1); $("#apres").onclick = () => expose(ouverte + 1);
-$("#captures").addEventListener("keydown", e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); expose(ouverte + d); } });
-}
-</script>
+<script src="page.js"></script>
 <script type="module">
+// La 3D est un plus. Si elle échoue, le texte et les photos prennent le relais, au même endroit de la page.
 function sans3d() {
-  document.documentElement.classList.remove("pret");
-  document.documentElement.classList.add("calme","sans3d");
+  const h = document.documentElement;
+  if (h.classList.contains("sans3d")) return;
+  const milieu = () => [...document.querySelectorAll("section[id]")].find(s => { const b = s.getBoundingClientRect(); return b.top <= innerHeight / 2 && b.bottom > innerHeight / 2; });
+  const ici = scrollY > 5 && milieu();
+  h.classList.remove("pret", "charge");
+  h.classList.add("calme", "sans3d");
   window.banque?.montre(window.banque.lis());
+  if (ici && milieu() !== ici) ici.scrollIntoView({ behavior: "instant" });
   document.dispatchEvent(new CustomEvent("gaston-etat", { detail: { la: true, texte: "Il est à sa table. Il perd, mais il est là." } }));
 }
-document.getElementById("scene").addEventListener("webglcontextlost", sans3d, {once:true});
+document.getElementById("scene").addEventListener("webglcontextlost", sans3d, { once: true });
 import("./scene.js").catch(sans3d);
 </script>
 </body>

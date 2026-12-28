@@ -1,5 +1,5 @@
-// Les chenilles de Josephine. Dans le modele, elles sont soudees au chassis : on les retire, avec les galets, et on les refait en vrais maillons.
-// Tout est calcule dans le repere du char. Les galets restent poses sur la route pendant que la caisse bouge ; la poulie et le barbotin suivent la caisse.
+// Les chenilles de Josephine : de vrais maillons, quatorze galets, deux poulies et deux barbotins.
+// Tout est calcule dans le repere de la caisse. Les galets et le bas de la chenille suivent les bosses de la route pendant que la caisse bouge ; la poulie et le barbotin suivent la caisse.
 import * as THREE from "three";
 
 const PI = Math.PI, DENTS = 9;
@@ -13,59 +13,13 @@ const COIN = 0.425;        // arrondi de la chenille sous le premier et le derni
 const FLECHE = 0.1;        // le brin du haut pend un peu
 const VERIN = 0.04;        // de l'articulation a chaque axe
 
-// ---- Le modele : retirer l'ancien train de roulement ----
-
-// Les petits bouts qui ne tiennent plus a rien disparaissent.
-function miettes(tri, p) {
-  const chef = new Map(), cle = i => `${Math.round(p.getX(i) * 2000)},${Math.round(p.getY(i) * 2000)},${Math.round(p.getZ(i) * 2000)}`, noms = tri.map(cle), nb = new Map();
-  const tete = c => { let t = c; while (chef.get(t) !== t) t = chef.get(t); while (chef.get(c) !== t) { const s = chef.get(c); chef.set(c, t); c = s; } return t; };
-  for (const c of noms) if (!chef.has(c)) chef.set(c, c);
-  for (let k = 0; k < tri.length; k += 3) { chef.set(tete(noms[k]), tete(noms[k + 2])); chef.set(tete(noms[k + 1]), tete(noms[k + 2])); }
-  for (let k = 0; k < tri.length; k += 3) { const t = tete(noms[k]); nb.set(t, (nb.get(t) || 0) + 1); }
-  let n = 0;
-  for (let k = 0; k < tri.length; k += 3) if (nb.get(tete(noms[k])) > 60) for (let q = 0; q < 3; q++) tri[n++] = tri[k + q];
-  tri.length = n;
-}
-
-function retire(coque) {
-  const g = coque.geometry, p = g.attributes.position, ix = g.index.array, garde = [];
-  const pres = (z, y, c) => Math.hypot(z - c.z, y - c.y);
-  const pente = (z, y, a, b) => { const u = Math.min(1, Math.max(0, ((z - a[0]) * (b[0] - a[0]) + (y - a[1]) * (b[1] - a[1])) / ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2))); return Math.hypot(z - a[0] - u * (b[0] - a[0]), y - a[1] - u * (b[1] - a[1])); };
-  const ancien = (x, y, z) => {
-    if ((x > 1.05 && y < 0.685 && z < -2.8) || (x > 1.11 && y < 0.76 && z < -3.05)) return true;
-    if (x < 1.137 || x > 1.793) return false;
-    if (y < 0.21) return true;
-    if (GALETS.some(c => x > 1.262 && Math.hypot(z - c, y - 0.442) < 0.355)) return true;
-    if (pres(z, y, BARBOTIN) < 0.43 || (pres(z, y, POULIE) < 0.452 && (x > 1.25 || pres(z, y, POULIE) > 0.29))) return true;
-    if (y < 0.9 && (pente(z, y, [2.62, 0.08], [3.68, 0.6]) < 0.16 || pente(z, y, [-2.5, 0.08], [-3.5, 0.66]) < 0.16)) return true;
-    return y > 1.03 && y < 1.375 && z > -3.1 && z < 3.2;
-  };
-  for (let k = 0; k < ix.length; k += 3) {
-    const a = ix[k], b = ix[k + 1], c = ix[k + 2], m = f => (p[f](a) + p[f](b) + p[f](c)) / 3;
-    if (!ancien((Math.abs(p.getX(a)) + Math.abs(p.getX(b)) + Math.abs(p.getX(c))) / 3, m("getY"), m("getZ"))) garde.push(a, b, c);
-  }
-  miettes(garde, p);
-  g.setIndex(garde);
-  // La couleur des sommets assombrit le logement : bras de suspension, joue de la caisse et dos de la jupe.
-  const clair = [];
-  for (let i = 0; i < p.count; i++) { const x = Math.abs(p.getX(i)), y = p.getY(i), c = x > 1.1 && x < 1.806 && y < 1.4 && Math.abs(p.getZ(i)) < 3.75 ? Math.min(0.42, Math.max(0.08, 1.25 - 1.25 * y)) : 1; clair.push(c, c, c); }
-  g.setAttribute("color", new THREE.Float32BufferAttribute(clair, 3));
-  coque.material = coque.material.clone();
-  coque.material.vertexColors = true;
-  // Une doublure noire ferme ce que la coupe a ouvert : le plafond, la joue, l'interieur de la jupe et le creux d'un amortisseur.
-  const pos = [], face = (...pts) => { for (let k = 2; k < pts.length; k++) pos.push(...pts[0], ...pts[k - 1], ...pts[k]); };
-  for (const s of [-1, 1]) {
-    const a = 1.122 * s, b = 1.812 * s, c = 1.2 * s;
-    face([a, 1.402, -3.68], [b, 1.402, -3.68], [b, 1.402, 3.3], [a, 1.402, 3.3]);
-    face([a, 1.402, -3.68], [a, 0.97, -3.68], [a, 0.705, -3.5], [a, 0.705, 3.5], [a, 1.0, 3.72], [a, 1.402, 3.5]);
-    face([b, 1.402, -3.68], [b, 1.23, -3.68], [b, 1.23, -3.0], [b, 1.402, -3.0]);
-    face([b, 1.402, -3.0], [b, 1.0, -2.9], [b, 1.0, 3.2], [b, 1.402, 3.2]);
-    face([c, 0.52, 2.62], [c, 0.52, 2.78], [c, 0.68, 2.78], [c, 0.68, 2.62]);
-  }
-  const fond = new THREE.BufferGeometry();
-  fond.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-  coque.add(new THREE.Mesh(fond, new THREE.MeshBasicMaterial({ color: 0x0b0b09, side: THREE.DoubleSide })));
-}
+// Vue de dos, Josephine a le soleil en face. La route renvoie un peu de lumiere sur ses faces arriere, et le soleil file sur ses aretes : elle se detache.
+export const contreJour = s => {
+  s.fragmentShader = s.fragmentShader.replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
+      vec3 monde = inverseTransformDirection(normal, viewMatrix);
+      float fuite = 1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.);
+      totalEmissiveRadiance += diffuseColor.rgb * vec3(1., .84, .66) * max(0., -monde.z) * .55 + vec3(1., .72, .42) * fuite * fuite * fuite * clamp(monde.y * .5 + monde.z + .2, 0., 1.) * .3;`);
+};
 
 // ---- Une seule image pour toutes les pieces ----
 
@@ -114,14 +68,13 @@ function peinture(paint, rnd) {
       const m = w / 2, R = m / 0.335, rond = (r, teinte) => { c.fillStyle = teinte; c.beginPath(); c.arc(m, m, r * R, 0, 7); c.fill(); };
       const polaire = (a, r) => [m + Math.cos(a) * r * R, m + Math.sin(a) * r * R], arcs = (n, r0, r1, teintes, l, e) => { for (let k = 0; k < n; k++) { const a = rnd(0, 6.28); c.strokeStyle = teintes[k % teintes.length]; c.lineWidth = rnd(1, e); c.beginPath(); c.arc(m, m, rnd(r0, r1) * R, a, a + rnd(l * 0.2, l)); c.stroke(); } };
       c.fillStyle = "#252422"; c.fillRect(0, 0, w, w); nuages(w, w, 40, [TERRE, NOIR], 16, 60, 0.26); grain(w, w, 2200, ["#17161566", "#71644e38", "#8d7b5c2a"], 1, 5);
-      rond(0.287, "#525741");
+      rond(0.287, "#5c7540");
       c.save(); c.beginPath(); c.arc(m, m, 0.287 * R, 0, 7); c.clip();
-      tache(...polaire(3.7, 0.24), 0.19 * R, "#5e4c37"); tache(...polaire(0.7, 0.28), 0.18 * R, "#2b2c23"); tache(...polaire(5.4, 0.27), 0.1 * R, "#5d6546");
-      for (let k = 0; k < 90; k++) { const a = rnd(0, 6.28), r = rnd(0.12, 0.25), [x, y] = polaire(a, r), [X, Y] = polaire(a + rnd(-0.03, 0.03), r + rnd(0.02, 0.06)); c.strokeStyle = k % 3 ? "#15140f20" : "#a08a6420"; c.lineWidth = rnd(2, 10); c.beginPath(); c.moveTo(x, y); c.lineTo(X, Y); c.stroke(); }
-      const creux = c.createRadialGradient(m, m, 0.1 * R, m, m, 0.28 * R); creux.addColorStop(0, "#0d0d0aa0"); creux.addColorStop(0.28, "#0d0d0a30"); creux.addColorStop(0.6, "#0d0d0a0c"); creux.addColorStop(0.86, "#0d0d0a77"); creux.addColorStop(1, "#0d0d0a00"); c.fillStyle = creux; c.fillRect(0, 0, w, w);
-      // De la boue sechee, surtout d'un cote.
-      for (let k = 0; k < 46; k++) souffle(...polaire(rnd(0.2, 2.3), rnd(0.13, 0.27)), rnd(8, 40), TERRE, 0.3);
-      for (let k = 0; k < 14; k++) souffle(...polaire(rnd(0, 6.28), rnd(0.15, 0.27)), rnd(8, 26), TERRE, 0.25);
+      tache(...polaire(3.7, 0.24), 0.19 * R, "#5a4835"); tache(...polaire(0.7, 0.28), 0.17 * R, "#2b2f29");
+      for (let k = 0; k < 30; k++) { const a = rnd(0, 6.28), r = rnd(0.12, 0.25), [x, y] = polaire(a, r), [X, Y] = polaire(a + rnd(-0.03, 0.03), r + rnd(0.02, 0.06)); c.strokeStyle = k % 3 ? "#15140f20" : "#a08a6420"; c.lineWidth = rnd(2, 10); c.beginPath(); c.moveTo(x, y); c.lineTo(X, Y); c.stroke(); }
+      const creux = c.createRadialGradient(m, m, 0.1 * R, m, m, 0.28 * R); creux.addColorStop(0, "#0d0d0aa0"); creux.addColorStop(0.28, "#0d0d0a30"); creux.addColorStop(0.6, "#0d0d0a0c"); creux.addColorStop(0.86, "#0d0d0a55"); creux.addColorStop(1, "#0d0d0a00"); c.fillStyle = creux; c.fillRect(0, 0, w, w);
+      // Un voile de poussiere, surtout d'un cote.
+      for (let k = 0; k < 22; k++) souffle(...polaire(rnd(0.2, 2.3), rnd(0.18, 0.28)), rnd(10, 36), TERRE, 0.16);
       c.restore();
       c.lineCap = "round"; arcs(150, 0.267, 0.284, ["#7a745fbb", "#8a836a88", "#4b483aaa", "#625d4bbb"], 0.9, 0.012 * R); arcs(20, 0.27, 0.284, ["#aaa18455"], 0.4, 4);
       rond(0.112, "#35342a"); for (let k = 0; k < 40; k++) souffle(...polaire(rnd(0, 6.28), rnd(0.05, 0.14)), rnd(6, 20), k % 2 ? NOIR : "104,94,70", 0.5);
@@ -137,7 +90,8 @@ function peinture(paint, rnd) {
       const g = c.createRadialGradient(m, m, 0.09 * R, m, m, 0.21 * R); g.addColorStop(0, "#0c0b0988"); g.addColorStop(0.35, "#0c0b0944"); g.addColorStop(0.85, "#0c0b0955"); g.addColorStop(1, "#0c0b0900"); c.fillStyle = g; c.beginPath(); c.arc(m, m, 0.21 * R, 0, 7); c.fill();
       for (let k = 0; k < DENTS; k++) souffle(...ici((k + 0.5) * 2 * PI / DENTS, 0.232), 0.05 * R, NOIR, 0.8);
       c.fillStyle = "#4d4638"; c.beginPath(); c.arc(m, m, 0.06 * R, 0, 7); c.fill(); for (let k = 0; k < 16; k++) souffle(...ici(rnd(0, 6.28), rnd(0, 0.07)), rnd(5, 16), k % 2 ? TERRE : NOIR, 0.4);
-    });  });
+    });
+  });
 }
 
 // ---- Les pieces ----
@@ -214,9 +168,9 @@ function maillon() {
   for (const s of [-1, 1]) {
     const x = (p, q) => s > 0 ? [p, q] : [-q, -p];
     a.pose(bloc(...x(0.032, 0.25), -0.08, 0.08, -0.034, 0.034, 0), "acier");
-    for (const z of [-1, 1]) a.pose(new THREE.CylinderGeometry(0.033, 0.033, 0.236, 8, 1, true), "acier", { rz: PI / 2, x: s * 0.14, z: z * (PAS / 2 - VERIN) });
+    for (const z of [-1, 1]) a.pose(new THREE.CylinderGeometry(0.033, 0.033, 0.236, 6, 1, true), "acier", { rz: PI / 2, x: s * 0.14, z: z * (PAS / 2 - VERIN) });
     a.pose(bloc(...x(0.04, 0.24), -0.1, 0.1, 0.02, E, 0.013), "patin");
-    a.pose(bloc(...x(0.038, 0.242), -0.098, 0.098, -0.02, -E, 0.01), "bande");
+    a.pose(bloc(...x(0.038, 0.242), -0.098, 0.098, -0.02, -E, 0), "bande");
   }
   return a.coule();
 }
@@ -225,7 +179,7 @@ function attache() {
   const a = etabli(), dent = [];
   for (const s of [-1, 1]) {
     a.pose(biellette(s > 0 ? 0.258 : -0.318, s > 0 ? 0.318 : -0.258, VERIN, 0.037, [s * 0.318]), "poli");
-    a.pose(bloc(s * 0.288 - 0.02, s * 0.288 + 0.02, -0.026, 0.026, 0.03, 0.052, 0.008), "acier");
+    a.pose(bloc(s * 0.288 - 0.02, s * 0.288 + 0.02, -0.026, 0.026, 0.03, 0.052, 0), "acier");
   }
   a.pose(biellette(-0.026, 0.026, VERIN, 0.037, []), "acier");
   const b = [[-0.022, -0.03, -0.062], [0.022, -0.03, -0.062], [0.022, -0.03, 0.062], [-0.022, -0.03, 0.062]], h = [[-0.009, -0.142, -0.026], [0.009, -0.142, -0.026], [0.009, -0.142, 0.026], [-0.009, -0.142, 0.026]];
@@ -234,15 +188,15 @@ function attache() {
   a.pose(facettes(dent), "poli");
   return a.coule();
 }
-function galet() {
-  const a = etabli(), n = 24, face = { rayon: 0.335 }, vis = (r, h) => tour([[0, h], [r, h], [r, 0]], 6);
+function galet(n) {
+  const a = etabli(), face = { rayon: 0.335 }, vis = (r, h) => tour([[0, h], [r, h], [r, 0]], 6);
   // Du moyeu vers le dehors, par-dessus le pneu, puis retour vers la caisse : deux pneus, et un vide entre eux pour les dents.
   a.pose(tour([[0, 0.166], [0.052, 0.162], [0.066, 0.146], [0.07, 0.114], [0.108, 0.112], [0.118, 0.104], [0.122, 0.07], [0.14, 0.064], [0.205, 0.078], [0.244, 0.118], [0.256, 0.204], [0.264, 0.214], [0.283, 0.214], [0.286, 0.208], [0.322, 0.206]], n), "roue", face);
   a.pose(tour([[0.322, 0.206], [RG, 0.196], [RG, 0.046], [0.322, 0.036]], n), "pneu");
   a.pose(tour([[0.322, 0.036], [0.19, 0.036], [0.19, -0.036], [0.322, -0.036]], n), "roue", face);
   a.pose(tour([[0.322, -0.036], [RG, -0.046], [RG, -0.174], [0.322, -0.184]], n), "pneu");
-  a.pose(tour([[0.322, -0.184], [0.262, -0.186], [0.25, -0.12], [0.15, -0.066], [0.08, -0.08], [0.075, -0.245], [0, -0.245]], n), "roue", face);
-  for (let k = 0; k < 10; k++) { const q = k / 10 * 2 * PI; a.pose(vis(0.0105, 0.018), "poli", { x: 0.112, y: Math.cos(q) * 0.09, z: Math.sin(q) * 0.09 }); }
+  a.pose(tour([[0.322, -0.184], [0.255, -0.186], [0.15, -0.09], [0, -0.09]], n), "roue", face);
+  for (let k = 0; k < 8; k++) { const q = k / 8 * 2 * PI; a.pose(vis(0.0105, 0.018), "poli", { x: 0.112, y: Math.cos(q) * 0.09, z: Math.sin(q) * 0.09 }); }
   a.pose(vis(0.011, 0.014), "poli", { x: 0.162, y: 0.03 }); // le graisseur, decale : on le voit tourner
   return a.coule();
 }
@@ -258,21 +212,23 @@ function barbotin() {
   return a.coule();
 }
 
-export function chenilles({ tank, coque, paint, rnd, calm }) {
-  retire(coque);
+// bosse(z, cote) : la hauteur de la route sous le char, a z metres du milieu, du cote 1 ou -1.
+export function chenilles({ corps, paint, rnd, calm, leger }) {
   const matiere = new THREE.MeshStandardMaterial({ map: peinture(paint, rnd), roughness: 0.8, metalness: 0.14 });
   // L'ombre qui reste sous la jupe et contre la caisse : elle ne tourne pas avec les roues.
   matiere.onBeforeCompile = s => {
+    contreJour(s);
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vChar;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvChar = (instanceMatrix * vec4(transformed, 1.)).xyz;");
     s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vChar;").replace("#include <color_fragment>", `#include <color_fragment>
       float dehors = vChar.z > 0. ? smoothstep(3.35, 3.8, vChar.z) : smoothstep(2.85, 3.15, -vChar.z);
-      diffuseColor.rgb *= (1. - .72 * smoothstep(.5, .95, vChar.y) * (1. - dehors)) * mix(.5, 1., smoothstep(1.14, 1.5, abs(vChar.x)));`);
+      diffuseColor.rgb *= (1. - .6 * smoothstep(.55, .95, vChar.y) * (1. - dehors)) * mix(.55, 1., smoothstep(1.14, 1.5, abs(vChar.x)));`);
   };
 
   // ---- Le chemin de la chenille ----
 
   // Dans le plan (z, y) : la route vers l'arriere, le barbotin, le retour vers l'avant, la poulie, et on recommence au milieu du bas.
   const cz = [], cy = [], cl = [];
+  const PLATE = () => 0;
   let long = 0, entree = 0, angle = 0, route = 0;
   const point = (z, y) => { const n = cz.length; if (n) long += Math.hypot(z - cz[n - 1], y - cy[n - 1]); cz.push(z); cy.push(y); cl.push(long); };
   // La droite qui touche deux ronds par le dehors : l'angle du point de contact.
@@ -281,8 +237,8 @@ export function chenilles({ tank, coque, paint, rnd, calm }) {
     cz.length = cy.length = cl.length = long = 0;
     const bas = z => ({ z, y: sol(z) + JEU + E + COIN, r: COIN }), ronds = [bas(GALETS[6] - 0.055), BARBOTIN, POULIE, bas(GALETS[0] + 0.055)];
     const t = ronds.map((c, i) => tangente(c, ronds[(i + 1) % 4])), bord = (c, a) => [c.z + Math.cos(a) * c.r, c.y + Math.sin(a) * c.r];
-    const d = bord(ronds[3], t[3]), f = bord(ronds[0], t[3]), mz = (d[0] + f[0]) / 2, my = (d[1] + f[1]) / 2;
-    point(mz, my);
+    const pose = z => point(z, sol(z) + JEU + E);
+    for (let k = 3; k < 6; k++) { pose(GALETS[k]); pose((GALETS[k] + GALETS[k + 1]) / 2); }
     ronds.forEach((c, i) => {
       const a = t[(i + 3) % 4];
       let b = t[i];
@@ -296,34 +252,40 @@ export function chenilles({ tank, coque, paint, rnd, calm }) {
       const p = bord(c, b), q = bord(ronds[i + 1], b), m = i === 1 ? 14 : 5, creux = i === 1 ? FLECHE : 0.007 * Math.sin(route * (4.7 + i));
       for (let k = 1; k < m; k++) { const u = k / m; point(p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u - creux * 4 * u * (1 - u)); }
     });
-    point(mz, my);
+    for (let k = 0; k < 3; k++) { pose((GALETS[k] + GALETS[k + 1]) / 2); pose(GALETS[k + 1]); }
   }
   boucle(() => 0);
   const N = Math.round(long / PAS), REEL = long / N;
 
   // ---- Les pieces en serie ----
 
-  const serie = (geo, n) => { const m = new THREE.InstancedMesh(geo, matiere, n); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); tank.root.add(m); return m; };
-  const patins = serie(maillon(), N * 2), liens = serie(attache(), N * 2), roues = serie(galet(), 16), dents = serie(barbotin(), 2);
-  dents.castShadow = false; // la chenille l'entoure deja
-  // Aucun maillon n'a tout a fait la meme usure : l'oeil peut en suivre un, et la chenille ne semble jamais reculer.
-  const c = new THREE.Color();
-  for (let i = 0; i < N * 2; i++) {
-    const g = i % 11 === 4 ? 1.75 : i % 7 === 2 ? 0.5 : rnd(0.72, 1.25); // ici un maillon croute de poussiere, la un maillon neuf
-    patins.setColorAt(i, c.setRGB(g * 1.01, g, g * rnd(0.9, 0.99))); liens.setColorAt(i, c.multiplyScalar(rnd(0.9, 1.1)));
+  const serie = (geo, n) => { const m = new THREE.InstancedMesh(geo, matiere, n); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); corps.add(m); return m; };
+  const patins = serie(maillon(), N * 2), liens = serie(attache(), N * 2), roues = serie(galet(leger ? 12 : 20), 16), dents = serie(barbotin(), 2);
+  // L'ombre de chaque chenille vient d'une bande simple : les maillons n'y sont pas redessines un a un.
+  dents.castShadow = patins.castShadow = liens.castShadow = false;
+  for (const cote of [1, -1]) {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.98, 6.3), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }));
+    b.position.set(X0 * cote, 0.56, 0.05); b.castShadow = true; corps.add(b);
   }
+  // Aucun maillon n'a tout a fait la meme usure : l'oeil peut en suivre un, et la chenille ne semble jamais reculer.
+  const teintes = Array.from({ length: N * 2 }, (_, i) => new THREE.Color().setScalar(i % 11 === 4 ? 1.4 : i % 7 === 2 ? 0.68 : rnd(0.84, 1.14))); // ici un maillon poussiereux, la un maillon neuf
+  teintes.forEach((c, i) => patins.setColorAt(i, c));
+  liens.instanceColor = patins.instanceColor;
+  // Le brin du haut est cache par les jupes : on ne le dessine pas.
+  const cache = (z, y) => y > 1.08 && z > -2.75 && z < 2.95;
   const depart = Array.from({ length: 16 }, () => rnd(0, 6.28));
 
   const range = (m, i, x, y, z, a, b, cc, d) => { const t = m.instanceMatrix.array, o = i * 16; t[o] = 1; t[o + 5] = a; t[o + 6] = b; t[o + 9] = cc; t[o + 10] = d; t[o + 12] = x; t[o + 13] = y; t[o + 14] = z; t[o + 15] = 1; };
   // Une roue du cote gauche est la meme, retournee : elle tourne alors a l'envers dans son repere.
   const roule = (m, i, cote, y, z, a, e = 1) => { if (cote < 0) a = -a; const co = Math.cos(a) * e, si = Math.sin(a) * e; range(m, i, X0 * cote, y, z, co, cote * si, -si, cote * co); m.instanceMatrix.array[i * 16] = cote; };
-  const pz = new Float64Array(N), py = new Float64Array(N);
+  const pz = new Float64Array(N), py = new Float64Array(N), coul = [0, 0, 0];
 
-  function place() {
-    const r = tank.root, u = route / REEL, saut = Math.floor(u), f = u - saut;
+  function place(bosse = PLATE) {
+    const u = route / REEL, saut = Math.floor(u), f = u - saut;
+    let vus = 0;
     [1, -1].forEach((cote, j) => {
-      // La hauteur de la route vue du char, qui tangue et roule.
-      const sol = z => z * r.rotation.x - r.position.y - X0 * cote * r.rotation.z;
+      // La hauteur de la route vue de la caisse, qui tangue et roule.
+      const sol = z => z * corps.rotation.x - corps.position.y - X0 * cote * corps.rotation.z + bosse(z, cote);
       boucle(sol);
       const pas = long / N;
       for (let q = 0, k = 1; q < N; q++) {
@@ -333,7 +295,9 @@ export function chenilles({ tank, coque, paint, rnd, calm }) {
         pz[q] = cz[k - 1] + (cz[k] - cz[k - 1]) * w; py[q] = cy[k - 1] + (cy[k] - cy[k - 1]) * w;
       }
       for (let q = 0; q < N; q++) {
-        const a = (q + 1) % N, b = (q + N - 1) % N, i = j * N + ((q - saut) % N + N) % N;
+        const a = (q + 1) % N, b = (q + N - 1) % N, i = vus;
+        if (cache(pz[q], py[q])) continue;
+        patins.instanceColor.array.set(teintes[j * N + ((q - saut) % N + N) % N].toArray(coul), i * 3); vus++;
         let dz = pz[a] - pz[q], dy = py[a] - py[q], l = Math.hypot(dz, dy);
         range(patins, i, X0 * cote, (py[a] + py[q]) / 2, (pz[a] + pz[q]) / 2, dz / l, -dy / l, dy / l, dz / l);
         dz = pz[a] - pz[b]; dy = py[a] - py[b]; l = Math.hypot(dz, dy);
@@ -344,8 +308,10 @@ export function chenilles({ tank, coque, paint, rnd, calm }) {
       // Les dents tombent entre les biellettes, a mi-maillon.
       roule(dents, j, cote, BARBOTIN.y, BARBOTIN.z, (u - entree / pas - 0.5) * 2 * PI / DENTS - angle + (cote < 0 ? PI : 0));
     });
+    patins.count = liens.count = vus;
+    patins.instanceColor.needsUpdate = true;
     for (const m of [patins, liens, roues, dents]) m.instanceMatrix.needsUpdate = true;
   }
   place();
-  return { avance(dt, vitesse) { if (calm) return; route += vitesse * dt; place(); } };
+  return { avance(dt, vitesse, bosse) { if (calm) return; route += vitesse * dt; place(bosse); } };
 }

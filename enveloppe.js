@@ -3,7 +3,7 @@
 import * as THREE from "three";
 
 export const L = 2.9, H = 1.95; // largeur et hauteur, au repos
-const VEE = -0.16, RABAT = 1.24, PI = Math.PI;
+const VEE = -0.16, RABAT = 1.24, BORD = 0.022, PI = Math.PI;
 const MATRICULES = ["1142", "0387", "2210", "0916"];
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const mix = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
@@ -11,7 +11,7 @@ const mix = (a, b, t) => a + (b - a) * t, clamp = (v, a, b) => Math.min(b, Math.
 const hasard = g => (a = 0, b = 1) => { g = g * 16807 % 2147483647; return a + g / 2147483647 * (b - a); };
 
 // Le ventre de l'enveloppe : plate aux bords, gonflee au milieu par les billets.
-const ventre = (x, y) => 0.13 * Math.max(0, 1 - (2 * x / L) ** 2) ** 0.75 * Math.max(0, 1 - (2 * y / H) ** 2) ** 0.75;
+const ventre = (x, y) => 0.19 * Math.max(0, 1 - (2 * x / L) ** 2) ** 0.75 * Math.max(0, 1 - (2 * y / H) ** 2) ** 0.75;
 const bas = x => mix(VEE, H / 2, Math.min(1, Math.abs(2 * x / L)));                       // bord en V de la poche
 const pointe = x => RABAT * (1 - Math.min(1, Math.sqrt((2 * x / L) ** 2 + 0.0036)) ) + 0.02; // longueur du rabat a cet endroit
 
@@ -94,19 +94,22 @@ export function fabrique({ paint }) {
 
   const papier = (map, plus) => new THREE.MeshStandardMaterial({ map, bumpMap: relief, bumpScale: 1.6, roughness: 0.86, ...plus });
   const VPLI = [[-L / 2, H / 2], [0, VEE], [L / 2, H / 2]], REP = 0.52;
-  const geoPoche = grille(44, 22, (u, v) => { const x = (u - 0.5) * L, y = mix(-H / 2, bas(x), v); return [x, y, ventre(x, y) + 0.012]; });
-  const geoDos = grille(30, 20, (u, v) => { const x = (0.5 - u) * L, y = (v - 0.5) * H; return [x, y, -ventre(x, y) * 0.55 - 0.012, u, v]; });
-  const geoFond = grille(12, 8, (u, v) => { const x = (u - 0.5) * L * 0.992, y = (v - 0.5) * H * 0.992; return [x, y, -0.006, u, v]; });
+  const geoPoche = grille(20, 9, (u, v) => { const x = (u - 0.5) * L, y = mix(-H / 2, bas(x), v); return [x, y, ventre(x, y) + BORD]; });
+  const geoDos = grille(12, 8, (u, v) => { const x = (0.5 - u) * L, y = (v - 0.5) * H; return [x, y, -ventre(x, y) * 0.5 - BORD, u, v]; });
+  // La tranche : l'epaisseur du papier plie, tout le tour. Le soleil couchant s'y accroche.
+  const geoTranche = grille(4, 2, (u, v) => { const k = Math.round(u * 4) % 4, e = v === 0.5 ? 0.014 : 0; return [(k === 0 || k === 3 ? -1 : 1) * (L / 2 + e), (k < 2 ? -1 : 1) * (H / 2 + e), (0.5 - v) * 2 * BORD]; });
+  const geoFond = grille(2, 2, (u, v) => { const x = (u - 0.5) * L * 0.992, y = (v - 0.5) * H * 0.992; return [x, y, -0.006, u, v]; });
   // Le rabat est decrit depuis son pli, en haut : y = 0 au pli, negatif vers la pointe.
-  const geoRabat = grille(44, 18, (u, v) => { const x = (u - 0.5) * L, y = -v * pointe(x); return [x, y, ventre(x, H / 2 + y) + 0.03, u, 1 + y / H]; });
+  const geoRabat = grille(20, 8, (u, v) => { const x = (u - 0.5) * L, y = -v * pointe(x); return [x, y, ventre(x, H / 2 + y) + 0.03, u, 1 + y / H]; });
   { const ix = geoRabat.index.array; for (let i = 0; i < ix.length; i += 3) [ix[i], ix[i + 1]] = [ix[i + 1], ix[i]]; geoRabat.computeVertexNormals(); }
   const bordRabat = Array.from({ length: 41 }, (_, i) => { const x = (i / 40 - 0.5) * L; return [x, H / 2 - pointe(x)]; });
 
   // ---- Les fournitures ----
 
   const carton = new THREE.MeshStandardMaterial({ color: 0x9c1f14, roughness: 0.75 }), oeillet = new THREE.MeshStandardMaterial({ color: 0xc9a24a, roughness: 0.3, metalness: 0.85 }), ficelle = new THREE.MeshStandardMaterial({ color: 0xe9d9b0, roughness: 0.9 });
-  const cire = new THREE.MeshStandardMaterial({ color: 0xa3140d, roughness: 0.27, metalness: 0.02, envMapIntensity: 1.7, emissive: 0x3a0402 });
-  const disque = new THREE.CylinderGeometry(0.135, 0.14, 0.022, 36).rotateX(PI / 2), rivet = new THREE.SphereGeometry(0.036, 14, 8, 0, 7, 0, PI / 2).rotateX(PI / 2).scale(1, 1, 0.7);
+  // La cire est vernie : une couche claire par-dessus le rouge.
+  const cire = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.34, clearcoat: 1, clearcoatRoughness: 0.13, envMapIntensity: 1.3, emissive: 0x3a0402 });
+  const disque = new THREE.CylinderGeometry(0.135, 0.14, 0.022, 18).rotateX(PI / 2), rivet = new THREE.SphereGeometry(0.036, 9, 5, 0, 7, 0, PI / 2).rotateX(PI / 2).scale(1, 1, 0.7);
   let geoCire = null;
   const RAYON = 0.33, CREUX = 0.74;
   // Le sceau : la geometrie fait le bourrelet, une image fine fait le rat et l'anneau.
@@ -117,16 +120,16 @@ export function fabrique({ paint }) {
     const g = c.getContext("2d"); g.filter = "blur(2.2px)"; sceau("#000", "#fff")(g, N);
     cire.bumpMap = new THREE.CanvasTexture(c); cire.bumpScale = 9;
     cire.map = paint(N, N, (g, w) => { g.filter = "blur(.6px)"; sceau("#a3140d", "#e0412c")(g, w); });
-    cire.color.set(0xffffff);
     const bord = a => 1 + 0.07 * Math.sin(a * 3 + 1) + 0.055 * Math.sin(a * 5 + 2.4) + 0.03 * Math.sin(a * 9);
-    geoCire = grille(110, 34, (u, v) => {
-      const a = u * PI * 2, k = 1 - v, r = k <= CREUX ? k * RAYON : mix(CREUX * RAYON, RAYON * 1.16 * bord(a), (k - CREUX) / (1 - CREUX));
+    geoCire = grille(52, 13, (u, v) => { // dix rangs pour le bourrelet, trois pour le fond plat
+      const a = u * PI * 2, k = v < 0.77 ? mix(1, CREUX * 0.9, v / 0.77) : CREUX * 0.9 * (1 - v) / 0.23, r = k <= CREUX ? k * RAYON : mix(CREUX * RAYON, RAYON * 1.16 * bord(a), (k - CREUX) / (1 - CREUX));
       const x = Math.cos(a) * r, y = Math.sin(a) * r, q = (k - CREUX) / (1 - CREUX);
       const z = k <= CREUX ? 0.04 + 0.022 * clamp((k / CREUX - 0.93) / 0.07, 0, 1) : 0.092 * Math.sqrt(Math.max(0, 1 - (q * 1.7 - 0.7) ** 2)) * (q < 0.42 ? 0.67 + 0.33 * Math.min(1, q / 0.3) : 1);
       return [x, y, z, x / RAYON * 0.4 + 0.5, y / RAYON * 0.4 + 0.5];
     });
     return geoCire;
   }
+
 
   // ---- Une enveloppe ----
 
@@ -156,15 +159,16 @@ export function fabrique({ paint }) {
     });
     doublure.wrapS = doublure.wrapT = THREE.RepeatWrapping; doublure.repeat.set(3, 2);
     const mat = papier(devant), dedans = new THREE.MeshStandardMaterial({ map: doublure, roughness: 0.7, side: THREE.DoubleSide });
-    const pose = (geo, m, x = 0, y = 0, z = 0, chez = root) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; chez.add(o); return o; };
-    pose(geoPoche, mat); pose(geoDos, papier(verso)); pose(geoFond, dedans);
+    const pose = (geo, m, x = 0, y = 0, z = 0, chez = root) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); chez.add(o); return o; };
+    const bordMat = new THREE.MeshStandardMaterial({ color: clair, roughness: 0.8, side: THREE.DoubleSide, emissive: mienne ? 0xffd9a0 : 0xffa95c });
+    pose(geoPoche, mat); pose(geoDos, papier(verso)); pose(geoFond, dedans); pose(geoTranche, bordMat);
     rabat.position.y = H / 2;
     root.add(rabat);
     const dessusMat = papier(dessus);
     pose(geoRabat, dessusMat, 0, 0, 0, rabat);
     pose(geoRabat, new THREE.MeshStandardMaterial({ map: doublure, roughness: 0.7, side: THREE.BackSide }), 0, 0, -0.004, rabat);
     const zPointe = ventre(0, H / 2 - RABAT) + 0.03;
-    if (mienne) pose(cachet(), cire, 0, 0.1 - RABAT + REP * 0.12, zPointe - 0.012, rabat).rotation.z = 0.12;
+    if (mienne) (root.userData.cire = pose(cachet(), cire, 0, 0.1 - RABAT + REP * 0.12, zPointe - 0.012, rabat)).rotation.z = 0.12;
     else {
       const y0 = -RABAT + 0.3, y1 = H / 2 - RABAT - 0.16;
       pose(disque, carton, 0, y0, zPointe + 0.02, rabat); pose(rivet, oeillet, 0, y0, zPointe + 0.034, rabat);
@@ -173,7 +177,7 @@ export function fabrique({ paint }) {
       const a = H / 2 + y0, r = 0.095, z = zPointe + 0.044, pts = [];
       for (let k = 0; k <= 56; k++) { const s = k / 56 * PI * 4, c = Math.cos(s / 1); pts.push(V(Math.sin(s) * r * (0.75 + 0.35 * Math.abs(c)), mix(y1, a, 0.5 + 0.5 * Math.cos(s / 2)) + Math.cos(s) * r * 0.5, z + 0.006 * Math.sin(s * 1.5))); }
       pts.push(V(0.12, y1 - 0.03, z), V(0.24, y1 - 0.06, z + 0.012), V(0.37, y1 - 0.02, z - 0.008), V(0.5, y1 - 0.09, z - 0.02));
-      root.userData.ficelle = pose(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 150, 0.0085, 5), ficelle);
+      root.userData.ficelle = pose(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 84, 0.0095, 4), ficelle);
     }
     // Ce qui depasse quand elle s'ouvre : la feuille 05 du registre et des billets.
     if (mienne) {
@@ -183,8 +187,8 @@ export function fabrique({ paint }) {
     root.userData.rabat = rabat;
     root.userData.ouvre = k => { rabat.rotation.x = -k * 3.32; if (root.userData.page) root.userData.page.position.y = -0.12 + clamp((k - 0.55) / 0.45, 0, 1) * 0.72; };
     // Un peu de lumiere passe a travers le papier quand le soleil est derriere.
-    mat.emissiveMap = devant; mat.emissive.set(mienne ? 0x8a7a55 : 0x6b4a26); dessusMat.emissiveMap = dessus; dessusMat.emissive.copy(mat.emissive);
-    root.userData.lueur = k => { mat.emissiveIntensity = dessusMat.emissiveIntensity = k; };
+    mat.emissiveMap = devant; mat.emissive.set(mienne ? 0xc4ab78 : 0xb07c40); dessusMat.emissiveMap = dessus; dessusMat.emissive.copy(mat.emissive);
+    root.userData.lueur = k => { mat.emissiveIntensity = dessusMat.emissiveIntensity = k; bordMat.emissiveIntensity = k * 0.9; };
     return root;
   }
   return { enveloppe };

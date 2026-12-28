@@ -4,8 +4,9 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { sacLinge } from "./gaston.js";
+import { salle } from "./casino-salle.js";
 
-export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
+export async function casino({ souffle = () => {}, part, paint, ease, rnd, calm, boom, lui, annonce, leger = false, fige = {} }) {
   const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), PI = Math.PI;
   const mix = (a, b, k) => a + (b - a) * k, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const near = (a, b, vite, dt) => mix(a, b, 1 - Math.exp(-vite * dt));
@@ -68,12 +69,13 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
 
   {
     const tapis = carreaux(paint(512, 512, (g, w) => {
-      g.fillStyle = "#4a0f16"; g.fillRect(0, 0, w, w);
+      g.fillStyle = "#3a0c12"; g.fillRect(0, 0, w, w);
       const losange = (x, y, r, c, l) => { g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.closePath(); if (l) { g.strokeStyle = c; g.lineWidth = l; g.stroke(); } else { g.fillStyle = c; g.fill(); } };
       const coins = [[256, 256], [0, 0], [512, 0], [0, 512], [512, 512]];
-      for (const [x, y] of coins) { losange(x, y, 236, "#651820"); losange(x, y, 214, "#a87832", 7); losange(x, y, 150, "#3b0b11"); losange(x, y, 118, "#1d4a37"); losange(x, y, 100, "#a87832", 5); trace(g, LARME, x, y, 92, "#c9973f"); }
-      for (const [x, y] of [[256, 0], [0, 256], [512, 256], [256, 512]]) { losange(x, y, 26, "#c9973f"); losange(x, y, 14, "#4a0f16"); }
-    }), 12, 10);
+      for (const [x, y] of coins) { losange(x, y, 236, "#4a1118"); losange(x, y, 214, "#7d5a2a", 4); losange(x, y, 150, "#310910"); losange(x, y, 118, "#143528"); losange(x, y, 100, "#7d5a2a", 3); trace(g, LARME, x, y, 78, "#9a7434"); }
+      for (const [x, y] of [[256, 0], [0, 256], [512, 256], [256, 512]]) { losange(x, y, 22, "#8a6630"); losange(x, y, 12, "#3a0c12"); }
+      for (let i = 0; i < 16000; i++) { g.fillStyle = i % 3 ? "#00000026" : "#ffd9a012"; g.fillRect(Math.random() * w, Math.random() * w, 1.5, 3.5); }
+    }), 20, 16.7);
     const sol = part(new THREE.PlaneGeometry(14.4, 12), new THREE.MeshStandardMaterial({ map: tapis, roughness: 0.95 }), 1.2, 0, 1.2);
     sol.rotation.x = -PI / 2;
     sol.castShadow = false;
@@ -116,10 +118,11 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
       m.rotation.y = ry;
       return m;
     };
-    root.add(rideau(4.4, 4.75, MUR + 0.26, 0), rideau(0.62, -3.13, MUR + 0.3, 0.3));
+    root.add(rideau(1.3, 7.75, MUR + 0.36, 0), rideau(0.62, -3.13, MUR + 0.3, 0.3));
   }
 
   // Les battants s'ouvrent dans le sens de sa marche, puis reviennent tout seuls.
+  const pause = [2, 5];
   const battants = [-1, 1].map(s => {
     const g = new THREE.Group(), cx = -s * PORTE.l / 2;
     g.position.set(PORTE.x + s * PORTE.l, 0, MUR + 0.02);
@@ -137,6 +140,7 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
     return g;
   });
 
+  await souffle();
   // ---- Les machines du mod : Les Sept Larmes, Cinq Enveloppes, La Roue de Frankie ----
 
   const enseignes = paint(1024, 768, (g, w) => {
@@ -247,9 +251,10 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
     for (const [b, c, l] of [[34, "#ff3a22", 7], [12, "#ff6a4a", 5], [0, "#ffe0cf", 2.4]]) { g.shadowColor = "#ff2a14"; g.shadowBlur = b; g.strokeStyle = c; g.lineWidth = l; g.strokeText("Les Sept Larmes", w / 2, 122); }
     for (let i = 0; i < 7; i++) { g.shadowColor = "#2a8cff"; g.shadowBlur = 20; trace(g, LARME, w / 2 + (i - 3) * 62, 186, 44, "#8fd0ff"); }
   }) }));
-  neon.position.set(-1.62, 3.06, MUR + 0.12);
+  neon.position.set(-1.3, 2.98, MUR + 0.12);
   root.add(bobines, roue, neon);
 
+  await souffle();
   // ---- La table ----
 
   const feutre = paint(1024, 405, (g, w, h) => {
@@ -288,6 +293,7 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
     root.add(minimum);
   }
 
+  await souffle();
   // ---- Le fauteuil et son petit mot ----
 
   const chaise = new THREE.Group(), fauteuil = new THREE.Group(), ASSISE = 0.375; // le fauteuil bouge dans la chaise quand on y touche
@@ -312,6 +318,7 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
     root.add(mot);
   }
 
+  await souffle();
   // ---- La lampe ----
 
   const lampe = new THREE.Group();
@@ -344,6 +351,7 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
   lampe.add(spot, spot.target);
   let elan = 0, elanV = 0;
 
+  await souffle();
   // ---- Verre, jetons, cartes, billets ----
 
   const verre = new THREE.Group(), VERRE = V(0.46, H, -0.13);
@@ -409,12 +417,20 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
   sac.position.y = -3;
   root.add(sac);
 
+  await souffle();
   // ---- Le corps : voir gaston.js ----
 
-  const { corps, P, ca, buste, tete, oeil, regard, G, D, pieds, etat, squelette, versMonde, deguise } = lui, t1 = V();
+  const { corps, P, ca, buste, tete, oeil, regard, G, D, pieds, etat, squelette, versMonde, deguise, main, expression } = lui, t1 = V();
   deguise(true); // cousu d'avance, pour ne pas saccader quand il entre
   root.add(corps); // cache derriere le mur jusqu'a la premiere visite : la carte graphique le connait deja quand il entre
 
+  await souffle();
+  // ---- La salle, ses machines et ses habitues : voir casino-salle.js ----
+
+  const joueMachine = k => { pause[k] = 0; };
+  const decor = await salle({ souffle, root, part, paint, rnd, MUR, leger, outils: { pose, coule, boite, tube, bloc, lathe, cadre, repere: m => { ici = m ? m.clone() : new THREE.Matrix4(); }, familles, OR, BOIS, BOIS2, NOIR } });
+
+  await souffle();
   // ---- Le metteur en scene : des generateurs. « yield 0.5 » attend une demi-seconde, « yield » attend une image ----
 
   let T = 0, pasT = 1 / 60, fils = [];
@@ -432,8 +448,8 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
     const n = ++m.n, a = m.p.clone(), r0 = m.rou, b = V(x, y, z);
     yield* anime(duree, k => { if (n !== m.n) return; const e = doux(k); m.p.lerpVectors(a, b, e); m.p.y += Math.sin(PI * e) * arc; m.rou = mix(r0, rou, e); });
   }
-  const lache = () => { for (const m of [G, D]) { m.n++; m.w = 1; } };
-  const RY = H + 0.047, reposG = (t = 0.55) => va(G, 0.2, RY, -0.27, t, 0.04, 1.1), reposD = (t = 0.55) => va(D, -0.2, RY, -0.27, t, 0.04, 1.1);
+  const lache = () => { main("GD", "repos"); for (const m of [G, D]) { m.n++; m.w = 1; } };
+  const RY = H + 0.047, reposG = (t = 0.55) => { main("G", "repos"); return va(G, 0.2, RY, -0.27, t, 0.04, 1.1); }, reposD = (t = 0.55) => { main("D", "repos"); return va(D, -0.2, RY, -0.27, t, 0.04, 1.1); };
 
   // La marche. Chaque pied est pose a un endroit fixe du chemin et n'en bouge plus avant de se lever.
   const place = (x, z, cap) => { Object.assign(ca, { x, z, cap, hx: 0, hz: 0, hy: 0.75, y: 0.75 }); for (const f of pieds) Object.assign(f, { x: x + Math.cos(cap) * f.s * 0.1, z: z - Math.sin(cap) * f.s * 0.1, cap, haut: 0, bas: 0 }); };
@@ -552,14 +568,15 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
   // ---- Ses gestes ----
 
   function* appelle() { // deux petits coups sur le tapis : « carte »
+    main("D", "pointe");
     yield* va(D, -0.17, RY + 0.05, -0.16, 0.3, 0.02, 1.1);
     for (let i = 0; i < 2; i++) { yield* va(D, -0.17, RY - 0.004, -0.16, 0.09, 0); boom(0.05, 130, 0.07); yield* va(D, -0.17, RY + 0.045, -0.16, 0.13, 0); }
   }
-  function* reste() { for (const [x, t] of [[-0.2, 0.28], [0.06, 0.24], [-0.2, 0.26]]) yield* va(D, x, RY + 0.04, -0.12, t, 0.01, 1.3); lance(reposD(0.4)); }
+  function* reste() { main("D", "ouverte"); for (const [x, t] of [[-0.2, 0.28], [0.06, 0.24], [-0.2, 0.26]]) yield* va(D, x, RY + 0.04, -0.12, t, 0.01, 1.3); lance(reposD(0.4)); }
   function* mises(n) {
     n = Math.min(n, pile.length);
     const ids = pile.splice(pile.length - n), haut = jetons[ids[n - 1]].p.clone();
-    vois(haut.x, H, haut.z); buste.y = -0.12;
+    vois(haut.x, H, haut.z); buste.y = -0.12; main("D", "carte"); expression(masque ? "innocent" : "louche");
     yield* va(D, haut.x, Math.max(haut.y + 0.032, RY), haut.z, 0.5, 0.05, 1.1);
     tenus = ids.map((id, i) => ({ id, dx: 0, dy: (i - n) * HJ - 0.026 }));
     vois(MX, H, -0.05);
@@ -571,7 +588,7 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
     yield* reposD(0.5);
   }
   function* sortLiasse(m) { // la main va chercher une liasse dans la veste
-    vois(ca.x, 0.6, ca.z + 0.5);
+    vois(ca.x, 0.6, ca.z + 0.5); main(m.nom, "carte"); expression("fier");
     yield* va(m, ca.x - m.s * 0.05, 0.86, ca.z - 0.15, 0.5, 0.02, 0.4);
     yield 0.16;
     liasse.visible = true; liasseEn = m; liasse.scale.set(1, 1, 1);
@@ -580,6 +597,7 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
     dis(TXT.pluie);
     yield* sortLiasse(G);
     vois(0, 1.5, 0.4);
+    main("D", "ouverte");
     yield* ensemble(va(G, 0.13, 1.03, -0.28, 0.45, 0.02, 0.5), va(D, 0.02, 1.11, -0.3, 0.5, 0.04, 0.9));
     buste.p = -0.02;
     for (let i = 0; i < n; i++) {
@@ -591,7 +609,7 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
     }
     liasse.visible = false; liasseEn = null;
     buste.p = 0.1;
-    vois(0, 1.05, 0.1);
+    vois(0, 1.05, 0.1); main("GD", "ouverte"); voisNous();
     yield* ensemble(va(G, 0.33, 0.98, -0.32, 0.4, 0.03, 2.2), va(D, -0.33, 0.98, -0.32, 0.4, 0.03, 2.2));
     yield 0.75;
     yield* ensemble(reposG(), reposD());
@@ -612,7 +630,7 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
     yield* reposD(0.6);
   }
   function* hausse() { // « ben coudonc »
-    voisNous(); tete.vr = 0.16;
+    voisNous(); tete.vr = 0.16; main("GD", "ouverte"); expression("innocent");
     G.ep = D.ep = 0.05; buste.p = -0.02;
     yield* ensemble(va(G, 0.36, 0.86, -0.33, 0.38, 0.05, 2.6), va(D, -0.36, 0.86, -0.33, 0.38, 0.05, 2.6));
     yield 0.65;
@@ -620,10 +638,10 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
     yield* ensemble(reposG(), reposD());
   }
   function* tape() { // le poing sur la table, tout saute
-    vois(0, H, 0.15); buste.p = 0;
+    vois(0, H, 0.15); buste.p = 0; main("D", "poing"); expression("catastrophe");
     yield* va(D, -0.27, 1.16, -0.33, 0.34, 0.02, 0.7);
     yield* anime(0.1, k => { D.p.set(mix(-0.27, -0.24, k), mix(1.16, RY, k * k), mix(-0.33, -0.2, k)); });
-    secoue(0.8); boom(0.24, 62, 0.4); buste.p = 0.17; tete.penche = 0.16;
+    secoue(0.8); decor.moment("coup"); boom(0.24, 62, 0.4); buste.p = 0.17; tete.penche = 0.16;
     yield 0.5;
     voisNous(); tete.penche = 0; tete.vr = -0.08;
     yield 0.6;
@@ -631,7 +649,7 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
     yield* reposD();
   }
   function* vide() { // il renverse le sac sur la table
-    etape = "sac"; dis(TXT.vide2);
+    etape = "sac"; dis(TXT.vide2); decor.moment("sac"); expression("innocent"); main("GD", "carte");
     vois(0.08, H + 0.2, -0.1);
     yield* ensemble(va(D, -0.12, H + 0.16, -0.24, 0.4, 0.03, 0.8), va(G, 0.1, H + 0.4, -0.17, 0.4, 0.02, 0.4));
     buste.p = 0;
@@ -648,12 +666,13 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
     boom(0.1, 90, 0.2);
     const a = sac.position.clone(), t = sacTour; sacEn = null;
     lance(function* () { yield* anime(0.75, k => { sac.position.set(mix(a.x, -0.86, k), mix(a.y, 0.17, k * k) + Math.sin(PI * k) * 0.35, mix(a.z, -1.75, k)); sac.rotation.z = mix(t, -6.6, k); sac.scale.set(1 + 0.12 * k, 1 - 0.55 * seg(k, 0.6, 1), 1 + 0.12 * k); }); boom(0.08, 70, 0.2); }());
-    buste.p = 0.1; voisNous();
+    buste.p = 0.1; voisNous(); main("GD", "ouverte"); expression("innocent");
     yield* ensemble(va(G, 0.33, 0.98, -0.32, 0.4, 0.03, 2.2), va(D, -0.33, 0.98, -0.32, 0.4, 0.03, 2.2));
     yield 0.5;
     yield* ensemble(reposG(), reposD());
   }
   function* frappe() { // on a touche a sa chaise : le poing gauche sur la table
+    main("G", "poing"); expression("louche"); decor.moment("coup");
     yield* va(G, 0.29, 1.13, -0.33, 0.22, 0.02, 0.7);
     yield* anime(0.09, k => { G.p.set(mix(0.29, 0.24, k), mix(1.13, RY, k * k), mix(-0.33, -0.2, k)); });
     secoue(1); boom(0.24, 62, 0.4);
@@ -661,7 +680,7 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
     yield* reposG();
   }
   function* boit() {
-    vois(VERRE.x, H + 0.1, VERRE.z);
+    vois(VERRE.x, H + 0.1, VERRE.z); main("G", "verre");
     yield* va(G, VERRE.x, H + 0.055, VERRE.z, 0.5, 0.05, 0);
     boire = 1; vois(0, 1.1, 1);
     const b = versMonde(P[2], V());
@@ -672,9 +691,9 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
     boire = 0; boom(0.06, 160, 0.06);
     yield* reposG();
   }
-  function* soupire() { vois(0, 0.4, -0.2); buste.p = 0.24; tete.penche = 0.2; for (const [r, t] of [[0.06, 0.7], [-0.07, 0.4], [0.05, 0.5]]) { tete.vr = r; yield t; } buste.p = 0.1; tete.penche = tete.vr = 0; }
+  function* soupire() { expression("catastrophe"); vois(0, 0.4, -0.2); buste.p = 0.24; tete.penche = 0.2; for (const [r, t] of [[0.06, 0.7], [-0.07, 0.4], [0.05, 0.5]]) { tete.vr = r; yield t; } buste.p = 0.1; tete.penche = tete.vr = 0; }
   function* triomphe() {
-    vois(0, 1.6, 2); buste.p = -0.08;
+    vois(0, 1.6, 2); buste.p = -0.08; main("GD", "poing"); expression("fier");
     const bras2 = (y, t, arc) => ensemble(va(G, 0.33, y, -0.56, t, arc, 0.3), va(D, -0.33, y, -0.56, t, arc, 0.3));
     yield* bras2(1.36, 0.34, 0.03);
     for (let i = 0; i < 3; i++) { yield* bras2(1.26, 0.14, 0); yield* bras2(1.37, 0.14, 0); }
@@ -741,7 +760,7 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
 
   // Le soir du coffre : il entre vite, le sac dans les bras, et s'assoit sans lire son mot.
   function* arriveMasque() {
-    etape = "entree"; la = true; corps.visible = true; etat.assis = 0; deguise(true);
+    etape = "entree"; la = true; corps.visible = true; etat.assis = 0; deguise(true); expression("louche");
     place(PORTE.x, MUR - 0.8, 0); buste.p = 0.13; buste.bp = 0.04; lache(); G.vw = D.vw = G.pw = D.pw = 1;
     sac.scale.setScalar(1); sacTour = 0; sacEn = G; porte = true; G.w = G.vw = G.pw = 0;
     appel = false; dis(TXT.entre2); vois(-1, 1.2, -1);
@@ -767,7 +786,7 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
     yield* vide();
   }
   function* arrive() {
-    etape = "entree"; la = true; corps.visible = true; etat.assis = 0; deguise(false);
+    etape = "entree"; la = true; corps.visible = true; etat.assis = 0; deguise(false); expression("fier");
     place(PORTE.x, MUR - 1.15, 0); buste.p = 0.09; buste.bp = 0.03; lache(); G.vw = D.vw = G.pw = D.pw = 1;
     dis(appel ? TXT.chaise : TXT.entre); appel = false; vois(0, 0.6, -1);
     squelette(0.05, true);
@@ -804,7 +823,7 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
   function* partie(gagne) {
     etape = "mise"; dis(masque ? TXT.mise2 : TXT.mise);
     yield* mises(masque ? 7 : 2 + Math.floor(rnd(0, 4)));
-    etape = "cartes";
+    etape = "cartes"; expression("concentre");
     const { moi, lui, creve } = donne(gagne);
     vois(0.2, H, 0.05);
     yield* sert(0, 0, moi[0]); yield* sert(1, 0, lui[0]); yield* sert(0, 1, moi[1]); yield* sert(1, 1, lui[1], true);
@@ -832,7 +851,7 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
       yield 0.25;
       dis(gagne ? TXT.gagne : `La maison a ${valeur(lui)}, lui ${valeur(moi)}. Classique.`);
     }
-    etape = gagne ? "gagne" : "perd";
+    etape = gagne ? "gagne" : "perd"; expression(gagne ? "surpris" : "catastrophe"); decor.moment(etape);
     yield 0.35;
     const reaction = lance((gagne ? triomphe : pige([hausse, tape, tape, soupire, boit]))());
     if (gagne) {
@@ -844,7 +863,7 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
       if (creve && Math.random() < 0.6) dis(masque ? TXT.perdu2 : TXT.perdu);
     }
     while (!reaction.fini) yield;
-    yield* ramasseCartes();
+    yield* ramasseCartes(); expression("neutre");
   }
   function* achete(premier) {
     etape = "billets";
@@ -857,7 +876,7 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
     yield 0.2;
   }
   function* repart() {
-    etape = "depart"; dis(TXT.leve);
+    etape = "depart"; dis(TXT.leve); expression("fier");
     if (pile.length) { // les jetons qui restent finissent dans sa poche
       const l = pile.splice(0); vois(-0.4, H, -0.15);
       yield* va(D, -0.38, H + 0.09, -0.15, 0.5, 0.04, 1.1);
@@ -953,7 +972,7 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
 
   // ---- Image par image ----
 
-  const garde = V(), pause = [2, 5];
+  const garde = V();
   let roueV = 0.35, prochainTour = 6;
   function avance(dt) {
     T += dt; pasT = dt;
@@ -962,8 +981,9 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
     if (etat.parle > 0) { etat.parle -= dt; regard.copy(oeil); }
     // Le sac dans les bras : la main suit le corps.
     if (porte) { versMonde(t1.set(0.1, 1.0 + Math.sin(T * 7) * 0.006 * etat.marcheV, 0.27), G.p); G.rou = 0.4; }
-    if (corps.visible) squelette(dt);
+    if (corps.visible) { const p0 = tete.penche; tete.penche -= 0.17 * etat.assis; squelette(dt); tete.penche = p0; }
     regard.copy(garde);
+    decor.avance(dt);
 
     // Ce qu'il tient suit sa main.
     for (const { id, dx, dy } of tenus) jetons[id].p.set(D.poing.x + dx, D.poing.y + dy, D.poing.z + 0.02);
@@ -1023,14 +1043,14 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
 
   // ---- Camera et lumiere, rendues a scene.js ----
 
-  const film = { eye: V(), look: V(), fov: 34, sx: -0.235, sy: -0.2, shake: 0, pop: 5, popAt: V(-1.6, 1.75, -3.1), popColor: new THREE.Color(0xff9a4a), gyro: 3, gyroAt: V(PORTE.x, 1.9, MUR - 0.8), gyroColor: new THREE.Color(0xffb060) };
+  const film = { eye: V(), look: V(), fov: 34, sx: -0.25, sy: -0.2, shake: 0, pop: 5, popAt: V(-1.6, 1.75, -3.1), popColor: new THREE.Color(0xff9a4a), gyro: 3, gyroAt: V(PORTE.x, 1.9, MUR - 0.8), gyroColor: new THREE.Color(0xffb060) };
   let pres = 0;
   function cadrage(dt, tall, aspect, net) {
     const veut = etat.assis > 0.9 && etape !== "depart" ? 1 : 0;
     pres = net ? veut : near(pres, veut, 0.9, dt);
     if (tall) { film.eye.set(mix(-0.5, -0.55, pres), mix(2.62, 2.45, pres), mix(6.2, 5.35, pres)); film.look.set(mix(0.3, 0.02, pres), mix(1.1, 0.96, pres), -0.6); film.fov = 35; }
-    else { const r = clamp(1.7 / aspect, 1, 1.4); film.eye.set(mix(-0.5, -0.62, pres), mix(2.4, 2.12, pres), mix(4.1, 3.15, pres) * r); film.look.set(mix(0.14, 0.04, pres), mix(1.08, 1.02, pres), -0.6); film.fov = 34; }
-    oeil.copy(film.eye); oeil.y -= 0.1;
+    else { const r = clamp(1.7 / aspect, 1, 1.4); film.eye.set(mix(-0.62, -0.7, pres), mix(1.86, 1.72, pres), mix(3.9, 2.95, pres) * r); film.look.set(mix(0.2, 0.05, pres), mix(1.22, 1.14, pres), -0.6); film.fov = 34; }
+    film.sy = tall ? -0.2 : -0.1; oeil.copy(film.eye); oeil.y -= 0.1;
   }
 
   // Avance le temps sans dessiner, pour l'image fixe et les essais.
@@ -1054,9 +1074,11 @@ export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
 
   function drive(dt, tall, aspect) {
     cadrage(dt, tall, aspect, calm);
-    if (!calm) avance(dt);
+    if (!calm && !fige.casino) avance(dt);
     film.gyro = 2 + Math.abs(battants[0].userData.a) * 9;
     return film;
   }
-  return { root, drive, visee };
+  const essai = (nom, plus = 0) => { let t = 0; saute(() => etape === nom && (t += 1 / 30) > plus); pres = etat.assis > 0.9 && etape !== "depart" ? 1 : 0; return { etape, texte, T: Math.round(T * 10) / 10 }; };
+  const salon = { root, drive, visee, decor, joueMachine, invite: (kit) => decor.invite(kit, { gaston: lui, joueMachine, camera: kit.camera }) };
+  return salon;
 }

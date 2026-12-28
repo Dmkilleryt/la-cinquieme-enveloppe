@@ -8,7 +8,7 @@ const hasard = g => (a = 0, b = 1) => { g = g * 16807 % 2147483647; return a + g
 const boite = (w, h, p) => new THREE.BoxGeometry(w, h, p), tube = (b, h, l, n = 12) => new THREE.CylinderGeometry(h, b, l, n);
 const SOL = -0.16, MUR = -8;
 
-export function decorGarage({ paint, calm }) {
+export async function decorGarage({ souffle, paint, calm }) {
   const root = new THREE.Group(), R = hasard(1907), T = "'Barlow Condensed', Impact, sans-serif", BELLE = "Shrikhand, Georgia, serif";
   const pose = (geo, m, x = 0, y = 0, z = 0, ombre = false) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.receiveShadow = true; o.castShadow = ombre; root.add(o); return o; };
   const usure = (g, w, h, n) => { for (let i = 0; i < n; i++) { g.fillStyle = R() < 0.5 ? "#00000014" : "#ffffff10"; g.fillRect(R(0, w), R(0, h), R(1, 5), R(1, 14)); } };
@@ -34,6 +34,7 @@ export function decorGarage({ paint, calm }) {
   const cercle = pose(new THREE.PlaneGeometry(9, 9), new THREE.MeshLambertMaterial({ map: damier, transparent: true, polygonOffset: true, polygonOffsetFactor: -1 }), 0, SOL + 0.004, 0);
   cercle.rotation.x = -PI / 2; cercle.renderOrder = 2;
 
+  await souffle();
   // ---- Le plateau tournant ----
 
   const tole = paint(1024, 1024, (g, w) => {
@@ -50,6 +51,7 @@ export function decorGarage({ paint, calm }) {
   const anneau = pose(new THREE.TorusGeometry(3.25, 0.035, 10, 96), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xff4a2c).multiplyScalar(2), toneMapped: false }), 0, -0.03, 0);
   anneau.rotation.x = -PI / 2;
 
+  await souffle();
   // ---- Le mur de brique ----
 
   const brique = paint(1024, 512, (g, w, h) => {
@@ -60,6 +62,7 @@ export function decorGarage({ paint, calm }) {
   brique.wrapS = brique.wrapT = THREE.RepeatWrapping; brique.repeat.set(9, 3.4);
   pose(new THREE.PlaneGeometry(44, 9), new THREE.MeshStandardMaterial({ map: brique, bumpMap: brique, bumpScale: 2.2, roughness: 0.88 }), 0, SOL + 4.5, MUR);
 
+  await souffle();
   // ---- Tout le mobilier, en un seul maillage ----
 
   const { pose: p, coule } = assembleur(), z0 = MUR + 0.02;
@@ -110,6 +113,7 @@ export function decorGarage({ paint, calm }) {
   const reflet = new THREE.Mesh(meubles.geometry, new THREE.MeshLambertMaterial({ vertexColors: true }));
   reflet.scale.y = -1; reflet.position.y = SOL * 2; root.add(reflet);
 
+  await souffle();
   // ---- Ce qui brille ----
 
   const brille = (geo, map, x, y, z, k = 1.5, plus) => { const m = pose(geo, new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, toneMapped: false, color: new THREE.Color(k, k, k), ...plus }), x, y, z); const r = m.clone(); r.scale.y = -1; r.position.y = SOL * 2 - y; r.receiveShadow = false; root.add(r); return m; };
