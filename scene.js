@@ -1,4 +1,4 @@
-// Decor 3D du site. Cinq plateaux partagent la meme scene : la route, le garage et le casino ici, la banque dans coffre.js, l'atelier dans decors.js.
+// Decor 3D du site. Cinq plateaux partagent la meme scene : la route et le garage ici, la banque dans coffre.js, l'atelier dans decors.js, le casino de Gaston dans casino.js (charge a l'approche).
 // La section visible choisit le plateau et le cadrage ; on ne dessine rien quand une section opaque couvre tout.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -277,46 +277,9 @@ addEventListener("voiture", e => show(e.detail));
 
 // ---- Plateau 3 : Gaston au casino ----
 
+// Le module et le modele de Gaston arrivent seulement quand on approche de sa section.
 const casino = new THREE.Group();
-const gaston = { root: new THREE.Group(), clips: {} };
-const gems = [], cards = [];
-{
-  const floor = part(new THREE.CircleGeometry(30, 40), new THREE.MeshStandardMaterial({ color: 0x4a1410, roughness: 0.8 }), 0, 0, 0);
-  floor.rotation.x = -Math.PI / 2;
-  casino.add(floor, gaston.root);
-  for (let i = 0; i < 52; i++) {
-    const fold = part(new THREE.CylinderGeometry(0.42, 0.5, 9, 10), flat(i % 2 ? 0x7d1a12 : 0x65130d, { flatShading: false }), (i - 25.5) * 0.74, 4.4, -4.6 - Math.cos((i - 25.5) * 0.12) * 1.1);
-    casino.add(fold);
-  }
-  const felt = new THREE.Shape();
-  felt.absarc(0, 0, 1.5, 0, Math.PI, false);
-  const top = part(new THREE.ExtrudeGeometry(felt, { depth: 0.07, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.03, bevelSegments: 3, curveSegments: 40 }), flat(0x1c6b45, { flatShading: false }), 0, 0.86, 0.42);
-  top.rotation.x = Math.PI / 2;
-  const leg = part(new THREE.CylinderGeometry(0.16, 0.42, 0.8, 16), flat(0x3a2113, { flatShading: false }), 0, 0.4, 0.95);
-  casino.add(top, leg);
-  const gemGeo = mergeGeometries([new THREE.ConeGeometry(0.15, 0.2, 8, 1, true).rotateX(Math.PI).translate(0, -0.1, 0).toNonIndexed(), new THREE.CylinderGeometry(0.09, 0.15, 0.07, 8).translate(0, 0.035, 0).toNonIndexed()]);
-  const gemMat = new THREE.MeshPhysicalMaterial({ color: 0x3aa6ff, emissive: 0x0a4fae, emissiveIntensity: 0.75, roughness: 0.04, metalness: 0.1, clearcoat: 1, flatShading: true });
-  for (let i = 0; i < 7; i++) { const g = part(gemGeo, gemMat, 0, 0, 0, false); gems.push(g); casino.add(g); }
-  const back = paint(128, 180, (g, w, h) => { g.fillStyle = "#fff9e8"; g.fillRect(0, 0, w, h); g.fillStyle = "#b3261a"; g.fillRect(9, 9, w - 18, h - 18); g.strokeStyle = "#f5dfa0"; g.lineWidth = 3; for (let i = -9; i < 18; i++) { g.beginPath(); g.moveTo(i * 16, 9); g.lineTo(i * 16 + 160, h - 9); g.stroke(); } });
-  const faces = ["A♠", "9♥", "K♣", "7♦", "9♠", "J♥", "3♣", "5♦", "9♣", "Q♠"];
-  faces.forEach((f, i) => {
-    const front = paint(128, 180, (g, w, h) => { g.fillStyle = "#fff9e8"; g.fillRect(0, 0, w, h); g.fillStyle = /[♥♦]/.test(f) ? "#b3261a" : "#14231b"; g.font = "700 70px Arial"; g.textAlign = "center"; g.fillText(f[0], w / 2, 82); g.fillText(f[1], w / 2, 152); });
-    const card = new THREE.Group(), geo = new THREE.PlaneGeometry(0.27, 0.38);
-    const a = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: front, roughness: 0.6 })), b = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: back, roughness: 0.6 }));
-    b.rotation.y = Math.PI;
-    card.add(a, b);
-    cards.push(card);
-    casino.add(card);
-  });
-}
-function play(name, once) {
-  const next = gaston.clips[name];
-  if (!next || next === gaston.now) return;
-  next.reset().setLoop(once ? THREE.LoopRepeat : THREE.LoopRepeat, once ? 2 : Infinity).fadeIn(0.25).play();
-  gaston.now?.fadeOut(0.25);
-  gaston.now = next;
-}
-addEventListener("gaston", () => play("Parler", true));
+let salon = null;
 
 const plus = decors({ part, flat, paint, ease, calm, boom });
 const bank = coffre({ part, flat, paint, ease, rnd, calm, billMat, envelopeArt, boom, hum });
@@ -346,7 +309,7 @@ const lens = { x: 0, a: 0, r: 10, h: 2, y: 1, z: 0, sx: 0, sy: 0 };
 const looks = {
   route: { hemi: [0xffdcae, 0x1f4a35, 1.15], key: [0xffb56b, 4.2, [-10, 13, 20]], env: 0.45, fog: [0xd98a55, 55, 260], pop: 0, bg: 0x123 },
   garage: { hemi: [0xfff1d6, 0x16362a, 0.7], key: [0xfff0d2, 3.4, [5, 13, 8]], env: 0.75, fog: [0x10291f, 14, 42], pop: 26, at: [-5, 5, 4], bg: 0x10291f },
-  casino: { hemi: [0xffcf9a, 0x3a0f0b, 0.55], key: [0xffdfb0, 3.2, [2.5, 8, 5]], env: 0.4, fog: [0x2a0b08, 8, 24], pop: 9, at: [0, 3.1, 1.2], bg: 0x2a0b08 },
+  casino: { hemi: [0xffd7a6, 0x3a140e, 0.62], key: [0xffe2bd, 1.15, [-1.6, 4.4, 5]], env: 0.4, fog: [0x140a08, 9, 24], pop: 0, bg: 0x140a08 },
   banque: { hemi: [0xfff0cf, 0x16362a, 0.5], key: [0xffe6bd, 2.4, [-5, 9, 10]], env: 0.5, fog: [0x0d2219, 17, 46], pop: 6, at: [0, 3, -1.4], bg: 0x0d2219 },
   atelier: { hemi: [0xfff1d6, 0x1c4635, 0.5], key: [0xffe3b0, 2.3, [-5, 13, 9]], env: 0.32, fog: [0x0e261c, 20, 52], pop: 16, at: [3, 6, 5], bg: 0x0e261c }
 };
@@ -363,6 +326,8 @@ function enter(name) {
   if (l.at) pop.position.set(...l.at);
   pop.color.set(0xffb45a);
   key.target.position.z = gyro.intensity = 0;
+  key.castShadow = name !== "casino"; // au casino, c'est la lampe de la table qui fait les ombres
+  gyro.position.set(0, 2.9, -0.9);
   if (name === "banque") heist = window.banque.lis();
   if (name === "garage" && cars[car].state === "out") show(car);
   Object.assign(lens, wanted);
@@ -497,21 +462,6 @@ function driveGarage(dt) {
   });
 }
 
-function driveCasino(dt) {
-  gaston.mixer?.update(calm ? 0 : dt);
-  if (gaston.now === gaston.clips.Parler && gaston.now && gaston.now.time > 0 && !gaston.now.isRunning()) play("Blackjack");
-  gems.forEach((g, i) => {
-    const a = clock * 0.35 + i / 7 * Math.PI * 2;
-    g.position.set(Math.cos(a) * 1.05, 2.25 + Math.sin(clock * 1.1 + i) * 0.07, 0.35 + Math.sin(a) * 0.6);
-    g.rotation.set(0.2, clock * 1.4 + i, 0.15);
-  });
-  cards.forEach((c, i) => {
-    const a = clock * 0.22 + i / cards.length * Math.PI * 2;
-    c.position.set(Math.cos(a) * 1.55, 1.5 + Math.sin(a * 2 + i) * 0.4, -1 + Math.sin(a) * 0.55);
-    c.rotation.set(Math.sin(clock * 0.8 + i) * 0.4, clock * 0.9 + i * 1.7, Math.sin(clock * 0.6 + i) * 0.4);
-  });
-}
-
 // La nettete baisse toute seule si la machine peine.
 let sharp = 1, slow = 0;
 function resize() {
@@ -560,12 +510,12 @@ function tick(ms) {
   if (!stage || !animated) {
     if (stage !== wantedStage) enter(wantedStage);
     Object.assign(lens, wanted);
-    dark = 0;
+    dark = stage === "casino" && !salon ? 1 : 0;
   }
   else if (wantedStage !== stage) {
     dark = calm ? 1 : Math.min(1, dark + dt * 5);
     if (dark >= 1) enter(wantedStage);
-  } else if (tank.turret) dark = Math.max(0, dark - dt * 3);
+  } else if (stage === "casino" ? salon : tank.turret) dark = Math.max(0, dark - dt * 3);
   // Passage d'un plateau a l'autre : un iris qui se ferme, comme au cinema.
   const hole = (1 - dark) * 78;
   veil.style.opacity = dark > 0.002 ? 1 : 0;
@@ -578,7 +528,14 @@ function tick(ms) {
   const tall = camera.aspect < 0.9;
   let film = null;
   if (stage !== "banque") hum(0);
-  if (stage === "route") driveRoad(dt); else if (stage === "garage") driveGarage(dt); else if (stage === "casino") driveCasino(dt);
+  if (stage === "route") driveRoad(dt); else if (stage === "garage") driveGarage(dt);
+  else if (stage === "casino") {
+    film = salon?.drive(dt, tall, camera.aspect);
+    if (film) {
+      pop.position.copy(film.popAt); pop.color.copy(film.popColor); pop.userData.base = film.pop;
+      gyro.position.copy(film.gyroAt); gyro.color.copy(film.gyroColor); gyro.intensity = film.gyro;
+    }
+  }
   else if (stage === "banque") {
     heist = window.FIGE?.coffre ?? near(heist, window.banque.lis(), calm ? 60 : 6, dt);
     window.banque.montre(heist);
@@ -648,12 +605,33 @@ const later = cars.map(c => load(c.file).then(g => {
   g.scene.traverse(o => { if (o.isMesh && o.name.startsWith("Roue")) c.wheels.push(o); });
   if (c.file === "micro") plus.park(g.scene);
 }));
-later.push(load("gaston").then(g => {
-  gaston.root.add(g.scene);
-  gaston.mixer = new THREE.AnimationMixer(g.scene);
-  for (const c of g.animations) gaston.clips[c.name] = gaston.mixer.clipAction(c);
-  play("Blackjack");
-}));
+// Le casino : son code et le modele de Gaston, a une section et demie de distance. Un echec se reprend au passage suivant.
+let enRoute = false;
+const annonce = detail => document.dispatchEvent(new CustomEvent("gaston-etat", { detail }));
+async function ouvreCasino() {
+  if (salon || enRoute || lost) return;
+  enRoute = true;
+  try {
+    const [module, g] = await Promise.all([import("./casino.js"), load("gaston"), Promise.race([document.fonts.load("400 60px Shrikhand").catch(() => {}), new Promise(r => setTimeout(r, 1500))])]);
+    if (lost) return;
+    const neuf = module.casino({ part, paint, ease, rnd, calm, boom, modele: g.scene, annonce });
+    // On prepare les matieres et les images avant d'ouvrir l'iris, avec les lumieres du casino.
+    if (!lost && !calm && scene.fog && stage !== "casino") {
+      neuf.root.traverse(o => { for (const m of [o.material].flat()) for (const k of ["map", "emissiveMap", "normalMap", "roughnessMap"]) if (m?.[k]) renderer.initTexture(m[k]); });
+      const ombre = key.castShadow;
+      key.castShadow = false;
+      const pret = renderer.compileAsync(neuf.root, camera, scene);
+      key.castShadow = ombre;
+      await pret;
+    }
+    casino.add(neuf.root);
+    salon = neuf;
+    window.casinoEssai = neuf.essai;
+    wake();
+  } catch (e) { console.warn("Le casino n'a pas ouvert.", e); }
+  enRoute = false;
+}
+new IntersectionObserver(l => { if (l.some(e => e.isIntersecting)) ouvreCasino(); }, { rootMargin: "150% 0px" }).observe($("#gaston"));
 // Tout est prepare d'avance pour que l'entree dans un plateau ne saccade pas.
 Promise.allSettled(later).then(() => {
   wake();

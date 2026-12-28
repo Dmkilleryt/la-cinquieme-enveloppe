@@ -85,6 +85,7 @@ section{position:relative}#garage{touch-action:pan-y;cursor:grab}
 #choix .key{text-decoration-color:#0000}#choix [aria-pressed=true]{color:var(--sand);text-decoration-color:currentColor}
 blockquote{margin:0;font:400 clamp(28px,3vw,44px)/1.18 var(--titre);min-height:3.6em;max-width:19ch}
 #animer{display:none}.calme #animer{display:flex}
+#presence{display:flex;gap:11px;align-items:baseline;min-height:3.1em;font-weight:600}#presence::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#8b9a8c;transition:background .4s}#presence.la::before{background:#7fdc9d}
 
 #banque{min-height:600svh}#banque .mot{display:grid;align-content:center;max-width:min(500px,38vw)}
 .acte{grid-area:1/1;align-self:center;display:grid;gap:22px;justify-items:start;opacity:0;transform:translateY(26px);transition:opacity .4s,transform .4s;pointer-events:none}.acte.on{opacity:1;transform:none;pointer-events:auto}.acte.passe{transform:translateY(-26px)}
@@ -127,7 +128,7 @@ html:not(.pret) :is(#son,#compte){visibility:hidden}
 .sans3d :is(.vue,#banque) .mot{position:relative;min-height:auto;padding-block:0}
 .sans3d .vue{background:linear-gradient(90deg,#091c15e8,#091c1599),var(--fond,url(img/decor.jpg)) center/cover no-repeat}
 .sans3d #banque{--fond:url(img/banque.jpg)}.sans3d #garage{--fond:url(img/garage.jpg)}
-.sans3d #josephine{--fond:url(img/josephine.jpg)}.sans3d #telecharger{--fond:url(img/accueil.jpg)}
+.sans3d #josephine{--fond:url(img/josephine.jpg)}.sans3d #gaston{--fond:url(img/gaston.jpg);background-position:16% 50%}.sans3d #telecharger{--fond:url(img/accueil.jpg)}
 .sans3d .pas{padding-bottom:105px}
 @media(max-width:760px){
   h1,h2,h3{overflow-wrap:anywhere}
@@ -179,7 +180,7 @@ html:not(.pret) :is(#son,#compte){visibility:hidden}
 </head>
 <body>
 <div id="fond"></div><canvas id="scene" aria-hidden="true"></canvas><div id="voile"></div>
-<nav id="haut" aria-label="Principale"><a href="#banque">Le coffre</a><a href="#captures">Captures</a><a href="#installer">Installer</a><a id="guide" href="guide.html">Guide</a><button id="son" aria-pressed="false" aria-label="Son" title="Son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="onde" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="muet" d="m17 9.5 5 5m0-5-5 5"/></svg></button><a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod aria-label="Télécharger le solo 0.9.1"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Solo</a><a class="btn sable" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.10.0-beta.1/Installer-CinquiemeEnveloppe-0.10.0-beta.1-COOP-PRIVE.exe" data-coop aria-label="Télécharger la bêta coop 0.10.0"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Bêta coop</a></nav>
+<nav id="haut" aria-label="Principale"><a href="#banque">Le coffre</a><a href="#captures">Captures</a><a href="#installer">Installer</a><a id="guide" href="guide.html">Guide</a><button id="son" aria-pressed="false" aria-label="Son" title="Son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="onde" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="muet" d="m17 9.5 5 5m0-5-5 5"/></svg></button><a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod aria-label="Télécharger le solo 0.9.1"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Solo</a><a class="btn sable" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.10.0-beta.2/Installer-CinquiemeEnveloppe-0.10.0-beta.2-COOP.exe" data-coop aria-label="Télécharger la bêta coop 0.10.0"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Bêta coop</a></nav>
 
 <main>
 <section class="vue" data-plan="accueil" id="accueil"><div class="mot">
@@ -187,9 +188,9 @@ html:not(.pret) :is(#son,#compte){visibility:hidden}
 <p>Treize missions, trois fins et une suite au casino, Les Sept Larmes. Joue en solo ou essaie la bêta coop sur Schedule I.</p>
 <div class="editions" role="group" aria-label="Télécharger l’installateur Windows de ton choix">
 <a class="pli" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod aria-label="Télécharger le solo 0.9.1 pour Windows"><i aria-hidden="true">Solo · 0.9.1</i><s aria-hidden="true"></s><b>Solo</b><span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Télécharger</span></a>
-<a class="pli coop" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.10.0-beta.1/Installer-CinquiemeEnveloppe-0.10.0-beta.1-COOP-PRIVE.exe" data-coop aria-label="Télécharger la bêta coop 0.10.0 pour Windows"><i aria-hidden="true">0.10.0 · Bêta 1</i><s aria-hidden="true"></s><b>Bêta coop</b><span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Télécharger</span></a>
+<a class="pli coop" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.10.0-beta.2/Installer-CinquiemeEnveloppe-0.10.0-beta.2-COOP.exe" data-coop aria-label="Télécharger la bêta coop 0.10.0 pour Windows"><i aria-hidden="true">0.10.0 · Bêta 2</i><s aria-hidden="true"></s><b>Bêta coop</b><span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Télécharger</span></a>
 </div>
-<div class="mode-links"><a href="guide.html#fichiers">Installer en solo</a><a href="guide.html#coop">Jouer à deux ↗</a></div>
+<div class="mode-links"><a href="guide.html#fichiers">Installer en solo</a><a href="guide.html#coop">Guide de la bêta 2 ↗</a></div>
 <p class="compte" id="compte" aria-live="polite"></p>
 <div class="rang" id="animer"><p>Ton appareil coupe les animations.</p><button class="key" data-anime="1">Les activer</button></div>
 </div></section>
@@ -230,7 +231,8 @@ html:not(.pret) :is(#son,#compte){visibility:hidden}
 
 <section class="vue droite" data-plan="gaston" id="gaston"><div class="mot">
 <h2>Gaston</h2>
-<blockquote id="replique" aria-live="polite">« Je perds pas. Je surveille. C’est plus cher. »</blockquote>
+<blockquote id="replique" aria-live="polite">«&#8239;Je perds pas. Je surveille. C’est plus cher.&#8239;»</blockquote>
+<p id="presence">Des soirs il est là, des soirs non. Ça dépend de lui.</p>
 <button class="btn sable" id="parler">Lui parler</button>
 </div></section>
 
@@ -254,9 +256,9 @@ html:not(.pret) :is(#son,#compte){visibility:hidden}
 <h2>Joséphine t’attend</h2>
 <div class="editions" role="group" aria-label="Télécharger l’installateur Windows de ton choix">
 <a class="pli" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod aria-label="Télécharger le solo 0.9.1 pour Windows"><i aria-hidden="true">Solo · 0.9.1</i><s aria-hidden="true"></s><b>Solo</b><span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Télécharger</span></a>
-<a class="pli coop" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.10.0-beta.1/Installer-CinquiemeEnveloppe-0.10.0-beta.1-COOP-PRIVE.exe" data-coop aria-label="Télécharger la bêta coop 0.10.0 pour Windows"><i aria-hidden="true">0.10.0 · Bêta 1</i><s aria-hidden="true"></s><b>Bêta coop</b><span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Télécharger</span></a>
+<a class="pli coop" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.10.0-beta.2/Installer-CinquiemeEnveloppe-0.10.0-beta.2-COOP.exe" data-coop aria-label="Télécharger la bêta coop 0.10.0 pour Windows"><i aria-hidden="true">0.10.0 · Bêta 2</i><s aria-hidden="true"></s><b>Bêta coop</b><span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Télécharger</span></a>
 </div>
-<p id="etat" aria-live="polite">Windows 64 bits · Schedule I 0.4.9f5 sur Steam · 124 Mo par installateur</p>
+<p id="etat" aria-live="polite">Windows 64 bits · Schedule I 0.4.9f5 sur Steam · Solo 124 Mo · Bêta 2 124 Mo</p>
 <div class="rang"><a class="key" href="#installer">Installation solo</a><a class="key" href="guide.html#coop">Guide de la bêta coop</a><a class="key" href="guide.html#gestion">Mise à jour et retrait</a></div>
 </div></section>
 
@@ -304,12 +306,12 @@ const url = direct; // Même version que le fichier et son empreinte, y compris 
 for (const b of document.querySelectorAll("[data-coop]")) {
   b.addEventListener("click", () => {
     tell("feu");
-    $("#etat").textContent = "Bêta coop · Installez la même version sur chaque PC. Choisissez une partie d’essai.";
+    $("#etat").textContent = "Bêta coop · Installez la bêta 2 sur chaque PC. Choisissez une partie d’essai.";
     $("#compte").textContent = "Bêta coop · Utilise une partie d’essai. Consulte le guide pour inviter un ami.";
   });
 }
 if (url) {
-  $("#etat").textContent = "Windows 64 bits · Schedule I 0.4.9f5 sur Steam · 124 Mo par installateur";
+  $("#etat").textContent = "Windows 64 bits · Schedule I 0.4.9f5 sur Steam · Solo 124 Mo · Bêta 2 124 Mo";
   for (const b of document.querySelectorAll("[data-mod]")) {
     b.href = url;
     b.classList.remove("attend");
@@ -355,8 +357,23 @@ autos.forEach(([, court], i) => { const b = document.createElement("button"); b.
 pick(0);
 
 const mots = ["T’es dans ma lumière.", "Trois mains d’affilée. Cinquante mille la main. Les égalités comptent pas.", "Une égratignure, pis tu repars à pied.", "Prends soin d’elle. Elle tire un peu à gauche. Comme ma femme.", "Je perds pas. Je surveille. C’est plus cher."];
-let mot = 0;
-$("#parler").onclick = () => { $("#replique").textContent = `« ${mots[mot++ % mots.length]} »`; tell("gaston"); };
+// casino.js dit s'il est la. Tant qu'il n'a rien dit (sans 3D, par exemple), Gaston repond comme d'habitude.
+const absent = ["Sa chaise répond pas. Gaston est pas là.", "Y a personne. Les machines jasent toutes seules.", "Il est pas là. Attends un peu, il finit toujours par revenir perdre."];
+let mot = 0, vain = 0, gaston = null;
+const dit = t => { $("#replique").textContent = `«\u202f${t}\u202f»`; };
+document.addEventListener("gaston-etat", e => {
+  const avant = gaston;
+  gaston = e.detail;
+  $("#presence").textContent = gaston.texte;
+  $("#presence").classList.toggle("la", gaston.la);
+  if (avant && !avant.la && gaston.la) dit("Tasse-toi. T’es dans ma lumière.");
+  if (!gaston.la && (!avant || avant.la)) dit("Touche pas à ma chaise. Je reviens.");
+});
+$("#parler").onclick = () => {
+  if (gaston && !gaston.la) { $("#replique").textContent = absent[vain++ % absent.length]; return; }
+  dit(mots[mot++ % mots.length]);
+  tell("gaston");
+};
 
 const ruban = $("#ruban");
 // La section au milieu de l'ecran allume son lien, et la barre des etapes pendant l'installation.
@@ -432,6 +449,7 @@ function sans3d() {
   document.documentElement.classList.remove("pret");
   document.documentElement.classList.add("calme","sans3d");
   window.banque?.montre(window.banque.lis());
+  document.dispatchEvent(new CustomEvent("gaston-etat", { detail: { la: true, texte: "Il est à sa table. Il perd, mais il est là." } }));
 }
 document.getElementById("scene").addEventListener("webglcontextlost", sans3d, {once:true});
 import("./scene.js").catch(sans3d);
