@@ -31,101 +31,121 @@
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
-/* Une seule chose rouge par ecran : le telechargement. */
-:root{color-scheme:dark;--deep:#091c15;--sand:#f5dfa0;--paper:#fff6dc;--ink:#14231b;--red:#c22c1e;--titre:Shrikhand,Georgia,serif}
+/* Une seule chose rouge par ecran : ce qui fait avancer. */
+:root{color-scheme:dark;--deep:#091c15;--vert:#0b2419;--sand:#f5dfa0;--paper:#fff6dc;--ink:#14231b;--red:#c22c1e;--titre:Shrikhand,Georgia,serif;--marge:max(5vw,18px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--deep);color:var(--paper);font:19px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:var(--titre);font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
-h1{font-size:clamp(50px,6.7vw,116px);letter-spacing:-.01em;text-shadow:.035em .045em 0 #0b2419}
-h2{font-size:clamp(42px,5.8vw,92px);letter-spacing:-.01em}
-p{margin:0;max-width:38ch;text-wrap:pretty}a{color:inherit}img{display:block;max-width:100%}
+h2{font-size:clamp(42px,5.4vw,88px);letter-spacing:-.01em;text-shadow:0 .03em .3em #091c1599}
+p{margin:0;max-width:40ch;text-wrap:pretty}a{color:inherit;text-underline-offset:4px}img{display:block;max-width:100%}
 :focus-visible{outline:3px solid var(--sand);outline-offset:4px}
 #fond,#scene,#voile{position:fixed;inset:0;width:100%;height:100%}
 #fond{background:var(--deep) url(img/decor.jpg) 72% center/cover}
-#scene{opacity:0;transition:opacity .8s}.pret #scene{opacity:1}
+#scene{visibility:hidden}.pret #scene{visibility:visible}
 #voile{background:var(--deep);opacity:0;pointer-events:none}
 
-nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:30px;padding:16px max(4vw,16px)}
-#haut::before{content:"";position:absolute;inset:0 0 -30px;z-index:-1;background:linear-gradient(#091c15c7,#091c1500);pointer-events:none}
-#haut a:not(.btn){text-decoration:none;font-weight:600;padding:10px 0}#haut a:not(.btn):hover,#haut a[aria-current]{color:var(--sand);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
-#son{margin-left:auto;width:48px;height:48px;padding:11px;border:0;background:none;color:var(--paper);cursor:pointer}#son:hover{color:var(--sand)}
-#son svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#son[aria-pressed=true] .muet,#son[aria-pressed=false] .onde{display:none}
-#haut .btn{transition:opacity .25s,visibility .25s,background .2s}.pli-vu #haut .btn{opacity:0;visibility:hidden}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:0;border-radius:5px;background:var(--red);color:#fff;font:600 18px/1.2 Barlow,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s}.btn:hover{background:#a02216}
-.btn.sable{background:var(--sand);color:var(--ink)}.btn.sable:hover{background:var(--paper)}
+/* Boutons : plein, contour, lien. Rien d'autre. */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:8px 26px;border:0;border-radius:6px;background:var(--red);color:#fff;font:600 18px/1.2 Barlow,sans-serif;text-decoration:none;cursor:pointer;transition:background .18s,box-shadow .18s}
+.btn:hover{background:#a52317}
+.btn.clair{background:#091c1580;color:var(--paper);box-shadow:inset 0 0 0 2px #fff6dc66}.btn.clair:hover{background:#091c15b8;box-shadow:inset 0 0 0 2px var(--paper)}
+.btn svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .key{display:inline-flex;align-items:center;min-height:48px;padding:6px 0;border:0;background:none;color:inherit;font:600 18px/1.2 Barlow,sans-serif;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px;cursor:pointer}.key:hover{color:var(--sand)}
 
-/* Le bouton de telechargement est la cinquieme enveloppe : elle s'ouvre quand on s'approche. */
-.pli{--l:min(380px,82vw);position:relative;isolation:isolate;display:block;width:var(--l);aspect-ratio:380/152;margin-top:calc(var(--l)*.19);perspective:900px;color:#fff;text-decoration:none;filter:drop-shadow(0 7px 0 #5a1009);transition:translate .2s,filter .2s}
-.pli::before,.pli::after{content:"";position:absolute;inset:0;border-radius:6px}
-.pli::before{z-index:-3;background:#6d140b}
-.pli::after{z-index:-1;background:conic-gradient(at 50% 50%,#ad2417 111.8deg,var(--red) 0 248.2deg,#ad2417 0);clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
-.pli i{position:absolute;z-index:-2;inset:9% 5% 12%;padding-top:2.5%;border-radius:3px;background:var(--paper);color:var(--ink);font:400 calc(var(--l)*.066)/1.2 var(--titre);text-align:center;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
-.pli s{position:absolute;z-index:0;inset:0 0 auto;height:58%;border-radius:6px 6px 0 0;background:linear-gradient(#d23a2b,#c8321f);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .35s,z-index 0s .12s}
-.pli b{position:absolute;inset:auto 0 9%;font:400 calc(var(--l)*.125)/1.1 var(--titre);text-align:center;text-shadow:0 2px 0 #7d170d}
-.pli:is(:hover,:focus-visible,.ouvre) s{transform:rotateX(180deg);z-index:-4;filter:brightness(.62)}
-.pli:is(:hover,:focus-visible,.ouvre) i{transform:translateY(-37%)}
-.pli:active{translate:0 5px;filter:drop-shadow(0 2px 0 #5a1009)}
-.pli.attend{pointer-events:none}.pli.attend b{font-size:calc(var(--l)*.105);bottom:12%}
+nav{--trou:32px;position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:var(--trou);padding:16px var(--marge)}
+#haut::before{content:"";position:absolute;inset:0 0 -34px;z-index:-1;background:linear-gradient(#091c15e6 30%,#091c1500);pointer-events:none}
+#haut a:not(.btn,.marque){text-decoration:none;font-weight:600;padding:12px 0}#haut a:not(.btn,.marque):hover,#haut a[aria-current]{color:var(--sand)}
+#haut a[aria-current]:not(.marque){text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+.marque{display:flex;align-items:center;gap:12px;margin-right:auto;min-height:48px;font:400 21px/1 var(--titre);text-decoration:none}.marque svg{width:38px;height:38px;flex:none}
+.marque span{transition:opacity .25s}[data-ici=accueil] .marque span{opacity:0}
+#son{width:48px;height:48px;padding:11px;margin:0 -12px;border:0;background:none;color:var(--paper);cursor:pointer}#son:hover{color:var(--sand)}
+#son svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#son[aria-pressed=true] .muet,#son[aria-pressed=false] .onde{display:none}
+#haut .btn{min-height:48px;max-width:180px;overflow:hidden;white-space:nowrap;padding-inline:22px;transition:opacity .25s,visibility .25s,background .18s,max-width .3s,padding .3s,margin .3s}:is(.fichier-vu,[data-pas]) #haut .btn{opacity:0;visibility:hidden;max-width:0;padding-inline:0;margin-left:calc(-1*var(--trou))}
 
 main{position:relative;z-index:1}
 section{position:relative}#garage{touch-action:pan-y;cursor:grab}
-.vue{min-height:130svh;padding:100px max(6vw,18px) 60px}
-.mot{position:sticky;top:0;min-height:calc(100svh - 60px);max-width:640px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:22px}
+.vue{min-height:130svh;padding:100px var(--marge) 60px}
+.mot{position:sticky;top:0;min-height:calc(100svh - 60px);max-width:620px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px}
 .droite .mot{margin-left:auto;max-width:min(540px,40vw)}
-.vue::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b2419e0,#0b241999 30%,#0b241900 58%);pointer-events:none}
+.vue::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b2419e6,#0b2419a3 30%,#0b241900 58%);pointer-events:none}
 .droite::before{transform:scaleX(-1)}
-#accueil{min-height:120svh}#accueil .mot{max-width:min(860px,60vw)}
-#accueil::before{background:radial-gradient(78% 74% at 0 58%,#0b2419eb,#0b2419a6 45%,#0b241900)}
-#telecharger::before{background:linear-gradient(#0b241900 38%,#0b2419f2 72%)}
-#telecharger .mot{max-width:none;align-items:center;text-align:center;justify-content:flex-end;padding-bottom:2svh;gap:14px}#telecharger p{max-width:none}
-#telecharger h2{font-size:clamp(38px,4.7vw,74px)}#telecharger .pli{--l:min(420px,84vw)}#telecharger .attend{margin-top:6px}
-.rang{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center}
-.compte{font-weight:600;color:var(--sand);min-height:1.6em}
-.prix{font:400 38px/1.1 var(--titre);color:var(--sand)}
-#choix .key{text-decoration-color:#0000}#choix [aria-pressed=true]{color:var(--sand);text-decoration-color:currentColor}
-blockquote{margin:0;font:400 clamp(28px,3vw,44px)/1.18 var(--titre);min-height:3.6em;max-width:19ch}
+.rang{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}.rang .key{margin-left:10px}
+.fin{font-size:16px;line-height:1.5;color:#fff6dccc}.fin a{color:var(--sand);font-weight:600}
+.prix{font:400 40px/1.1 var(--titre);color:var(--sand)}
+
+/* L'ouverture : le titre est peint comme l'affiche d'un jeu. */
+#accueil{min-height:125svh}#accueil .mot{max-width:min(820px,58vw);gap:26px}
+#accueil::before{background:radial-gradient(74% 82% at 0 56%,#0b2419f0,#0b2419b0 46%,#0b241900)}
+.titre{font-size:clamp(50px,6.9vw,124px);line-height:.93;letter-spacing:-.015em;rotate:-2.5deg;transform-origin:0 50%;text-shadow:.012em .014em 0 var(--red),.024em .028em 0 var(--red),.036em .042em 0 var(--red),.048em .056em 0 #b5281b,.06em .07em 0 #8c1a12,.072em .084em 0 #8c1a12,.09em .14em .22em #04100bcc}
+.titre span{display:block}.titre span+span{margin-left:.42em}
+.titre small{display:block;margin:.34em 0 0 1em;font-size:.44em;line-height:1;letter-spacing:0;color:var(--sand);text-shadow:.03em .05em 0 var(--vert),0 .1em .5em #04100b}
+.accroche{font-size:clamp(20px,1.55vw,25px);line-height:1.42;max-width:33ch}
+.cible{position:absolute;right:var(--marge);top:88px;padding:11px 18px;border-radius:6px;background:#091c15b3;display:flex;align-items:center;gap:16px;font-weight:600}
+.cible ol{display:flex;gap:7px;margin:0;padding:0;list-style:none}.cible li{width:30px;height:21px;border-radius:3px;background:linear-gradient(to top right,#0000 48%,#fff6dc 49% 53%,#0000 54%) 0 0/50% 62% no-repeat,linear-gradient(to top left,#0000 48%,#fff6dc 49% 53%,#0000 54%) 100% 0/50% 62% no-repeat;box-shadow:inset 0 0 0 2px var(--paper);opacity:.7;transition:background .2s,opacity .2s}
+.cible li{background-image:linear-gradient(to bottom left,#0000 47%,#fff6dc 48% 55%,#0000 56%),linear-gradient(to bottom right,#0000 47%,#fff6dc 48% 55%,#0000 56%)}
+.cible li.eu{opacity:1;background-color:var(--red)}
+.pret:not(.calme) .cible{animation:vient .6s 6.6s both}@keyframes vient{from{opacity:0}}
 #animer{display:none}.calme #animer{display:flex}
+
+#message{position:fixed;z-index:6;left:50%;bottom:28px;translate:-50% 24px;width:max-content;max-width:min(560px,calc(100vw - 32px));padding:14px 22px;border-radius:6px;background:var(--paper);color:var(--ink);font-weight:600;text-align:center;opacity:0;visibility:hidden;transition:opacity .25s,translate .25s,visibility .25s}
+#message.on{opacity:1;visibility:visible;translate:-50% 0}[data-pas] #message{bottom:92px}
+
+/* Le choix d'un vehicule : des onglets. */
+.onglets{display:flex;flex-wrap:wrap;gap:8px}.onglets button{min-height:48px;padding:6px 18px;border:0;border-radius:6px;background:#091c1580;box-shadow:inset 0 0 0 2px #fff6dc4d;color:var(--paper);font:600 17px/1.2 Barlow,sans-serif;cursor:pointer;transition:background .18s,box-shadow .18s}
+.onglets button:hover{box-shadow:inset 0 0 0 2px var(--paper)}.onglets [aria-pressed=true]{background:var(--sand);color:var(--ink);box-shadow:none}
+
+blockquote{margin:0;font:400 clamp(28px,3vw,44px)/1.18 var(--titre);min-height:3.6em;max-width:19ch;text-shadow:0 .03em .4em #091c15b3}
 #presence{display:flex;gap:11px;align-items:baseline;min-height:3.1em;font-weight:600}#presence::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#8b9a8c;transition:background .4s}#presence.la::before{background:#7fdc9d}
 
 #banque{min-height:600svh}#banque .mot{display:grid;align-content:center;max-width:min(500px,38vw)}
-.acte{grid-area:1/1;align-self:center;display:grid;gap:22px;justify-items:start;opacity:0;transform:translateY(26px);transition:opacity .4s,transform .4s;pointer-events:none}.acte.on{opacity:1;transform:none;pointer-events:auto}.acte.passe{transform:translateY(-26px)}
+.acte{grid-area:1/1;align-self:center;display:grid;gap:24px;justify-items:start;opacity:0;transform:translateY(26px);transition:opacity .4s,transform .4s;pointer-events:none}.acte.on{opacity:1;transform:none;pointer-events:auto}.acte.passe{transform:translateY(-26px)}
 .acte h3{font-size:clamp(32px,3.6vw,54px)}.jauge{width:100%;height:12px;border-radius:6px;overflow:hidden;background:#fff6dc33}.jauge i{display:block;height:100%;background:var(--sand);transform:scaleX(0);transform-origin:left}
 .butin{margin:0;display:grid;gap:22px}.butin div{opacity:0;transform:translateX(-22px);transition:opacity .4s,transform .4s}.butin .on{opacity:1;transform:none}dt{font:400 27px/1.1 var(--titre);color:var(--sand)}dd{margin:4px 0 0;max-width:38ch}
 
-.plein{background:#0b2419;padding:clamp(60px,8vw,120px) 0;overflow:hidden}
-.plein .bord{padding:0 max(6vw,18px)}
-.ruban{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:44px 22vw 30px;perspective:1300px;scrollbar-width:none}
-.ruban figure{flex:none;width:min(860px,72vw);margin:0;scroll-snap-align:center}
-.ruban img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px;box-shadow:0 26px 50px #04100b99}
-figcaption{padding-top:14px;font-weight:600}
+/* Les captures, comme sur la page d'un jeu. */
+.plein{--large:clamp(720px,calc((100svh - 290px)*1.778 + 206px),1500px);background:var(--vert);padding:clamp(84px,7vw,120px) var(--marge)}.plein>*{max-width:var(--large);margin-inline:auto}
+.plein .tete{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 60px;margin-bottom:30px}.plein .tete p{max-width:56ch}
+.galerie{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:16px}
+#grande{position:relative;margin:0;border-radius:6px;overflow:hidden;background:var(--deep)}#grande img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:opacity .2s}#grande.change img{opacity:.15}
+figcaption{position:absolute;inset:auto 0 0;padding:56px 26px 20px;background:linear-gradient(#091c1500,#091c15e0);font:400 26px/1.15 var(--titre);pointer-events:none}
+.fleches{position:absolute;right:16px;bottom:14px;display:flex;gap:8px}.fleches button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:6px;background:#091c15b3;box-shadow:inset 0 0 0 2px #fff6dc4d;color:var(--paper);cursor:pointer}.fleches button:hover{box-shadow:inset 0 0 0 2px var(--paper)}.fleches svg{width:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#vignettes{position:relative;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#fff6dc55 #0000}#vignettes div{position:absolute;inset:0 6px auto 0;display:grid;gap:10px;padding:3px}#vignettes a{display:block;border-radius:5px;overflow:hidden;opacity:.6;transition:opacity .18s}#vignettes a:hover{opacity:1}#vignettes [aria-current]{opacity:1;box-shadow:0 0 0 3px var(--sand)}#vignettes img{width:100%;aspect-ratio:16/9;object-fit:cover}
 
-.pas{min-height:165svh}.pas .mot{max-width:min(540px,42vw)}.pas h2{font-size:clamp(38px,4.8vw,76px)}.pas p{max-width:44ch}
-.cmd{display:flex;gap:16px;align-items:center;justify-content:space-between;width:100%;background:#091c15d9;border-radius:5px;padding:6px 18px}code{font:600 15px ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.cmd .key{flex:none}
-#etapes{inset:auto 0 0;justify-content:center;gap:4px;padding:14px 16px;transform:translateY(110%);visibility:hidden;transition:transform .35s,visibility .35s}
+#telecharger{min-height:135svh}#telecharger::before{background:linear-gradient(#0b241900 24%,#0b2419f2 60%)}
+#telecharger .mot{max-width:1120px;margin-inline:auto;align-items:stretch;justify-content:flex-end;padding-bottom:2svh;gap:30px}#telecharger h2{text-align:center;font-size:clamp(40px,4.9vw,78px)}
+.editions{display:grid;grid-template-columns:1fr 1fr}.editions>div{display:grid;gap:14px;justify-items:start;align-content:start;padding:4px clamp(20px,4vw,60px)}.editions>div+div{border-left:2px solid #fff6dc33}
+.editions h3{font-size:clamp(28px,2.6vw,40px);color:var(--sand)}.editions .btn{margin:6px 0 2px}
+#etat{max-width:none;text-align:center;font-size:16px;color:#fff6dccc}
+
+.pas{min-height:165svh}.pas .mot{max-width:min(540px,42vw)}.pas h2{font-size:clamp(38px,4.8vw,76px)}.pas p{max-width:44ch}.pas strong{color:var(--sand)}
+#etapes{--trou:6px;inset:auto 0 0;justify-content:center;padding:14px 16px;transform:translateY(110%);visibility:hidden;transition:transform .35s,visibility .35s}
 [data-pas] #etapes{transform:none;visibility:visible}
-#etapes a{display:flex;gap:8px;align-items:center;min-height:46px;padding:10px 18px;border-radius:5px;background:#091c15d9;text-decoration:none}
+#etapes a{display:flex;gap:9px;align-items:center;min-height:48px;padding:8px 20px;border-radius:6px;background:#091c15e0;font-weight:600;text-decoration:none}
 #etapes a:hover{color:var(--sand)}#etapes a[aria-current]{background:var(--sand);color:var(--ink)}#etapes a.fait b{color:#7fdc9d}#etapes a.fait[aria-current] b{color:#1b6a38}
-footer{position:relative;z-index:1;background:var(--deep);padding:34px max(6vw,18px) 90px;font-size:15px}footer p{max-width:90ch}footer .key{font-size:15px}
+footer{position:relative;z-index:1;display:grid;gap:18px;background:var(--deep);padding:44px var(--marge) 100px;font-size:15px}footer p{max-width:92ch;color:#fff6dcb3}footer .rang{gap:4px 28px}footer .rang .key{margin:0}footer .key{font-size:16px;min-height:44px;margin:0}
 
-@media(max-width:760px){body{font-size:17.5px}#haut a:not(.btn){display:none}#son{margin:0 auto 0 -11px}
-.vue{min-height:120svh}.mot{justify-content:flex-end;padding-bottom:7svh;gap:14px}.vue::before{display:none}.mot::before{content:"";position:absolute;inset:0 calc(-1*max(6vw,18px)) -60px;z-index:-1;background:linear-gradient(#0b241900 34%,#0b2419e6 62%);pointer-events:none}
-h1{font-size:min(50px,12.4vw)}#accueil .mot,.droite .mot,#banque .mot,.pas .mot{margin:0;max-width:none}blockquote{min-height:4.8em}
-#banque{min-height:520svh}#banque .mot{align-content:end}.acte{align-self:end;gap:12px}.butin{gap:12px}dt{font-size:22px}dd{font-size:16px;line-height:1.35;margin-top:2px}
-.ruban{padding-inline:9vw;gap:16px}.ruban figure{width:82vw}
-.vue.pas{min-height:150svh;padding-top:0}.pas .mot{gap:12px;min-height:100svh;padding-bottom:92px}.pas h2{font-size:36px}.pas p{font-size:16.5px;line-height:1.45}#etapes a{padding:10px 14px}#etapes span{display:none}#etapes a[aria-current] span{display:inline}}
-@media(hover:none){#accueil .pli:not(.attend) s{transform:rotateX(180deg);z-index:-4;filter:brightness(.62)}#accueil .pli i{transform:translateY(-37%)}}
-@media(max-height:680px) and (min-width:761px){.pli,#telecharger .pli{--l:310px}#telecharger h2{font-size:46px}h1{font-size:clamp(50px,7vw,84px)}.pas .mot{gap:12px;padding:64px 0 70px}.pas h2{font-size:38px}.pas p{font-size:16px;line-height:1.45}.butin{gap:12px}}
-.calme{scroll-behavior:auto}.calme :is(#scene,.btn,.pli,.pli i,.pli s,#etapes,.acte,.butin div){transition:none}.calme #banque{min-height:120svh}.calme #banque .mot{position:relative}.calme .acte{grid-area:auto;opacity:1;transform:none;pointer-events:auto}.calme .butin div{opacity:1;transform:none}.calme .acte+.acte{margin-top:28px}.calme :is(#forage,#percer){display:none}
-#haut #guide{display:block}.pas strong{color:var(--sand)}
-#telecharger .rang{justify-content:center}
-@media(max-width:760px){#haut{gap:14px}#haut .btn{padding:10px 15px;font-size:16px;max-width:54vw}#haut #guide{font-size:16px}#son{margin:0 0 0 auto}#accueil .mot{padding-top:70px}#telecharger .rang{gap:0 18px}#etapes a{padding:10px 12px}}
+@media(max-width:1060px){.plein{--large:none}#haut{--trou:22px}.galerie{grid-template-columns:1fr}#vignettes{overflow:visible}#vignettes div{position:static;grid-template-columns:repeat(8,1fr);padding:0}}
+@media(max-width:760px){
+  body{font-size:17.5px}#haut{--trou:18px;padding-block:11px}#haut a:not(.btn,.marque,#guide),.marque span{display:none}#haut .btn{padding-inline:16px;font-size:16px}
+  .vue{min-height:120svh}.mot{justify-content:flex-end;padding-bottom:7svh;gap:16px}.vue::before{display:none}.mot::before{content:"";position:absolute;inset:0 calc(-1*var(--marge)) -60px;z-index:-1;background:linear-gradient(#0b241900 30%,#0b2419e8 60%);pointer-events:none}
+  #accueil .mot,.droite .mot,#banque .mot,.pas .mot{margin:0;max-width:none}#accueil .mot{gap:18px;padding-bottom:64px}.titre{font-size:min(62px,12.5vw)}.accroche{font-size:18.5px}
+  #accueil .rang .btn{flex:1 1 100%}.cible{right:auto;left:var(--marge);top:25svh;padding:8px 12px;font-size:15px;gap:12px}.cible li{width:25px;height:18px}
+  blockquote{min-height:4.8em}.rang .key{margin-left:0}
+  #banque{min-height:520svh}#banque .mot{align-content:end}.acte{align-self:end;gap:14px}.butin{gap:12px}dt{font-size:22px}dd{font-size:16px;line-height:1.35;margin-top:2px}
+  .onglets{display:grid;grid-template-columns:1fr 1fr;width:100%}.pas .rang .btn{flex:1 1 100%}.pas .mot>.btn{align-self:stretch}.plein{padding-top:104px}
+  #vignettes div{grid-template-columns:repeat(4,1fr);gap:8px}#grande{overflow:visible;background:none}#grande img{border-radius:6px}figcaption{position:static;display:flex;align-items:center;min-height:64px;padding:8px 116px 4px 0;background:none;font-size:22px}.fleches{right:0;bottom:4px}
+  #telecharger .mot{gap:18px;min-height:112svh}.editions{grid-template-columns:1fr;gap:20px}.editions>div{padding:0;gap:9px}.editions>div+div{border:0;border-top:2px solid #fff6dc33;padding-top:18px}.editions .btn{width:100%}#telecharger .mot::before{background:linear-gradient(#0b241900 12%,#0b2419f0 34%)}
+  .vue.pas{min-height:150svh;padding-top:0}.pas .mot{gap:14px;min-height:100svh}.pas h2{font-size:36px}.pas p{font-size:16.5px;line-height:1.45}
+  h2,h3{overflow-wrap:anywhere}#etapes{padding-inline:8px;padding-bottom:max(14px,env(safe-area-inset-bottom))}#etapes a{min-width:48px;padding:8px 13px;justify-content:center}#etapes span{display:none}#etapes a[aria-current] span{display:inline}
+  .vue.pas .mot{padding-block:90px calc(88px + env(safe-area-inset-bottom))}.pas .mot::before{background:linear-gradient(#0b241900 24%,#0b2419e8 46%)}
+}
+@media(max-width:355px){#etapes a{padding-inline:9px}#haut #guide{display:none}.titre{font-size:11.7vw}}
+@media(max-height:680px) and (min-width:761px){.titre{font-size:clamp(46px,6vw,80px)}#accueil .mot{gap:18px}#telecharger h2{font-size:42px}.pas .mot{gap:14px;padding:64px 0 70px}.pas h2{font-size:38px}.pas p{font-size:16px;line-height:1.45}.butin{gap:12px}}
+@media(max-width:760px) and (max-height:740px){.cible{display:none}}
 @media(max-height:560px){.vue .mot{padding-top:80px}.pas .mot{padding-bottom:96px}}
-html:not(.pret) :is(#son,#compte){visibility:hidden}
-.sans3d :is(#scene,#voile,#son,#compte,#animer,#figer){display:none}
-.sans3d #haut .btn{margin-left:auto}
+.calme{scroll-behavior:auto}.calme :is(.btn,#etapes,.acte,.butin div,#message,#grande img,.marque span){transition:none}.calme #banque{min-height:120svh}.calme #banque .mot{position:relative}.calme .acte{grid-area:auto;opacity:1;transform:none;pointer-events:auto}.calme .butin div{opacity:1;transform:none}.calme .acte+.acte{margin-top:28px}.calme :is(#forage,#percer){display:none}
+html:not(.pret) :is(#son,.cible){visibility:hidden}
+.sans3d :is(#scene,#voile,#son,.cible,#animer,#figer){display:none}
 .sans3d #garage{cursor:auto}
 .sans3d :is(.vue,#banque,#accueil){min-height:auto;padding-block:96px 56px}
 .sans3d :is(.vue,#banque) .mot{position:relative;min-height:auto;padding-block:0}
@@ -133,70 +153,26 @@ html:not(.pret) :is(#son,#compte){visibility:hidden}
 .sans3d #banque{--fond:url(img/banque.jpg)}.sans3d #garage{--fond:url(img/garage.jpg)}
 .sans3d #josephine{--fond:url(img/josephine.jpg)}.sans3d #gaston{--fond:url(img/gaston.jpg);background-position:16% 50%}.sans3d #telecharger{--fond:url(img/accueil.jpg)}
 .sans3d .pas{padding-bottom:105px}
-@media(max-width:760px){
-  h1,h2,h3{overflow-wrap:anywhere}
-  #etapes{padding-inline:8px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
-  #etapes a{min-width:44px;justify-content:center}
-  .vue.pas .mot{padding-block:90px calc(88px + env(safe-area-inset-bottom))}.pas .mot::before{background:linear-gradient(#0b241900 27%,#0b2419e6 47%)}
-  .sans3d .vue.pas .mot{padding-block:0}
-}
-@media(max-width:355px){#etapes a{padding-inline:8px}#etapes span{font-size:15px}}
-/* Deux enveloppes pour les installateurs de la campagne. */
-.editions{--width:min(274px,25vw);display:flex;align-items:start;gap:clamp(16px,2vw,30px);padding-bottom:39px;max-width:100%}
-#accueil .editions .pli,#telecharger .editions .pli{--l:var(--width)}
-.editions .pli b{font-size:calc(var(--width)*.13);bottom:10%}
-.editions .pli i{font-size:calc(var(--width)*.075);padding-top:2%}
-.editions .pli span{position:absolute;display:flex;align-items:center;justify-content:center;gap:7px;top:100%;padding-top:17px;left:0;width:100%;font:600 17px/1.2 Barlow,system-ui,sans-serif;color:var(--paper);text-shadow:0 1px 4px #071510}
-.editions .pli{filter:none;box-shadow:0 6px 0 #5a1009;border-radius:6px}
-.editions .pli:is(:hover,:focus-visible) span{text-decoration:underline;text-underline-offset:4px}
-.editions .pli.coop{box-shadow:0 6px 0 #8b5d23}
-.pli.coop::before{background:#85602c}
-.pli.coop::after{background:conic-gradient(at 50% 50%,#dbad61 111.8deg,#f3d68a 0 248.2deg,#dbad61 0)}
-.pli.coop s{background:linear-gradient(#f9e7b6,#ebc571)}
-.pli.coop b{color:var(--ink);text-shadow:0 1px 0 #fff2c2}
-.editions .pli:active{box-shadow:none}
-.mode-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;font-size:16px;text-underline-offset:4px}
-.mode-links a{color:var(--sand);font-weight:600;display:inline-flex;align-items:center;min-height:38px}
-#haut .btn + .btn{margin-left:-18px}
-#haut .btn{gap:6px;padding-inline:18px}
-#haut .btn svg{flex:none}
-#telecharger .mode-links{justify-content:center}
-#compte:empty{display:none}
-#accueil .mot{gap:16px}
-@media(max-width:985px){#haut{gap:16px}#haut .btn + .btn{margin-left:-6px}#haut .btn{padding-inline:13px;font-size:16px}}
-@media(max-width:760px){
-  .editions{--width:min(230px,calc((88vw - 16px)/2));padding-bottom:35px}
-  .editions .pli span{font-size:15px;gap:4px}
-  .editions .pli i{font-size:clamp(12px,calc(var(--width)*.079),17px)}
-  #haut{padding:12px max(4vw,12px);gap:12px}
-  #haut .btn{padding:8px 11px;min-height:43px}
-  #haut .btn + .btn{margin-left:-4px}
-  .mode-links{font-size:15px;gap:2px 16px}
-  #accueil .mot{gap:12px}
-}
-@media(max-width:420px){#haut{gap:8px}#haut .btn{padding-inline:11px;font-size:15px}#haut .btn svg{display:none}}
-@media(max-width:350px){#haut{gap:6px}#haut .btn{padding-inline:9px}.mode-links{gap:0 12px;font-size:14px}}
-@media(max-height:660px) and (min-width:761px){.editions{--width:min(224px,24vw)}#accueil .mot{gap:10px}}
-
 </style>
-<noscript><style>#parler,#avant,#apres,#terminer,#etapes{display:none}</style></noscript>
+<noscript><style>#parler,.fleches,#terminer,#etapes{display:none}</style></noscript>
 </head>
 <body>
 <div id="fond"></div><canvas id="scene" aria-hidden="true"></canvas><div id="voile"></div>
-<nav id="haut" aria-label="Principale"><a href="#banque">Le coffre</a><a href="#captures">Captures</a><a href="#installer">Installer</a><a id="guide" href="guide.html">Guide</a><button id="son" aria-pressed="false" aria-label="Son" title="Son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="onde" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="muet" d="m17 9.5 5 5m0-5-5 5"/></svg></button><a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod aria-label="Télécharger le solo 0.9.1"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Solo</a><a class="btn sable" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.10.0-beta.2/Installer-CinquiemeEnveloppe-0.10.0-beta.2-COOP.exe" data-coop aria-label="Télécharger la bêta coop 0.10.0"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Bêta coop</a></nav>
+<nav id="haut" aria-label="Principale"><a class="marque" href="#accueil" aria-label="La cinquième enveloppe, retour en haut"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3c6-1 8 4 13 5s9 3 9 9 6 8 7 14-4 8-5 13-1 10-7 12-8 5-14 5-9-3-14-4-9-3-10-9-7-8-7-14 5-8 5-13 2-10 8-11 9-6 15-7z" fill="#c22c1e"/><circle cx="32" cy="32" r="19" fill="none" stroke="#7d150c" stroke-width="3"/><path d="M20 24l12 9 12-9v17H20z" fill="none" stroke="#f5dfa0" stroke-width="3.4" stroke-linejoin="round"/></svg><span>La cinquième enveloppe</span></a><a href="#banque">Le coffre</a><a href="#captures">Captures</a><a href="#installer">Installer</a><a id="guide" href="guide.html">Guide</a><button id="son" aria-pressed="false" aria-label="Son" title="Son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="onde" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="muet" d="m17 9.5 5 5m0-5-5 5"/></svg></button><a class="btn" href="#telecharger">Télécharger</a></nav>
 
 <main>
 <section class="vue" data-plan="accueil" id="accueil"><div class="mot">
-<h1>La cinquième enveloppe</h1>
-<p>Treize missions, trois fins et une suite au casino, Les Sept Larmes. Joue en solo ou essaie la bêta coop sur Schedule I.</p>
-<div class="editions" role="group" aria-label="Télécharger l’installateur Windows de ton choix">
-<a class="pli" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod aria-label="Télécharger le solo 0.9.1 pour Windows"><i aria-hidden="true">Solo · 0.9.1</i><s aria-hidden="true"></s><b>Solo</b><span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Télécharger</span></a>
-<a class="pli coop" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.10.0-beta.2/Installer-CinquiemeEnveloppe-0.10.0-beta.2-COOP.exe" data-coop aria-label="Télécharger la bêta coop 0.10.0 pour Windows"><i aria-hidden="true">0.10.0 · Bêta 2</i><s aria-hidden="true"></s><b>Bêta coop</b><span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Télécharger</span></a>
+<h1 class="titre"><span>La cinquième</span> <span>enveloppe</span> <small>+ Les Sept Larmes</small></h1>
+<p class="accroche">Chaque semaine, cinq enveloppes partent de la banque. Quatre paient la police. La cinquième porte ton nom.</p>
+<div class="rang fichiers" role="group" aria-label="Télécharger l’installateur Windows">
+<a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod aria-label="Télécharger le solo 0.9.1 pour Windows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>Télécharger le solo</a>
+<a class="btn clair" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.10.0-beta.2/Installer-CinquiemeEnveloppe-0.10.0-beta.2-COOP.exe" data-coop aria-label="Télécharger la bêta coop 0.10.0 pour Windows">Essayer la bêta coop</a>
 </div>
-<div class="mode-links"><a href="guide.html#fichiers">Installer en solo</a><a href="guide.html#coop">Guide de la bêta 2 ↗</a></div>
-<p class="compte" id="compte" aria-live="polite"></p>
-<div class="rang" id="animer"><p>Ton appareil coupe les animations.</p><button class="key" data-anime="1">Les activer</button></div>
-</div></section>
+<p class="fin">Mod gratuit en français pour Schedule I, sur Steam et Windows. Treize missions, trois fins, puis une suite au casino. <a href="guide.html">Lire le guide</a></p>
+<div class="rang" id="animer"><p>Ton appareil coupe les animations.</p><button class="btn clair" data-anime="1">Les activer</button></div>
+</div>
+<div class="cible"><span id="compte" aria-live="polite"></span><ol id="touches" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol></div>
+</section>
 
 <section class="vue droite" data-plan="josephine" id="josephine"><div class="mot">
 <h2>Joséphine</h2>
@@ -208,19 +184,19 @@ html:not(.pret) :is(#son,#compte){visibility:hidden}
 <div class="acte on">
 <h2>La Banque Meridian</h2>
 <p>Entre comme un client. Ou descends au coffre avec une perceuse.</p>
-<button class="btn sable" id="percer">Percer le coffre</button>
+<button class="btn clair" id="percer">Percer le coffre</button>
 </div>
 <div class="acte" id="forage">
 <h3 id="etape">Étape 1 · la plaque</h3>
 <div class="jauge"><i id="mords"></i></div>
-<p id="alerte">La perceuse part. L'alarme aussi.</p>
+<p id="alerte">La perceuse part. L’alarme aussi.</p>
 </div>
 <div class="acte">
-<h2>T'es dedans</h2>
+<h2>T’es dedans</h2>
 <dl class="butin">
 <div><dt>Un sac, 20 000 $</dt><dd>Un seul versement à la livraison du sac.</dd></div>
 <div><dt>Cinq enveloppes</dt><dd>Quatre ont un matricule de police. CaseOh veut lire la dernière.</dd></div>
-<div><dt>La police t'attend</dt><dd>Sème-la, puis rapporte le sac au motel.</dd></div>
+<div><dt>La police t’attend</dt><dd>Sème-la, puis rapporte le sac au motel.</dd></div>
 <div><dt>Si tu te fais prendre</dt><dd>Zéro dollar, et sept jours avant de réessayer.</dd></div>
 </dl>
 </div>
@@ -229,70 +205,78 @@ html:not(.pret) :is(#son,#compte){visibility:hidden}
 <section class="vue" data-plan="garage" id="garage"><div class="mot">
 <h2 id="cnom">Porsche 911 GT3 RS</h2>
 <p id="ctexte">Débloquée à la mission 13. Sacha la livre sur le parvis.</p><p class="prix" id="cprix">1 650 000 $</p>
-<div class="rang" id="choix" role="group" aria-label="Choisir un véhicule"></div>
+<div class="onglets" id="choix" role="group" aria-label="Choisir un véhicule"></div>
 </div></section>
 
 <section class="vue droite" data-plan="gaston" id="gaston"><div class="mot">
 <h2>Gaston</h2>
 <blockquote id="replique" aria-live="polite">«&#8239;Je perds pas. Je surveille. C’est plus cher.&#8239;»</blockquote>
 <p id="presence">Des soirs il est là, des soirs non. Ça dépend de lui.</p>
-<button class="btn sable" id="parler">Lui parler</button>
+<button class="btn clair" id="parler">Lui parler</button>
 </div></section>
 
 <section class="plein" data-plan="" id="captures">
-<div class="bord"><h2>Dans le jeu</h2>
-<p style="margin-top:16px;max-width:65ch">Dix armes chez Frankie, sept véhicules chez Sacha et une piste à suivre jusqu’au casino. Les Sept Larmes commence après ton choix final au garage.</p></div>
-<div class="ruban" id="ruban" tabindex="0" aria-label="Captures du jeu">
-<figure><img src="img/portail.jpg" alt="Le portail de Corvo" loading="lazy"><figcaption>Le portail de Corvo</figcaption></figure>
-<figure><img src="img/banque.jpg" alt="La Banque Meridian" loading="lazy"><figcaption>La Banque Meridian</figcaption></figure>
-<figure><img src="img/braquage.jpg" alt="Le coffre, avec l'escouade en route" loading="lazy"><figcaption>Le coffre, avec l'escouade en route</figcaption></figure>
-<figure><img src="img/garage.jpg" alt="Clé d'or, chez Sacha" loading="lazy"><figcaption>Clé d'or, chez Sacha</figcaption></figure>
-<figure><img src="img/josephine.jpg" alt="Le garage sous le manoir" loading="lazy"><figcaption>Le garage sous le manoir</figcaption></figure>
-<figure><img src="img/boutique.jpg" alt="La boutique de Frankie" loading="lazy"><figcaption>La boutique de Frankie</figcaption></figure>
-<figure><img src="img/salon.jpg" alt="Le salon de la 9e escouade" loading="lazy"><figcaption>Le salon de la 9e escouade</figcaption></figure>
-<figure><img src="img/boss-091.jpg" width="1200" height="675" alt="Silas Corvo" loading="lazy"><figcaption>Silas Corvo</figcaption></figure>
+<div class="tete"><h2>Dans le jeu</h2>
+<p>Dix armes chez Frankie, sept véhicules chez Sacha et une piste à suivre jusqu’au casino. Les Sept Larmes commence après ton choix final au garage.</p></div>
+<div class="galerie">
+<figure id="grande"><img src="img/portail.jpg" alt="Le portail de Corvo" loading="lazy" width="1600" height="900"><figcaption aria-live="polite">Le portail de Corvo</figcaption>
+<div class="fleches"><button id="avant" aria-label="Capture précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button id="apres" aria-label="Capture suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></figure>
+<div id="vignettes" role="group" aria-label="Toutes les captures"><div>
+<a href="img/portail.jpg" aria-current="true"><img src="img/portail.jpg" alt="Le portail de Corvo" loading="lazy"></a>
+<a href="img/banque.jpg"><img src="img/banque.jpg" alt="La Banque Meridian" loading="lazy"></a>
+<a href="img/braquage.jpg"><img src="img/braquage.jpg" alt="Le coffre, avec l’escouade en route" loading="lazy"></a>
+<a href="img/garage.jpg"><img src="img/garage.jpg" alt="Clé d’or, chez Sacha" loading="lazy"></a>
+<a href="img/josephine.jpg"><img src="img/josephine.jpg" alt="Le garage sous le manoir" loading="lazy"></a>
+<a href="img/boutique.jpg"><img src="img/boutique.jpg" alt="La boutique de Frankie" loading="lazy"></a>
+<a href="img/salon.jpg"><img src="img/salon.jpg" alt="Le salon de la 9e escouade" loading="lazy"></a>
+<a href="img/boss-091.jpg"><img src="img/boss-091.jpg" alt="Silas Corvo" loading="lazy"></a>
+</div></div>
 </div>
-<div class="bord rang"><button class="key" id="avant">Précédente</button><button class="key" id="apres">Suivante</button></div>
 </section>
 
 <section class="vue" data-plan="telecharger" id="telecharger"><div class="mot">
 <h2>Joséphine t’attend</h2>
-<div class="editions" role="group" aria-label="Télécharger l’installateur Windows de ton choix">
-<a class="pli" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod aria-label="Télécharger le solo 0.9.1 pour Windows"><i aria-hidden="true">Solo · 0.9.1</i><s aria-hidden="true"></s><b>Solo</b><span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Télécharger</span></a>
-<a class="pli coop" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.10.0-beta.2/Installer-CinquiemeEnveloppe-0.10.0-beta.2-COOP.exe" data-coop aria-label="Télécharger la bêta coop 0.10.0 pour Windows"><i aria-hidden="true">0.10.0 · Bêta 2</i><s aria-hidden="true"></s><b>Bêta coop</b><span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Télécharger</span></a>
+<div class="editions fichiers">
+<div><h3>En solo</h3><p>La campagne complète : treize missions, trois fins, puis Les Sept Larmes.</p>
+<a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod aria-label="Télécharger le solo 0.9.1 pour Windows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>Télécharger le solo</a>
+<p class="fin">Version 0.9.1, 124 Mo. <a href="#installer">L’installer en quatre étapes</a></p></div>
+<div><h3>En coop, à l’essai</h3><p>La même campagne avec un ami. Chacun installe la bêta sur son PC, et vous jouez sur une partie d’essai.</p>
+<a class="btn clair" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.10.0-beta.2/Installer-CinquiemeEnveloppe-0.10.0-beta.2-COOP.exe" data-coop aria-label="Télécharger la bêta coop 0.10.0 pour Windows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>Télécharger la bêta coop</a>
+<p class="fin">Version 0.10.0 bêta 2, 124 Mo. <a href="guide.html#coop">Inviter un ami</a></p></div>
 </div>
-<p id="etat" aria-live="polite">Windows 64 bits · Schedule I 0.4.9f5 sur Steam · Solo 124 Mo · Bêta 2 124 Mo</p>
-<div class="rang"><a class="key" href="#installer">Installation solo</a><a class="key" href="guide.html#coop">Guide de la bêta coop</a><a class="key" href="guide.html#gestion">Mise à jour et retrait</a></div>
+<p id="etat" aria-live="polite">Pour Windows 64 bits et Schedule I 0.4.9f5 sur Steam. Déjà installé ? <a href="guide.html#gestion">Mettre à jour ou retirer le mod</a></p>
 </div></section>
 
 <section class="vue pas" data-plan="pas1" id="installer"><div class="mot">
 <h2>Ouvre l’installateur solo</h2>
 <p>Ferme le jeu. <a href="guide.html#fichiers">Vérifie le fichier sur ton appareil</a>, puis suis le <a href="guide.html#installer">guide illustré</a> pour trouver le bon dossier Steam.</p>
-<p>Le fichier Windows est non signé. Si tu vois « Windows a protégé votre ordinateur » ou une autre alerte, arrête-toi et <a href="guide.html#securite">vérifie le message</a>.</p>
-<div class="rang"><a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod>Télécharger le solo</a><a class="key" href="guide.html#coop">Je joue en coop</a><a class="btn sable" href="#pas2" data-suite="pas2">C’est fait, la suite</a></div>
+<p>Le fichier Windows est non signé. Si tu vois « Windows a protégé votre ordinateur » ou une autre alerte, arrête-toi et <a href="guide.html#securite">vérifie le message</a>.</p>
+<div class="rang"><a class="btn" href="#pas2" data-suite="pas2">C’est fait, la suite</a><a class="btn clair" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe" data-mod><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg>Télécharger le solo</a></div>
+<p class="fin">Tu joues avec un ami ? <a href="guide.html#coop">Suis plutôt le guide de la coop</a></p>
 </div></section>
 
 <section class="vue pas droite" data-plan="pas2" id="pas2"><div class="mot">
 <h2>Clique sur Installer</h2>
 <p>Il met d’abord une copie de tes sauvegardes dans ton dossier Documents, puis il place MelonLoader, S1API et les deux campagnes au bon endroit.</p>
 <p>Si .NET 6 x64 manque, il le télécharge chez Microsoft. Windows peut demander une autorisation.</p>
-<a class="btn sable" href="#pas3" data-suite="pas3">C’est fait, la suite</a>
+<a class="btn" href="#pas3" data-suite="pas3">C’est fait, la suite</a>
 </div></section>
 
 <section class="vue pas" data-plan="pas3" id="pas3"><div class="mot">
 <h2>Lance le jeu</h2>
 <p>Clique sur <strong>Lancer Schedule I</strong>. Reste connecté à Internet et laisse la fenêtre noire de MelonLoader ouverte. La première préparation peut prendre plusieurs minutes.</p>
 <p>Attends le menu principal, quitte normalement le jeu et <strong>relance-le une fois depuis Steam</strong>.</p>
-<a class="btn sable" href="#pas4" data-suite="pas4">C’est fait, la suite</a>
+<a class="btn" href="#pas4" data-suite="pas4">C’est fait, la suite</a>
 </div></section>
 
 <section class="vue pas droite" data-plan="pas4" id="pas4"><div class="mot">
 <h2>Va au motel</h2>
 <p>Pour commencer, crée une partie dans un emplacement libre et rejoins CaseOh au motel après son texto. Si tu viens de mettre à jour le mod, reprends ta partie.</p>
-<div class="rang"><button class="btn sable" id="terminer" aria-pressed="false">J’ai rejoint CaseOh</button><a class="key" href="guide.html#touches">Commandes et aide</a></div>
+<div class="rang"><button class="btn" id="terminer" aria-pressed="false">J’ai rejoint CaseOh</button><a class="key" href="guide.html#touches">Commandes et aide</a></div>
 </div></section>
 </main>
-<footer><p>Mod de fans gratuit et non officiel, conçu avec l'aide d'outils d'IA. Schedule I appartient à TVGS. MelonLoader est de LavaGang, S1API est de ifBars. Ni TVGS, ni les constructeurs, ni les personnes évoquées ne l'ont approuvé. Modèles 3D générés avec Meshy.</p><button class="key" id="figer" data-anime="0">Couper les animations</button></footer>
+<footer><div class="rang"><a class="key" href="guide.html">Guide complet</a><a class="key" href="guide.html#gestion">Mise à jour et retrait</a><a class="key" href="guide.html#aide">Aide</a><button class="key" id="figer" data-anime="0">Couper les animations</button></div><p>Mod de fans gratuit et non officiel, conçu avec l’aide d’outils d’IA. Schedule I appartient à TVGS. MelonLoader est de LavaGang, S1API est de ifBars. Ni TVGS, ni les constructeurs, ni les personnes évoquées ne l’ont approuvé. Modèles 3D générés avec Meshy.</p></footer>
+<div id="message" role="status"></div>
 <nav id="etapes" aria-label="Étapes d'installation"><a href="#installer" aria-label="Étape 1 sur 4 · Ouvrir le fichier"><b>1</b><span>Ouvrir</span></a><a href="#pas2" aria-label="Étape 2 sur 4 · Installer le mod"><b>2</b><span>Installer</span></a><a href="#pas3" aria-label="Étape 3 sur 4 · Lancer le jeu"><b>3</b><span>Lancer</span></a><a href="#pas4" aria-label="Étape 4 sur 4 · Rejoindre CaseOh au motel"><b>4</b><span>Le motel</span></a></nav>
 
 <script src="lien.js"></script>
@@ -306,41 +290,24 @@ const vers = id => { const s = document.getElementById(id); scrollTo({ top: s.of
 // Le lien de la version reste utilisable si le chargement de lien.js échoue.
 const direct = document.querySelector("[data-mod]").getAttribute("href");
 const url = direct; // Même version que le fichier et son empreinte, y compris après une nouvelle publication.
-for (const b of document.querySelectorAll("[data-coop]")) {
+let minuterie = 0;
+const annonce = t => { const m = $("#message"); m.textContent = t; m.classList.add("on"); clearTimeout(minuterie); minuterie = setTimeout(() => m.classList.remove("on"), 7000); };
+for (const b of document.querySelectorAll("[data-coop]")) b.addEventListener("click", () => { tell("feu"); annonce("Le téléchargement part. Ton ami doit installer la même bêta, et vous jouez sur une partie d’essai."); });
+for (const b of document.querySelectorAll("[data-mod]")) {
+  b.href = url; // Le bouton garde toujours une adresse directe, meme si lien.js manque.
   b.addEventListener("click", () => {
     tell("feu");
-    $("#etat").textContent = "Bêta coop · Installez la bêta 2 sur chaque PC. Choisissez une partie d’essai.";
-    $("#compte").textContent = "Bêta coop · Utilise une partie d’essai. Consulte le guide pour inviter un ami.";
+    annonce("Le téléchargement part. Ouvre ensuite le fichier sur ton PC.");
+    if (!b.closest(".pas")) setTimeout(vers, 1600, "installer");
   });
 }
-if (url) {
-  $("#etat").textContent = "Windows 64 bits · Schedule I 0.4.9f5 sur Steam · Solo 124 Mo · Bêta 2 124 Mo";
-  for (const b of document.querySelectorAll("[data-mod]")) {
-    b.href = url;
-    b.classList.remove("attend");
-    b.removeAttribute("aria-disabled");
-    b.setAttribute("aria-label","Télécharger le solo 0.9.1 pour Windows");
 
-    b.addEventListener("click", () => {
-      tell("feu");
-      $("#etat").textContent = "Une fois le téléchargement terminé, ouvre le fichier sur ton PC.";
-      if (!b.closest(".pas")) setTimeout(vers, 1600, "installer");
-    });
-  }
-}
-
-// L'enveloppe de l'accueil s'ouvre une fois apres la plongee de la camera, celle de la fin quand on arrive.
-const plis = [...document.querySelectorAll(".pli")], vus = new Set();
-const guet = new IntersectionObserver(l => {
-  for (const e of l) { e.isIntersecting ? vus.add(e.target) : vus.delete(e.target); if (url && e.target.closest("#telecharger")) e.target.classList.toggle("ouvre", e.isIntersecting); }
-  document.documentElement.classList.toggle("pli-vu", vus.size > 0);
+// Le bouton du haut s'efface quand les vrais boutons sont a l'ecran.
+const vus = new Set(), guet = new IntersectionObserver(l => {
+  for (const e of l) e.isIntersecting ? vus.add(e.target) : vus.delete(e.target);
+  document.documentElement.classList.toggle("fichier-vu", vus.size > 0);
 }, { threshold: 0.4 });
-plis.forEach(p => guet.observe(p));
-if (!calme) setTimeout(() => {
-  const debut = document.querySelectorAll("#accueil .pli");
-  debut.forEach(el => el.classList.add("ouvre"));
-  setTimeout(() => debut.forEach(el => el.classList.remove("ouvre")), 2600);
-},4200);
+document.querySelectorAll(".fichiers").forEach(p => guet.observe(p));
 
 // Choix du visiteur pour les animations, garde pour la prochaine visite.
 if (calme) { $("#figer").dataset.anime = "1"; $("#figer").textContent = "Activer les animations"; }
@@ -349,14 +316,14 @@ for (const b of document.querySelectorAll("[data-anime]")) b.onclick = () => {
   try { localStorage.setItem("c5-anime", n); history.replaceState(null, "", location.pathname + location.hash); location.reload(); } catch { location.search = "?anime=" + n; }
 };
 
-const invite = matchMedia("(pointer: coarse)").matches ? "Touche les enveloppes pour tirer." : "Clique sur les enveloppes pour tirer.";
+const invite = matchMedia("(pointer: coarse)").matches ? "Touche pour tirer" : "Clique sur les enveloppes pour tirer";
 $("#compte").textContent = invite;
 $("#son").onclick = e => { const on = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", on); tell("son", on); };
-document.addEventListener("enveloppe", e => { $("#compte").textContent = e.detail === 0 ? invite : e.detail === 5 ? "La cinquième enveloppe est à toi." : `${e.detail} sur 5`; });
+document.addEventListener("enveloppe", e => { $("#compte").textContent = e.detail === 0 ? invite : e.detail === 5 ? "La cinquième enveloppe est à toi" : `${e.detail} sur 5`; [...$("#touches").children].forEach((p, i) => p.classList.toggle("eu", i < e.detail)); });
 
 const autos = [["Porsche 911 GT3 RS", "GT3 RS", "Débloquée à la mission 13. Sacha la livre sur le parvis.", "1 650 000 $"], ["Mercedes-AMG", "AMG", "Longue, basse et pas discrète. Débloquée à la mission 13.", "1 180 000 $"], ["Microcar verte", "Microcar", "Petite, verte et facile à stationner. Débloquée à la mission 12.", "37 500 $"], ["Tondeuse autoportée", "Tondeuse", "Elle ne coupe pas le gazon. Elle fait la route quand même.", "12 500 $"]];
 const pick = i => { const [nom, , texte, prix] = autos[i]; $("#cnom").textContent = nom; $("#ctexte").textContent = texte; $("#cprix").textContent = prix; [...$("#choix").children].forEach((b, k) => b.setAttribute("aria-pressed", k === i)); };
-autos.forEach(([, court], i) => { const b = document.createElement("button"); b.className = "key"; b.textContent = court; b.onclick = () => { if (b.getAttribute("aria-pressed") === "true") return; pick(i); tell("voiture", i); }; $("#choix").append(b); });
+autos.forEach(([, court], i) => { const b = document.createElement("button"); b.textContent = court; b.onclick = () => { if (b.getAttribute("aria-pressed") === "true") return; pick(i); tell("voiture", i); }; $("#choix").append(b); });
 pick(0);
 
 const mots = ["T’es dans ma lumière.", "Trois mains d’affilée. Cinquante mille la main. Les égalités comptent pas.", "Une égratignure, pis tu repars à pied.", "Prends soin d’elle. Elle tire un peu à gauche. Comme ma femme.", "Je perds pas. Je surveille. C’est plus cher."];
@@ -378,13 +345,13 @@ $("#parler").onclick = () => {
   tell("gaston");
 };
 
-const ruban = $("#ruban");
 // La section au milieu de l'ecran allume son lien, et la barre des etapes pendant l'installation.
-const liens = [...document.querySelectorAll('nav a[href^="#"]:not(.btn)')], pas = ["installer", "pas2", "pas3", "pas4"];
+const liens = [...document.querySelectorAll('nav a[href^="#"]:not(.btn,.marque)')], pas = ["installer", "pas2", "pas3", "pas4"];
 let ici = "";
 const vu = new IntersectionObserver(l => {
   for (const e of l) { if (e.isIntersecting) ici = e.target.id; else if (ici === e.target.id) ici = ""; }
   const n = pas.indexOf(ici);
+  document.body.dataset.ici = ici;
   if (n < 0) delete document.body.dataset.pas; else document.body.dataset.pas = n + 1;
   for (const a of liens) { const la = a.hash.slice(1); (la === ici || (n >= 0 && la === "installer" && !a.closest("#etapes"))) ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); }
 }, { rootMargin: "-50% 0px -50% 0px" });
@@ -441,10 +408,21 @@ $("#percer").onclick = () => {
   film = requestAnimationFrame(avance);
 };
 
-const plie = () => { if (calme) return; const m = innerWidth / 2; for (const f of ruban.children) { const b = f.offsetLeft - ruban.scrollLeft + f.offsetWidth / 2, d = Math.max(-1.4, Math.min(1.4, (b - m) / innerWidth * 1.5)); f.style.transform = `translateZ(${-Math.abs(d) * 260}px) rotateY(${-d * 38}deg)`; } };
-ruban.addEventListener("scroll", plie, { passive: true }); addEventListener("resize", plie); plie();
-const saute = n => ruban.scrollBy({ left: n * (ruban.children[1].offsetLeft - ruban.children[0].offsetLeft), behavior: calme ? "auto" : "smooth" });
-$("#avant").onclick = () => saute(-1); $("#apres").onclick = () => saute(1);
+// Les captures : une grande image, des vignettes.
+const grande = $("#grande"), photo = grande.querySelector("img"), legende = grande.querySelector("figcaption"), vignettes = [...document.querySelectorAll("#vignettes a")];
+let ouverte = 0;
+const expose = n => {
+  ouverte = (n + vignettes.length) % vignettes.length;
+  const v = vignettes[ouverte], suivante = new Image();
+  vignettes.forEach(a => a === v ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  grande.classList.add("change");
+  suivante.onload = suivante.onerror = () => { if (vignettes[ouverte] !== v) return; photo.src = v.href; photo.alt = legende.textContent = v.firstElementChild.alt; grande.classList.remove("change"); };
+  suivante.src = v.href;
+  const boite = $("#vignettes"); if (boite.scrollHeight > boite.clientHeight + 4) boite.scrollTo({ top: v.offsetTop - boite.clientHeight / 2 + v.offsetHeight / 2, behavior: calme ? "auto" : "smooth" });
+};
+vignettes.forEach((a, i) => a.addEventListener("click", e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); expose(i); }));
+$("#avant").onclick = () => expose(ouverte - 1); $("#apres").onclick = () => expose(ouverte + 1);
+$("#captures").addEventListener("keydown", e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); expose(ouverte + d); } });
 }
 </script>
 <script type="module">

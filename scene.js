@@ -1,14 +1,17 @@
-// Decor 3D du site. Cinq plateaux partagent la meme scene : la route et le garage ici, la banque dans coffre.js, l'atelier dans decors.js, le casino de Gaston dans casino.js (charge a l'approche).
+// Decor 3D du site. Cinq plateaux partagent la meme scene : la route (route.js) et ses enveloppes (enveloppe.js), le garage, la banque dans coffre.js, l'atelier dans decors.js, le casino de Gaston dans casino.js (charge a l'approche).
 // La section visible choisit le plateau et le cadrage ; on ne dessine rien quand une section opaque couvre tout.
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { eclat } from "./eclat.js";
 import { decors, GAP } from "./decors.js";
 import { coffre } from "./coffre.js";
+import { decorRoute } from "./route.js";
+import { decorGarage } from "./garage.js";
+import { fabrique, rat } from "./enveloppe.js";
 
 // Les lettres peintes dans le decor ont besoin de la police du site.
-await Promise.race([Promise.allSettled([document.fonts.load("700 60px 'Barlow Condensed'"), document.fonts.load("600 30px Barlow")]), new Promise(r => setTimeout(r, 1500))]);
+await Promise.race([Promise.allSettled([document.fonts.load("700 60px 'Barlow Condensed'"), document.fonts.load("600 30px Barlow"), document.fonts.load("400 60px Shrikhand")]), new Promise(r => setTimeout(r, 1500))]);
 
 const calm = document.documentElement.classList.contains("calme"); // choisi dans index.html
 const $ = s => document.querySelector(s);
@@ -61,94 +64,54 @@ const paint = (w, h, draw) => {
 const road = new THREE.Group();
 const LOOP = 90;
 const moving = new THREE.Group();
-{
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(600, 32, 20), new THREE.ShaderMaterial({
-    side: THREE.BackSide, depthWrite: false, fog: false,
-    vertexShader: "varying vec3 d; void main(){ d = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }",
-    fragmentShader: `varying vec3 d;
-      void main(){
-        vec3 n = normalize(d); float h = max(n.y, 0.);
-        vec3 c = mix(vec3(.98,.66,.30), vec3(.86,.46,.30), smoothstep(.0,.13,h));
-        c = mix(c, vec3(.16,.36,.34), smoothstep(.08,.42,h));
-        c = mix(c, vec3(.03,.13,.11), smoothstep(.35,.95,h));
-        float s = dot(n, normalize(vec3(-.30,.115,1.)));
-        c += vec3(1.,.42,.14) * pow(max(s,0.), 26.) * .55;
-        c = mix(c, vec3(1.,.90,.62), smoothstep(.9972,.9978,s));
-        gl_FragColor = vec4(c, 1.);
-        #include <colorspace_fragment>
-      }`
-  }));
-  road.add(sky);
-  const ground = part(new THREE.PlaneGeometry(1200, 1200), flat(0x23523a), 0, -0.03, 0);
-  ground.rotation.x = -Math.PI / 2;
-  const lane = part(new THREE.PlaneGeometry(10, 1200), flat(0x43433d, { roughness: 1 }), 0, 0, 0);
-  lane.rotation.x = -Math.PI / 2;
-  road.add(ground, lane, moving);
-
-  const tint = (geo, hex) => {
-    const c = new THREE.Color(hex), n = geo.attributes.position.count, a = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3);
-    geo.setAttribute("color", new THREE.BufferAttribute(a, 3));
-    return geo;
-  };
-  const cone = (r, h, y, hex) => tint(new THREE.ConeGeometry(r, h, 7).toNonIndexed().rotateY(y).translate(0, y, 0), hex);
-  const tree = mergeGeometries([
-    tint(new THREE.CylinderGeometry(0.22, 0.3, 1.6, 6).toNonIndexed().translate(0, 0.8, 0), 0x5b4028),
-    cone(2.1, 3, 2.7, 0x1d5a3c), cone(1.7, 2.7, 4.3, 0x23694a), cone(1.2, 2.4, 5.8, 0x2c7a55), cone(0.7, 1.8, 7.1, 0x378a62)
-  ]);
-  const spots = Array.from({ length: 64 }, (_, i) => {
-    const side = i % 2 ? 1 : -1;
-    return [side * ((side < 0 ? 18 : 11.5) + Math.pow(Math.random(), 1.6) * 44), Math.random() * LOOP, rnd(0.75, 1.55), rnd(0, 6)];
-  });
-  const copies = [-1, 0, 1, 2, 3];
-  const forest = new THREE.InstancedMesh(tree, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 1 }), spots.length * copies.length);
-  const dash = new THREE.InstancedMesh(new THREE.BoxGeometry(0.18, 0.02, 3), flat(0xf5dfa0), 15 * copies.length);
-  const rock = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(0.7), flat(0x7b7a6d), 16 * copies.length);
-  const o = new THREE.Object3D();
-  copies.forEach((c, k) => {
-    spots.forEach(([x, z, s, a], i) => { o.position.set(x, 0, z + c * LOOP); o.scale.setScalar(s); o.rotation.set(0, a, 0); o.updateMatrix(); forest.setMatrixAt(k * spots.length + i, o.matrix); });
-    for (let i = 0; i < 15; i++) { o.position.set(0, 0.012, i * 6 + c * LOOP); o.scale.setScalar(1); o.rotation.set(0, 0, 0); o.updateMatrix(); dash.setMatrixAt(k * 15 + i, o.matrix); }
-    for (let i = 0; i < 16; i++) { const [x, z, s, a] = spots[i]; o.position.set(Math.sign(x) * (6.2 + s), 0.05, (z * 1.7) % LOOP + c * LOOP); o.scale.set(s, s * 0.7, s); o.rotation.set(a, a, 0); o.updateMatrix(); rock.setMatrixAt(k * 16 + i, o.matrix); }
-  });
-  forest.castShadow = rock.castShadow = true;
-  forest.frustumCulled = dash.frustumCulled = rock.frustumCulled = false;
-  moving.add(forest, dash, rock);
-  for (let i = 0; i < 13; i++) {
-    const h = rnd(24, 62), hill = part(new THREE.ConeGeometry(h * 1.7, h, 6), flat(i % 2 ? 0x1c4a3d : 0x245748), (i - 6) * 46 + rnd(-10, 10), h / 2 - 5, 300 + rnd(-20, 50), false);
-    hill.rotation.y = rnd(0, 6);
-    road.add(hill);
-  }
-}
+const paysage = decorRoute({ road, moving, paint, LOOP, calm });
+road.add(moving);
 
 // Le char : la tourelle suit la souris, un clic tire.
 const tank = { root: new THREE.Group(), yaw: 0, pitch: 0, kick: 0, ready: 0 };
 road.add(tank.root);
 const muzzle = new THREE.Vector3(), aim = new THREE.Vector3(0, 3, 40);
 
+// Garde pour la banque : la version a plat des enveloppes.
 const envelopeArt = red => paint(256, 170, (g, w, h) => {
-  g.fillStyle = red ? "#b3261a" : "#fff3d0"; g.fillRect(0, 0, w, h);
-  g.strokeStyle = red ? "#6f120a" : "#c9ad69"; g.lineWidth = 5; g.strokeRect(3, 3, w - 6, h - 6);
-  g.beginPath(); g.moveTo(4, 4); g.lineTo(w / 2, h * 0.58); g.lineTo(w - 4, 4); g.stroke();
-  g.fillStyle = red ? "#f5dfa0" : "#b3261a"; g.beginPath(); g.arc(w / 2, h * 0.56, 19, 0, 7); g.fill();
+  g.fillStyle = red ? "#f6e8c6" : "#bd925c"; g.fillRect(0, 0, w, h);
+  g.strokeStyle = red ? "#c9ad69" : "#7d5a2e"; g.lineWidth = 4; g.strokeRect(2, 2, w - 4, h - 4);
+  g.beginPath(); g.moveTo(4, 4); g.lineTo(w / 2, h * 0.6); g.lineTo(w - 4, 4); g.stroke();
+  g.fillStyle = "#a3140d"; g.beginPath(); g.arc(w / 2, h * 0.56, red ? 21 : 10, 0, 7); g.fill();
+  if (red) rat(g, w / 2, h * 0.565, 15, "#e0483a", null);
 });
-const envelopes = [[-1.6, 8.2, 31], [-4.6, 5.9, 26], [-7.6, 8.6, 30], [-10.4, 6.2, 27], [-13.4, 7.9, 31]].map(([x, y, z], i) => {
-  const m = part(new THREE.BoxGeometry(2.9, 1.95, 0.14), new THREE.MeshStandardMaterial({ map: envelopeArt(i === 4), roughness: 0.6, emissive: i === 4 ? 0x5a0f08 : 0x4a3a18 }), x, y, z);
-  m.userData = { home: m.position.clone(), alive: true, phase: i * 1.3 };
+const papeterie = fabrique({ paint });
+const envelopes = [[-2.6, 7.4, 22], [-4.7, 5.1, 18], [-7, 7.8, 21.5], [-8.9, 5.1, 18.5], [-12.2, 8.8, 22]].map(([x, y, z], i) => {
+  const m = papeterie.enveloppe(i);
+  m.position.set(x, y, z);
+  Object.assign(m.userData, { home: m.position.clone(), alive: true, phase: i * 1.3 });
+  m.userData.lueur(i === 4 ? 0.95 : 0.8);
   road.add(m);
   return m;
 });
 
 const BILLS = 260;
 const billMat = new THREE.MeshStandardMaterial({
-  side: THREE.DoubleSide, roughness: 0.8, map: paint(128, 62, (g, w, h) => { g.fillStyle = "#8fc79a"; g.fillRect(0, 0, w, h); g.strokeStyle = "#1f5a38"; g.lineWidth = 6; g.strokeRect(5, 5, w - 10, h - 10); g.fillStyle = "#1f5a38"; g.font = "700 40px Arial"; g.textAlign = "center"; g.fillText("$", w / 2, 45); })
+  side: THREE.DoubleSide, roughness: 0.8, map: paint(384, 184, (g, w, h) => {
+    g.fillStyle = "#b9d3b0"; g.fillRect(0, 0, w, h);
+    g.strokeStyle = "#2c5c40"; g.lineWidth = 5; g.strokeRect(10, 10, w - 20, h - 20); g.lineWidth = 1.5; g.strokeRect(18, 18, w - 36, h - 36);
+    // Le guilloche : des rosaces fines, comme sur un vrai billet.
+    g.globalAlpha = 0.42; g.lineWidth = 1; for (const [x, r] of [[78, 52], [w - 78, 52], [w / 2, 66]]) for (let k = 0; k < 18; k++) { g.beginPath(); g.ellipse(x, h / 2, r, r * 0.42, k * Math.PI / 18, 0, 7); g.stroke(); }
+    g.globalAlpha = 1; g.fillStyle = "#d9e8cf"; g.beginPath(); g.ellipse(w / 2, h / 2, 46, 56, 0, 0, 7); g.fill(); g.lineWidth = 3; g.stroke(); rat(g, w / 2, h / 2 + 2, 36, "#2c5c40", "#d9e8cf");
+    g.fillStyle = "#1f4a33"; g.font = "700 46px 'Barlow Condensed', Impact, sans-serif"; g.textAlign = "center"; for (const [x, y] of [[56, 58], [w - 56, 58], [56, h - 24], [w - 56, h - 24]]) g.fillText("100", x, y);
+  })
 });
-const bills = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.62, 0.3), billMat, BILLS);
+// Un billet jamais tout a fait plat.
+const billGeo = new THREE.PlaneGeometry(0.62, 0.297, 6, 1);
+{ const p = billGeo.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) * 8.4 + 0.6) * 0.035); billGeo.computeVertexNormals(); }
+const bills = new THREE.InstancedMesh(billGeo, billMat, BILLS);
 bills.frustumCulled = false;
 const bill = Array.from({ length: BILLS }, () => ({ p: new THREE.Vector3(0, -50, 0), v: new THREE.Vector3(), r: new THREE.Vector3(), w: new THREE.Vector3(), life: 0 }));
 let nextBill = 0;
 road.add(bills);
 
 const softDot = paint(64, 64, (g) => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
+const volute = paint(128, 128, g => { for (let i = 0; i < 46; i++) { const a = i * 2.4, l = 34 * Math.sqrt(i / 46), x = 64 + Math.cos(a) * l, y = 64 + Math.sin(a) * l, c = 13 + (i * 7) % 15, k = 200 + (i * 37) % 55, r = g.createRadialGradient(x - 3, y - 4, 0, x, y, c); r.addColorStop(0, `rgba(${k},${k},${k},.36)`); r.addColorStop(1, `rgba(${k},${k},${k},0)`); g.fillStyle = r; g.fillRect(0, 0, 128, 128); } });
 const puffs = Array.from({ length: 46 }, () => {
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: softDot, transparent: true, depthWrite: false, opacity: 0 }));
   s.userData = { life: 0, span: 1, v: new THREE.Vector3(), size: 1 };
@@ -161,10 +124,12 @@ function puff(at, v, span, size, color, glow) {
   s.position.copy(at);
   s.material.color.set(color);
   s.material.blending = glow ? THREE.AdditiveBlending : THREE.NormalBlending;
+  s.material.map = glow ? softDot : volute;
+  s.material.rotation = rnd(0, 6.28);
   Object.assign(s.userData, { life: span, span, size, glow });
   s.userData.v.copy(v);
 }
-const shells = [];
+const shells = [], v = new THREE.Vector3();
 let shake = 0, score = 0;
 
 function burst(at, many) {
@@ -230,10 +195,28 @@ function fire(target) {
   shells.push({ ball, way, left: Math.min(far, 120), target });
 }
 
+// Les morceaux de papier de l'enveloppe eclatee.
+const BOUTS = 90, bouts = new THREE.InstancedMesh(new THREE.CircleGeometry(0.2, 4), new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.9 }), BOUTS);
+const bout = Array.from({ length: BOUTS }, () => ({ p: new THREE.Vector3(0, -50, 0), v: new THREE.Vector3(), r: new THREE.Vector3(), w: new THREE.Vector3(), s: 0, life: 0 }));
+let nextBout = 0;
+bouts.frustumCulled = false;
+{ const c = new THREE.Color(0xffffff); bout.forEach((b, i) => bouts.setColorAt(i, c)); }
+road.add(bouts);
+function confettis(at, mienne) {
+  const c = new THREE.Color();
+  for (let i = 0; i < 30; i++) {
+    const k = nextBout++ % BOUTS, b = bout[k];
+    b.p.copy(at).add(v.set(rnd(-1.2, 1.2), rnd(-0.8, 0.8), 0)); b.v.set(rnd(-8, 8), rnd(-1, 9), rnd(-9, 4)); b.w.set(rnd(-8, 8), rnd(-8, 8), rnd(-8, 8)); b.s = rnd(0.5, 1.5); b.life = rnd(1.6, 3.2);
+    bouts.setColorAt(k, c.set(i % 7 === 0 ? 0x9c1f14 : mienne ? 0xf6e8c6 : 0xbd925c));
+  }
+  bouts.instanceColor.needsUpdate = true;
+}
+
 function hit(envelope) {
   if (!envelope.userData.alive) return;
   envelope.userData.alive = envelope.visible = false;
   burst(envelope.position, 46);
+  confettis(envelope.position, envelopes.indexOf(envelope) === 4);
   score++;
   document.dispatchEvent(new CustomEvent("enveloppe", { detail: score }));
   if (score === envelopes.length) {
@@ -249,20 +232,9 @@ const cars = [
   { file: "porsche", long: 4.6 }, { file: "amg", long: 4.75 }, { file: "micro", long: 2.7 }, { file: "tondeuse", long: 2.4 }
 ].map(c => ({ ...c, root: new THREE.Group(), wheels: [], state: "out", x: 17, yaw: -Math.PI / 2, v: 0 }));
 let car = 0, drag = null, spin = 0.35;
-{
-  const floor = part(new THREE.CircleGeometry(40, 48), new THREE.MeshStandardMaterial({ color: 0x24382e, roughness: 0.34, metalness: 0.2 }), 0, -0.16, 0);
-  floor.rotation.x = -Math.PI / 2;
-  const plate = part(new THREE.CylinderGeometry(3.15, 3.3, 0.16, 64), flat(0xf5dfa0, { flatShading: false, roughness: 0.55 }), 0, -0.081, 0);
-  const rim = part(new THREE.TorusGeometry(3.22, 0.05, 10, 80), new THREE.MeshStandardMaterial({ color: 0xb3261a, emissive: 0x8a1a10, emissiveIntensity: 1.2 }), 0, -0.02, 0, false);
-  rim.rotation.x = -Math.PI / 2;
-  const wall = part(new THREE.PlaneGeometry(60, 13), flat(0x16362a), 0, 6, -8);
-  const letters = new THREE.Mesh(new THREE.PlaneGeometry(7.6, 1.9), new THREE.MeshBasicMaterial({ transparent: true, map: paint(1024, 256, (g, w, h) => { g.font = "700 210px 'Barlow Condensed', Impact, sans-serif"; g.textAlign = "center"; g.fillStyle = "#f2cf74"; g.fillText("CLÉ D’OR", w / 2, 205); }) }));
-  letters.position.set(0.7, 2.95, -7.4);
-  garage.add(floor, plate, rim, wall, letters);
-  for (let i = 0; i < 9; i++) garage.add(part(new THREE.BoxGeometry(0.4, 13, 0.5), flat(0x0f2b20), (i - 4) * 6.4, 6, -7.8));
-  for (let i = 0; i < 3; i++) garage.add(part(new THREE.BoxGeometry(9, 0.08, 0.35), new THREE.MeshBasicMaterial({ color: 0xfff2cf }), (i - 1) * 11, 8.4, -5, false));
-  cars.forEach(c => { c.root.visible = false; garage.add(c.root); });
-}
+const atelierSacha = decorGarage({ paint, calm });
+garage.add(atelierSacha.root);
+cars.forEach(c => { c.root.visible = false; garage.add(c.root); });
 function show(i) {
   if (calm || !document.hasFocus()) {
     cars[car].root.visible = false;
@@ -283,6 +255,15 @@ let salon = null;
 
 const plus = decors({ part, flat, paint, ease, calm, boom });
 const bank = coffre({ part, flat, paint, ease, rnd, calm, billMat, envelopeArt, boom, hum });
+// Dans le sac du coffre, on retrouve les memes cinq enveloppes que sur la route.
+envelopes.forEach((m, i) => {
+  const g = bank.root.getObjectByName(i === 4 ? "enveloppeCoffre" : "enveloppePolice" + (i + 1)), garde = m.userData;
+  if (!g) return;
+  m.userData = {}; const c = m.clone(); m.userData = garde;
+  const mate = x => { const n = x.clone(); if (n.emissiveIntensity) n.emissiveIntensity = 0.12; return n; };
+  c.traverse(o => { if (o.isMesh) { o.material = Array.isArray(o.material) ? o.material.map(mate) : mate(o.material); o.castShadow = false; } });
+  c.position.set(0, 0, 0); c.rotation.set(0, 0, 0); c.scale.setScalar(0.3); g.clear(); g.add(c);
+});
 
 // ---- Cadrages ----
 // x : position du sujet, a : angle autour, r : distance, h : hauteur, y : hauteur visee, sx/sy : place a l'ecran.
@@ -294,7 +275,7 @@ const shots = {
   josephine: { stage: "route", a: 322 * D, r: 14.8, h: 2.5, y: 1.8, z: 0, sx: -0.26, sy: 0.02 },
   garage: { stage: "garage", a: 8 * D, r: 8.6, h: 2.3, y: 0.85, z: 0, sx: 0.19, sy: 0.05 },
   gaston: { stage: "casino", a: -14 * D, r: 4.1, h: 1.95, y: 1.42, z: 0.1, sx: -0.25, sy: 0.05 },
-  telecharger: { stage: "route", a: 360 * D, r: 21, h: 1.9, y: 1.9, z: 0, sx: 0, sy: -0.31 },
+  telecharger: { stage: "route", a: 364 * D, r: 17.5, h: 2.1, y: 1.75, z: 0, sx: 0, sy: -0.27 },
   banque: { stage: "banque", a: -15 * D, r: 16, h: 3.1, y: 3.1, z: 0, sx: 0.17, sy: -0.02 },
   pas1: { stage: "atelier", a: -9 * D, r: 12.8, h: 3.3, y: 1.75, z: 0, sx: 0.22, sy: 0.03 },
   pas2: { stage: "atelier", x: GAP, a: 11 * D, r: 12.2, h: 3.1, y: 1.95, z: 0, sx: -0.22, sy: 0.03 },
@@ -307,7 +288,7 @@ Object.values(stages).forEach(g => { g.visible = false; scene.add(g); });
 let stage = null, wantedStage = null, dark = 1;
 const lens = { x: 0, a: 0, r: 10, h: 2, y: 1, z: 0, sx: 0, sy: 0 };
 const looks = {
-  route: { hemi: [0xffdcae, 0x1f4a35, 1.15], key: [0xffb56b, 4.2, [-10, 13, 20]], env: 0.45, fog: [0xd98a55, 55, 260], pop: 0, bg: 0x123 },
+  route: { hemi: [0xffd9ae, 0x35543c, 1.25], key: [0xffb164, 4.6, [-10, 13, 20]], env: 0.42, fog: [0xd58c58, 50, 330], pop: 0, bg: 0x123 },
   garage: { hemi: [0xfff1d6, 0x16362a, 0.7], key: [0xfff0d2, 3.4, [5, 13, 8]], env: 0.75, fog: [0x10291f, 14, 42], pop: 26, at: [-5, 5, 4], bg: 0x10291f },
   casino: { hemi: [0xffd7a6, 0x3a140e, 0.62], key: [0xffe2bd, 1.15, [-1.6, 4.4, 5]], env: 0.4, fog: [0x140a08, 9, 24], pop: 0, bg: 0x140a08 },
   banque: { hemi: [0xfff0cf, 0x16362a, 0.5], key: [0xffe6bd, 2.4, [-5, 9, 10]], env: 0.5, fog: [0x0d2219, 17, 46], pop: 6, at: [0, 3, -1.4], bg: 0x0d2219 },
@@ -329,6 +310,7 @@ function enter(name) {
   key.castShadow = name !== "casino"; // au casino, c'est la lampe de la table qui fait les ombres
   gyro.position.set(0, 2.9, -0.9);
   if (name === "banque") heist = window.banque.lis();
+  const net = nets[name] ?? nets.depart; if (net && net !== sharp) { sharp = net; resize(); }
   if (name === "garage" && cars[car].state === "out") show(car);
   Object.assign(lens, wanted);
 }
@@ -367,21 +349,29 @@ addEventListener("click", e => {
   ray.setFromCamera(mouse, camera);
   const target = ray.intersectObjects(envelopes.filter(m => m.userData.alive))[0];
   aim.copy(target ? target.point : ray.ray.at(plan === "accueil" ? 45 : 8, new THREE.Vector3()));
-  fire(target?.object);
+  let pli = target?.object;
+  while (pli && !envelopes.includes(pli)) pli = pli.parent;
+  fire(pli);
 });
 addEventListener("feu", () => { const e = plan === "accueil" && envelopes.find(m => m.userData.alive); fire(e || undefined); });
 addEventListener("son", e => { loud = e.detail; });
 
 // ---- Image par image ----
 
-let intro = calm ? 1 : 0;
+// La cinematique d'ouverture : le cachet de cire en gros plan, l'enveloppe s'ouvre, puis la camera recule par-dessus le char.
+// film3 est son temps, en secondes. Un clic ou un defilement la termine tout de suite.
+const DUREE = 6.6;
+let film3 = calm ? DUREE : 0, presse = false, jaillit = false;
+const rail = new THREE.CatmullRomCurve3(Array.from({ length: 6 }, () => new THREE.Vector3()), false, "centripetal"), vise = new THREE.Vector3(), cible = new THREE.Vector3();
+for (const n of ["pointerdown", "keydown", "wheel", "touchmove"]) addEventListener(n, () => { if (film3 > 0.4) presse = true; }, { passive: true });
 let clock = 0, travelled = 0, sway = 0, dust = 0, heist = 0;
-const v = new THREE.Vector3(), dummy = new THREE.Object3D(), eye = new THREE.Vector3();
+const dummy = new THREE.Object3D(), eye = new THREE.Vector3();
 
 function driveRoad(dt) {
   const speed = calm ? 0 : 6.5;
   travelled = (travelled + speed * dt) % LOOP;
   moving.position.z = -travelled;
+  paysage.avance(dt, clock, travelled);
   if (tank.turret) {
     ray.setFromCamera(mouse, camera);
     if (plan === "accueil") ray.ray.at(45, aim); else ray.ray.at(6, aim);
@@ -401,9 +391,9 @@ function driveRoad(dt) {
     }
   }
   for (const m of envelopes) {
-    const u = m.userData, s = clock * 1.2 + u.phase;
-    m.position.set(u.home.x, u.home.y + (calm ? 0 : Math.sin(s) * 0.45), u.home.z);
-    m.rotation.set(Math.sin(s * 0.7) * 0.12, Math.PI + Math.sin(s * 0.6) * 0.4, Math.sin(s * 0.9) * 0.1);
+    const u = m.userData, s = clock * 1.05 + u.phase, pose = m === envelopes[4] ? mix(0.18, 1, ease((film3 - 2.6) / 2.4)) : 1;
+    m.position.set(u.home.x, u.home.y + (calm ? 0 : Math.sin(s) * 0.4 * pose), u.home.z);
+    m.rotation.set(Math.sin(s * 0.7) * 0.13 * pose, Math.PI + Math.sin(s * 0.6) * 0.42 * pose, Math.sin(s * 0.9) * 0.1 * pose);
     m.scale.setScalar(near(m.scale.x, 1, 4, dt));
   }
   for (let i = shells.length; i--;) {
@@ -428,6 +418,11 @@ function driveRoad(dt) {
     bills.setMatrixAt(i, dummy.matrix);
   });
   bills.instanceMatrix.needsUpdate = true;
+  bout.forEach((b, i) => {
+    if (b.life > 0) { b.life -= dt; b.v.multiplyScalar(1 - 1.9 * dt); b.v.y -= 6 * dt; b.p.addScaledVector(b.v, dt); b.r.addScaledVector(b.w, dt); if (b.p.y < 0.04) { b.p.y = 0.04; b.v.set(0, 0, -speed); b.w.set(0, 0, 0); b.r.set(-Math.PI / 2, 0, b.r.z); } if (b.life <= 0) b.p.y = -50; }
+    dummy.position.copy(b.p); dummy.rotation.set(b.r.x, b.r.y, b.r.z); dummy.scale.setScalar(b.s * Math.min(1, Math.max(0, b.life * 2))); dummy.updateMatrix(); bouts.setMatrixAt(i, dummy.matrix);
+  });
+  bouts.instanceMatrix.needsUpdate = true;
   for (const s of puffs) {
     const u = s.userData;
     if (u.life <= 0) { s.visible = false; continue; }
@@ -441,6 +436,7 @@ function driveRoad(dt) {
 }
 
 function driveGarage(dt) {
+  atelierSacha.anime(clock, cars[car].yaw);
   cars.forEach((c, i) => {
     if (c.state === "out") return;
     const before = c.x;
@@ -462,13 +458,75 @@ function driveGarage(dt) {
   });
 }
 
-// La nettete baisse toute seule si la machine peine.
-let sharp = 1, slow = 0;
+// La nettete baisse toute seule si la machine peine ; l'eclat des lumieres part en premier.
+let sharp = 1, slow = 0, lueurs = null;
+const nets = {}; // la nettete trouvee pour chaque plateau
+// Pour chaque plateau : la force de l'eclat, a partir de quelle clarte, et l'ombre des bords.
+const ECLAT = { route: [0.5, 0.86, 0.3], garage: [0.75, 0.74, 0.4], casino: [0.5, 0.8, 0.25], banque: [0.6, 0.78, 0.35], atelier: [0.6, 0.78, 0.35] };
+if (!calm && innerWidth >= 800 && !matchMedia("(pointer: coarse)").matches) lueurs = eclat(renderer);
+function dessine() {
+  renderer.render(scene, camera);
+  const [force, seuil, bord] = ECLAT[stage];
+  lueurs?.applique(stage === "route" && film3 < DUREE ? mix(0.22, force, ease((film3 - 3.2) / 2.4)) : force, seuil, bord);
+}
+function allege() {
+  if (!lueurs) return false;
+  lueurs.libere();
+  lueurs = null;
+  return true;
+}
 function resize() {
   const w = innerWidth, h = innerHeight;
   renderer.setPixelRatio(Math.min(devicePixelRatio, w < 800 ? 1.5 : 1.75) * sharp);
   renderer.setSize(w, h, false);
+  lueurs?.taille();
   camera.aspect = w / h;
+}
+// Chaque plateau se prepare par petits morceaux, une image ou une matiere a la fois : la page ne fige jamais.
+const prets = new Map(), attends = ms => new Promise(r => setTimeout(r, ms));
+let hate = false; // quelqu'un attend deja devant l'iris
+function prepare(nom) {
+  if (prets.has(nom)) return prets.get(nom);
+  const suivi = { ok: false };
+  prets.set(nom, suivi);
+  suivi.fin = (async () => {
+    if (nom !== "banque") await Promise.race([Promise.allSettled(later), attends(5000)]);
+    const vus = new Set(), taches = [], programmes = [];
+    stages[nom].traverse(o => {
+      for (const m of [o.material].flat()) {
+        if (!m) continue;
+        for (const v of Object.values(m)) if (v?.isTexture && v.image && !vus.has(v)) { vus.add(v); taches.push(() => renderer.initTexture(v)); }
+        const cle = m.uuid + !!o.isInstancedMesh + !!o.instanceColor;
+        if (!vus.has(cle)) { vus.add(cle); taches.push(() => programmes.push(renderer.compileAsync(o, camera, scene))); }
+      }
+    });
+    let debut = performance.now();
+    for (const t of taches) {
+      if (lost) return;
+      t();
+      if (performance.now() - debut > (hate ? 12 : 4)) { await attends(hate ? 0 : 30); debut = performance.now(); }
+    }
+    await Promise.race([Promise.all(programmes), attends(8000)]);
+  })().catch(() => {}).then(() => { suivi.ok = true; });
+  return suivi;
+}
+const ouvrable = nom => {
+  if (calm || nom === "route" || nom === "casino") return true;
+  const p = prepare(nom);
+  hate = !p.ok;
+  return p.ok;
+};
+// Quelques images d'essai pendant le chargement : la qualite est choisie avant l'ouverture, pas pendant.
+function etalonne() {
+  const g = renderer.getContext(), px = new Uint8Array(4), une = () => { dessine(); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); };
+  const temps = () => { let mieux = 99; une(); une(); for (let k = 0; k < 5; k++) { const t = performance.now(); une(); mieux = Math.min(mieux, performance.now() - t); } return mieux; }; // la meilleure image : les autres comptent encore le chargement
+  enter("route");
+  camera.position.set(5, 4.6, -10); camera.lookAt(0, 3, 6);
+  // D'abord un peu moins de points, au besoin ; l'eclat ne part que si ca ne suffit pas.
+  for (let k = 0, t; k < 3 && sharp > 0.62 && (t = temps()) > 16.5; k++) { sharp = Math.max(0.62, sharp * clamp(Math.sqrt(15 / t), 0.6, 0.94)); resize(); }
+  if (lueurs && temps() > 20) allege();
+  nets.depart = sharp;
+  if (sharp < 0.98) nets.banque = nets.garage = Math.max(0.68, sharp * 0.86); // les deux plateaux les plus charges
 }
 // Une seule image en attente. Sans focus, une interaction peut mettre à jour
 // le cadrage mais ne relance jamais l'animation en continu derrière le jeu.
@@ -500,9 +558,11 @@ function tick(ms) {
   const animated = active && !calm;
   const elapsed = last === null ? 1000 / 60 : Math.max(0, ms - last);
   const dt = Math.min(elapsed / 1000, 0.05);
-  if (animated) slow = mix(slow, elapsed, 0.04);
+  if (animated) slow = mix(slow, Math.min(elapsed, 70), 0.04);
   last = ms;
-  if (slow > 30 && sharp > 0.55 && clock > 2) { sharp *= 0.8; slow = 16; resize(); }
+  if (slow > 21 && sharp > 0.7 && clock > 2) { nets[stage] = sharp = Math.max(0.66, sharp * 0.92); slow = 16; resize(); } // un peu moins net, mais toujours fluide
+  else if (slow > 26 && clock > 2 && allege()) slow = 16;
+  else if (slow > 30 && sharp > 0.55 && clock > 2) { nets[stage] = sharp *= 0.8; slow = 16; resize(); }
   frameFor();
   if (!wantedStage) { veil.style.opacity = 0; pause(); return; }
   const shot = active && stage === "route" && (shells.length || (tank.ready > 0 && clock < tank.ready + 1.2));
@@ -514,7 +574,7 @@ function tick(ms) {
   }
   else if (wantedStage !== stage) {
     dark = calm ? 1 : Math.min(1, dark + dt * 5);
-    if (dark >= 1) enter(wantedStage);
+    if (dark >= 1) { if (ouvrable(wantedStage)) enter(wantedStage); else { slow = 16; frame = requestAnimationFrame(tick); return; } } // l'iris reste ferme le temps qu'il faut
   } else if (stage === "casino" ? salon : tank.turret) dark = Math.max(0, dark - dt * 3);
   // Passage d'un plateau a l'autre : un iris qui se ferme, comme au cinema.
   const hole = (1 - dark) * 78;
@@ -555,26 +615,41 @@ function tick(ms) {
 
   let r = lens.r * (tall ? ({ garage: 2, atelier: 1.72 }[stage] || 1.55) : clamp(1.7 / camera.aspect, 1, 1.35));
   if (stage === "garage") r *= mix(0.62, 1, clamp((cars[car].long - 2.4) / 2.3, 0, 1));
-  // Plongee d'ouverture : la camera descend du ciel jusqu'au char.
-  intro = stage === "route" && scrollY < innerHeight * 0.4 ? window.FIGE?.intro ?? Math.min(1, intro + dt / 3.6) : 1;
-  const dive = 1 - ease(intro);
-  const a = lens.a + sway * 0.05 + dive * 1.5;
-  r *= 1 + dive * 1.7;
-  eye.set(lens.x + Math.sin(a) * r, lens.h * (tall ? 1.2 : 1) + dive * 15, Math.cos(a) * r + lens.z * 0.3);
+  if (stage !== "route" || scrollY > innerHeight * 0.4) film3 = DUREE;
+  else if (window.FIGE?.intro !== undefined) film3 = window.FIGE.intro * DUREE;
+  else if (film3 < DUREE) film3 = Math.min(DUREE, film3 + dt * (presse ? 4.5 : 1));
+  const a = lens.a + sway * 0.05;
+  eye.set(lens.x + Math.sin(a) * r, lens.h * (tall ? 1.2 : 1), Math.cos(a) * r + lens.z * 0.3);
+  cible.set(lens.x, lens.y, lens.z);
+  const plan5 = film3 < DUREE;
+  if (plan5) {
+    const e = envelopes[4], p = rail.points, h = e.position, loin = tall ? 1.75 : 1;
+    p[0].set(h.x + 0.62 * loin, h.y - 0.05, h.z - 1.7 * loin); p[1].set(h.x + 1.5 * loin, h.y + 0.5, h.z - 6 * loin);
+    p[2].set(-6.4, 8.6, 8); p[3].set(-1.2, 8.5, -2); p[4].set(3.4, 6.2, -9.6); p[5].copy(eye);
+    // Le cachet de tout pres, un pas en arriere pour voir le rabat s'ouvrir, puis un long recul qui se pose.
+    const k = film3 < 2.9 ? 0.2 * ease((film3 - 0.5) / 1.7) : 0.2 + 0.8 * ease((film3 - 2.9) / (DUREE - 2.9));
+    rail.getPoint(k, eye);
+    vise.set(h.x, h.y + mix(-0.14, 0.42, ease((film3 - 0.5) / 1.7)), h.z);
+    cible.lerpVectors(vise, cible, ease((film3 - 3) / (DUREE - 3.2)));
+    e.userData.ouvre(ease((film3 - 1.75) / 0.75) * (1 - ease((film3 - 4.7) / 1.1)));
+    if (!jaillit && film3 > 2.15) { jaillit = true; if (e.userData.alive) burst(v.set(h.x, h.y + 0.7, h.z - 0.4).clone(), 70); }
+    pop.position.set(h.x + 0.9, h.y + 1.1, h.z - 2.3); pop.userData.base = 1.1 * (1 - ease((film3 - 2.8) / 1.2));
+    e.userData.lueur(mix(0.3, 0.95, ease((film3 - 4.4) / 1.6)));
+  } else if (stage === "route" && pop.userData.base) { pop.userData.base = 0; envelopes[4].userData.ouvre(0); }
   camera.position.copy(eye).add(v.set(rnd(-1, 1), rnd(-1, 1), 0).multiplyScalar(shake * 0.07));
-  camera.lookAt(lens.x, lens.y, lens.z);
+  camera.lookAt(cible);
   if (film) {
     camera.position.copy(film.eye).add(v.set(rnd(-1, 1), rnd(-1, 1), 0).multiplyScalar(film.shake * 0.03));
     camera.position.x += sway * 0.12;
     camera.lookAt(film.look);
   }
   camera.fov = film ? film.fov : 38;
-  const w = innerWidth, h = innerHeight, sx = tall ? 0 : film ? film.sx : lens.sx * (1 - dive), sy = tall ? (film ? film.sy : stage === "casino" || stage === "atelier" ? -0.25 : lens.sy < -0.1 ? -0.16 : -0.19) : lens.sy;
+  const w = innerWidth, h = innerHeight, sx = tall ? 0 : film ? film.sx : lens.sx, sy = tall ? (film ? film.sy : stage === "casino" || stage === "atelier" ? -0.25 : lens.sy < -0.1 ? -0.16 : -0.19) : lens.sy;
   camera.setViewOffset(w, h, -sx * w, -sy * h, w, h); // met aussi la focale a jour
 
   pop.userData.flash = near(pop.userData.flash || 0, 0, 13, dt);
   pop.intensity = (pop.userData.base || 0) + pop.userData.flash * 900;
-  renderer.render(scene, camera);
+  dessine();
   if (animated || shot) wake();
   else last = null;
 }
@@ -588,13 +663,56 @@ const load = name => loader.loadAsync(`modeles/${name}.glb`).then(g => {
 });
 const find = (root, name) => { let out; root.traverse(o => { if (!out && o.name.startsWith(name)) out = o; }); return out; };
 
+// Sous la tourelle, le modele est ferme par un eventail de triangles sans texture. On le met a part, bien plat, et on le peint en camouflage.
+function repeint(coque) {
+  const g = coque.geometry, p = g.attributes.position, ix = g.index.array, cle = i => `${Math.round(p.getX(i) * 400)},${Math.round(p.getY(i) * 400)},${Math.round(p.getZ(i) * 400)}`, nb = new Map();
+  for (const i of ix) nb.set(cle(i), (nb.get(cle(i)) || 0) + 1);
+  const centre = [...nb].reduce((a, b) => b[1] > a[1] ? b : a);
+  if (centre[1] < 24) return;
+  const garde = [], pos = [], uv = [], haut = [];
+  for (let k = 0; k < ix.length; k += 3) {
+    const t = [ix[k], ix[k + 1], ix[k + 2]];
+    if (!t.some(i => cle(i) === centre[0])) { garde.push(...t); continue; }
+    for (const i of t) { pos.push(p.getX(i), p.getY(i), p.getZ(i)); uv.push(p.getX(i) / 4 + 0.5, p.getZ(i) / 4 + 0.5); haut.push(0, 1, 0); }
+  }
+  g.setIndex(garde);
+  const pont = new THREE.BufferGeometry();
+  pont.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); pont.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); pont.setAttribute("normal", new THREE.Float32BufferAttribute(haut, 3));
+  const camo = paint(512, 512, (c, w) => {
+    c.fillStyle = "#4b5039"; c.fillRect(0, 0, w, w);
+    for (let k = 0; k < 16; k++) { c.fillStyle = ["#57442f", "#24251f", "#3a4430"][k % 3]; c.beginPath(); const x = rnd(0, w), y = rnd(0, w), r = rnd(34, 84); for (let a = 0; a < 12; a++) c.lineTo(x + Math.cos(a / 12 * 6.283) * r * rnd(0.65, 1.3), y + Math.sin(a / 12 * 6.283) * r * rnd(0.5, 1)); c.fill(); }
+    // Les grilles du moteur, a l'arriere.
+    for (const x of [150, 268]) { c.fillStyle = "#15160f"; c.fillRect(x, 44, 98, 92); for (let y = 50; y < 132; y += 11) { c.fillStyle = "#5a5f46"; c.fillRect(x + 5, y, 88, 5); } c.strokeStyle = "#2a2c20"; c.lineWidth = 5; c.strokeRect(x, 44, 98, 92); }
+    for (let k = 0; k < 2600; k++) { c.fillStyle = k % 2 ? "#00000022" : "#c9bd9a18"; c.fillRect(rnd(0, w), rnd(0, w), rnd(1, 4), rnd(1, 3)); }
+  });
+  camo.wrapS = camo.wrapT = THREE.RepeatWrapping; camo.flipY = false;
+  const m = new THREE.Mesh(pont, new THREE.MeshStandardMaterial({ map: camo, roughness: 0.85, side: THREE.DoubleSide }));
+  m.receiveShadow = true;
+  coque.add(m);
+}
+// Des lambeaux du chassis etaient restes colles sous la tourelle et depassaient quand elle tourne. Un anneau sombre les remplace.
+function nettoie(tourelle) {
+  const g = tourelle.geometry, p = g.attributes.position, ix = g.index.array, garde = [];
+  for (let k = 0; k < ix.length; k += 3) {
+    const t = [ix[k], ix[k + 1], ix[k + 2]], haut = Math.max(...t.map(i => p.getY(i))), z = (p.getZ(t[0]) + p.getZ(t[1]) + p.getZ(t[2])) / 3, x = Math.abs(p.getX(t[0]) + p.getX(t[1]) + p.getX(t[2])) / 3;
+    const bouchon = t.some(i => Math.abs(p.getY(i) - 0.03) < 0.02 && Math.hypot(p.getX(i) - 0.1, p.getZ(i) - 0.53) < 0.03);
+    if (!bouchon && !(haut < 0.31 && (z < -0.9 || x > 1.42))) garde.push(...t);
+  }
+  g.setIndex(garde);
+  tourelle.add(part(new THREE.CylinderGeometry(1.24, 1.3, 0.5, 40), flat(0x23251c, { flatShading: false }), 0.05, 0.12, -0.1));
+}
 const j = await load("josephine");
 tank.root.add(j.scene);
+j.scene.traverse(o => { if (o.isMesh && o.name.startsWith("Ch") && o.geometry.index) tank.coque = o; });
+if (tank.coque) repeint(tank.coque);
 tank.turret = find(j.scene, "Tourelle");
 tank.gun = find(j.scene, "Canon");
+if (tank.turret) { let t; tank.turret.traverse(o => { if (!t && o.isMesh && o.name.startsWith("Tour")) t = o; }); if (t?.geometry.index) nettoie(t); }
 tank.rest = tank.gun.position.clone();
 tank.mouth = find(j.scene, "Bouche_Canon") || tank.gun;
 if (!lost && !document.documentElement.classList.contains("sans3d")) {
+  if (!calm) { veil.style.cssText = "opacity:1;transition:opacity .3s"; await new Promise(r => setTimeout(r, 320)); veil.style.transition = ""; }
+  if (!calm && !document.hidden) etalonne();
   ready = true;
   document.documentElement.classList.add("pret");
   wake();
@@ -632,9 +750,9 @@ async function ouvreCasino() {
   enRoute = false;
 }
 new IntersectionObserver(l => { if (l.some(e => e.isIntersecting)) ouvreCasino(); }, { rootMargin: "150% 0px" }).observe($("#gaston"));
-// Tout est prepare d'avance pour que l'entree dans un plateau ne saccade pas.
-Promise.allSettled(later).then(() => {
-  wake();
-  if (!lost && ready && !document.hidden && document.hasFocus() && !calm && wantedStage)
-    return renderer.compileAsync(scene, camera);
-}).catch(() => {});
+// Apres l'ouverture, les autres plateaux se preparent en silence, dans l'ordre de la page.
+Promise.allSettled(later).then(wake);
+if (!calm) (async () => {
+  while (film3 < DUREE && !lost) await attends(250);
+  for (const nom of ["banque", "garage", "atelier"]) if (!lost) await prepare(nom).fin;
+})();

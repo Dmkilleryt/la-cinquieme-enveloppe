@@ -16,320 +16,156 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#091c15">
-<link rel="preload" as="image" href="img/accueil.jpg">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
-<style>
-:root{color-scheme:light;--pine:#0f2b20;--deep:#091c15;--sand:#f5dfa0;--paper:#fff9e8;--ink:#14231b;--red:#b3261a;--line:#14231b2e}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
-h1,h2{font-family:Shrikhand,Georgia,serif;font-weight:400}h1{font-size:clamp(40px,6vw,76px)}h2{font-size:clamp(30px,4vw,46px)}h3{font-size:26px}
-p{margin:0;max-width:66ch}a{color:inherit}img,video{display:block;max-width:100%}
-code{font:600 .92em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
-nav{position:sticky;top:0;z-index:5;background:var(--deep);color:var(--paper);padding:0 max(5vw,16px)}
-nav div{max-width:1240px;margin:auto;display:flex;gap:22px;overflow-x:auto}
-nav a{flex:none;padding:14px 0;text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
-.hero{background:var(--deep);color:var(--paper);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);isolation:isolate;position:relative;align-items:center}
-.hero .mot{grid-area:1/1;padding:clamp(52px,6vw,94px) 0 clamp(52px,6vw,94px) max(5vw,calc((100vw - 1240px)/2));position:relative}
-.hero h1{font-size:clamp(44px,5.35vw,84px);max-width:14ch;text-shadow:2px 3px var(--deep)}
-.hero p{font-size:19px;margin:16px 0 22px;max-width:36ch}
-.hero .visuel{position:absolute;inset:0 0 0 39%;z-index:-1;background:linear-gradient(90deg,var(--deep),#091c1570 17%,#091c1500 48%),url(img/accueil.jpg) center 54%/cover no-repeat}
-.serie{display:flex;align-items:center;gap:12px;letter-spacing:.1em;text-transform:uppercase;font:700 16px/1.25 "Barlow Condensed",sans-serif;color:var(--sand);margin:0 0 18px}
-.serie::before{content:"";width:32px;height:2px;background:currentColor}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 20px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;border-radius:4px}
-.btn:hover{background:#8f1b11}.btn.alt{background:var(--paper);color:var(--ink)}.btn.alt:hover{background:var(--sand)}
-.btn.off{background:none;color:inherit;border:2px dashed currentColor}
-.sand{background:var(--sand)}.pine{background:var(--pine);color:var(--paper)}
-.get{padding-block:32px;position:relative}
-.get .in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;gap:24px 50px}
-.get .pkg{display:grid;gap:10px;align-content:start}
-.pkg h2{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;font-size:clamp(30px,4vw,42px)}
-.get details{border-color:#14231b55}.get details:first-child{border-top:0}
-.pkg .btn{margin-top:6px}.pkg code{font-size:.84em}
-.progress{display:flex;align-items:center;gap:15px;margin-top:22px;font-weight:600}
-.progress progress{appearance:none;border:0;flex:1;min-width:50px;height:9px;border-radius:6px;overflow:hidden;background:var(--line);accent-color:var(--pine)}
-.progress progress::-webkit-progress-bar{background:transparent}.progress progress::-webkit-progress-value{background:var(--pine)}.progress progress::-moz-progress-bar{background:var(--pine)}
-.progress button{border:0;background:transparent;color:var(--ink);font:inherit;padding:10px 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.progress button:disabled{opacity:.5;cursor:default}
-ol.steps{counter-reset:step;list-style:none;margin:12px 0 0;padding:0}
-.steps>li{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);gap:8px 24px;padding:26px 0;border-top:1px solid var(--line)}
-.steps>li{counter-increment:step}.steps h3 label{cursor:pointer}
-.steps h3 label::before{content:counter(step,decimal-leading-zero) "  /  ";color:var(--red);font-size:.85em}
-.steps input{width:30px;height:30px;margin:0;accent-color:var(--pine);cursor:pointer}
-.steps li:has(:checked) h3 label::before{color:var(--pine)}
-.steps p,.two p,.get p{overflow-wrap:anywhere}
-.steps li>div{display:grid;gap:10px;align-content:start}
-.steps li:has(:checked) h3{color:#47604d}
-.note{border:2px solid var(--red);padding:12px 14px}
-.cmd{border-radius:6px;background:var(--deep);color:var(--paper);padding:12px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between}
-.cmd button{flex:none;min-height:44px;padding:0 14px;border:0;border-radius:4px;background:var(--sand);color:var(--ink);font:600 16px Barlow,sans-serif;cursor:pointer}
-.tree{border-radius:6px;background:var(--pine);color:var(--paper);padding:18px;font:500 15px/1.75 ui-monospace,Consolas,monospace;overflow-x:auto;white-space:pre;margin:0 0 12px}
-.tree b{color:var(--sand)}
-.shots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:28px}
-.shots figure{margin:0;grid-column:span 2}.shots figure:nth-child(-n+2){grid-column:span 3}
-.shots img{border-radius:6px;width:100%;aspect-ratio:16/9;object-fit:cover}figcaption{padding-top:8px;font-size:16px}
-.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 44px;margin:28px 0 0}
-.keys div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #fff9e83d}.keys dt{font-weight:600}.keys dd{margin:0;text-align:right}
-details{border-top:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:600;font-size:18px;padding:13px 0}details>*:not(summary){margin-bottom:14px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
-.two h2{margin-bottom:18px}.two p+p{margin-top:12px}.two h3{margin:26px 0 10px}.two h3:first-child{margin-top:0}
-nav a:focus-visible,.hero :focus-visible,.cmd button:focus-visible{outline-color:var(--sand)}nav div{scrollbar-width:thin}
-footer a{display:inline-block;margin-top:10px;font-weight:600}
-footer{background:var(--deep);color:var(--paper);padding:34px max(5vw,16px);font-size:15px}
-@media(max-width:760px){
-.hero{display:block;padding-top:clamp(185px,54vw,342px)}
-.hero .visuel{inset:0 0 auto;height:clamp(230px,68vw,414px);background-image:linear-gradient(0deg,var(--deep),#091c1500 55%),url(img/accueil.jpg)}
-.hero .mot{padding:0 max(5vw,16px) 34px}.hero h1{font-size:clamp(36px,10vw,58px)}.hero p{font-size:17px}
-.hero .btn{min-height:46px;padding:9px 15px}.serie{font-size:14px;margin-bottom:14px}.progress{gap:10px;font-size:15px}
-nav div{gap:18px}.get .in{grid-template-columns:minmax(0,1fr);gap:12px}.tree{font-size:13px;padding:12px}
-.two{grid-template-columns:minmax(0,1fr)}.steps>li{grid-template-columns:40px minmax(0,1fr)}.steps>li>div+div{grid-column:2}.shots figure:nth-child(n){grid-column:span 6}.cmd{flex-direction:column;align-items:stretch}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(max-width:760px){
-nav div{scroll-snap-type:x proximity;overscroll-behavior-x:contain}
-nav a{scroll-snap-align:start}
-h1,h2,h3,.keys dt,.keys dd{overflow-wrap:anywhere}
-.steps>li{column-gap:10px}.steps input{width:36px;height:36px}
-.steps h3 label{display:flex;align-items:center;gap:8px;min-height:44px}
-.steps h3 label::before{flex:none}
-.get .btn{max-width:100%;white-space:normal}
-}
-
-/* Le guide garde les couleurs et les titres de la campagne. */
-.info-win{font-size:16px;font-weight:600;text-underline-offset:4px}
-.safe .in{display:grid;grid-template-columns:minmax(0, .88fr) minmax(0,1.12fr);gap:clamp(22px,5vw,84px)}
-.safe h2{font-size:clamp(32px,3.4vw,53px);max-width:14ch;margin:0 0 20px}
-.safe .serie{margin-bottom:16px}
-.safe p,.safe summary,.steps li,.steps li>div,.cmd code{min-width:0;overflow-wrap:anywhere}
-.safe details{border-top:1px solid #f5dfa04d;padding:7px 0}
-.safe summary{display:flex;align-items:center;gap:13px;line-height:1.25;list-style:none;font-size:clamp(18px,1.7vw,24px);min-height:56px}
-.safe summary::-webkit-details-marker{display:none}
-.safe summary b{flex:none;white-space:nowrap;font:700 17px 'Barlow Condensed',sans-serif;color:var(--sand)}
-.safe summary:after{flex:none;content:'+';margin-left:auto;color:var(--sand);font-size:24px}
-.safe details[open] summary:after{content:'−'}
-.safe details p{max-width:57ch}
-.safe a{color:var(--sand);text-underline-offset:4px}
-.safe :focus-visible{outline-color:var(--sand)}
-.safe .pause{border-left:3px solid var(--sand);margin-top:20px;padding-left:16px}
-.safe .pause strong{color:var(--sand)}
-:is(#controle,#controle-coop){margin-top:12px}
-:is(#controle,#controle-coop)[hidden]{display:none}
-:is(#controle,#controle-coop) label{display:inline-flex;position:relative;align-items:center;padding:10px 14px;min-height:44px;border:2px solid var(--ink);border-radius:5px;font-weight:600;gap:9px;cursor:pointer;overflow:hidden}
-:is(#controle,#controle-coop) input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
-:is(#controle,#controle-coop) label:is(:hover,:focus-within){background:var(--paper)}
-:is(#controle,#controle-coop) label:focus-within{outline:3px solid var(--red);outline-offset:3px}
-:is(#controle,#controle-coop) output{display:block;font-weight:600;max-width:53ch;overflow-wrap:anywhere}
-:is(#controle,#controle-coop) output:not(:empty){margin-top:10px;padding:10px 14px;border-left:4px solid;background:var(--paper)}
-:is(#controle,#controle-coop) output[data-result="ok"]{color:#165b31}
-:is(#controle,#controle-coop) output[data-result="stop"]{color:#962318}
-:is(#controle,#controle-coop) p{font-size:15px;margin-top:7px}
-.pic{margin:0;min-width:0}
-.pic a{position:relative;display:block;background:var(--deep);border-radius:9px;overflow:hidden;box-shadow:0 6px 20px #071a1321;border:1px solid var(--line)}
-.pic img{width:100%;height:auto}
-.pic a:after{content:"↗";position:absolute;bottom:9px;left:9px;font-weight:600;line-height:29px;text-align:center;width:30px;border-radius:50%;color:var(--paper);background:var(--deep);opacity:0;transition:opacity .18s}
-.pic a:is(:hover,:focus-visible):after{opacity:1}
-.pic figcaption{font-size:15px;color:inherit;display:flex;gap:10px;align-items:baseline}
-.pic figcaption span{color:var(--red);font-weight:600}
-.pine .pic figcaption span{color:var(--sand)}
-#gestion .pic{margin-top:19px}
-#installer .steps>li{grid-template-columns:42px minmax(0,1fr) minmax(0,1.21fr);gap:18px 25px;padding:34px 0}
-.steps>li>div:first-of-type{padding-right:5%}
-#grand{border:0;padding:0;width:min(1140px,96vw);max-height:94dvh;border-radius:10px;color:var(--paper);background:var(--deep)}
-#grand::backdrop{background:#04170eee}
-#grand img{width:100%;max-height:77dvh;object-fit:contain}
-#grand header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;gap:8px}
-#grand button{background:var(--paper);color:var(--ink);border:0;font:inherit;font-weight:600;cursor:pointer;border-radius:5px;padding:9px 12px}
-@media(max-width:850px){
-.safe .in{grid-template-columns:minmax(0,1fr)}
-.safe h2{max-width:none}
-#installer .steps>li{grid-template-columns:38px minmax(0,1fr);column-gap:12px;row-gap:15px}
-#installer .pic{grid-column:1/-1}
-.steps>li>div:first-of-type{padding:0}
-}
-@media(max-width:560px){
-nav div{gap:18px}
-nav a{font-size:16px}
-.safe{padding-block:34px}
-#grand header{font-size:15px}
-}
-#ouvrir-menu{display:none}
-@media(max-width:1090px){
-  #sommaire{mask-image:none;flex-wrap:wrap;gap:0 8px;justify-content:space-between;align-items:center;overflow:auto;max-height:75vh}
-  #sommaire a{flex:none;font-size:15px}
-  #sommaire.js #ouvrir-menu{display:flex;align-items:center;gap:9px;border:0;cursor:pointer;background:none;font:600 15px Barlow,system-ui,sans-serif;color:var(--sand);min-height:48px;padding:0;order:1}
-  #sommaire.js a:not(:first-of-type):not([href="#installer"]){display:none}
-  #sommaire.js.ouvert a:not(:first-of-type):not([href="#installer"]){display:block;order:2;flex-basis:100%;border-top:1px solid #f5dfa047;padding:10px 0}
-  #sommaire:not(.js) a{padding:8px 0}
-  nav:has(#sommaire:not(.js)){position:static}
-}
-@media(max-width:850px){
-  #installer .steps>li{align-items:center;padding:25px 0}
-  #installer .steps>li>div{display:contents}
-  #installer .steps>li>div>:not(h3),#installer .pic{grid-column:1/-1}
-  #installer .pic{grid-row:2}
-  #installer .pic figcaption{font-size:14px}
-  #installer .pic figcaption span{white-space:nowrap}
-  #installer .steps h3{grid-row:1;grid-column:2}
-  #installer .tree{max-width:100%}
-  #installer .steps code{white-space:nowrap}
-  #installer .steps p code{white-space:normal}
-}
-.coop{background:var(--paper);color:var(--ink)}
-.coop-top,.coop-steps{display:grid;gap:clamp(20px,4vw,60px);align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
-.coop .serie{color:#775016;margin:0 0 6px}
-.coop .pkg h2{font-family:Shrikhand,Georgia,serif;font-weight:400;font-size:clamp(42px,5.4vw,76px);color:var(--pine)}
-.coop .pkg{display:grid;align-content:start;gap:13px}
-.coop .pkg .btn{gap:12px;max-width:100%;justify-content:center;text-align:center}
-.coop .btn svg{flex:none}
-.coop .pic figcaption{display:block}
-.coop .meta-beta,.beta-check p{font-size:16px}
-.coop .meta-beta{margin-top:-5px}
-.beta-warning{padding:11px 15px;border-left:4px solid #987128;background:#f5dfa05e}
-.beta-check{display:flex;gap:12px 18px;flex-wrap:wrap;align-items:center;margin:22px 0}
-.coop-steps{align-items:start;margin:26px 0 30px;padding-top:26px;border-top:1px solid var(--line);grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,46px)}
-.coop-steps h3{margin-bottom:10px;color:var(--pine);font-size:23px}
-#sommaire a[href="#coop"]{color:var(--sand)}
-#coop p,.coop code{overflow-wrap:anywhere}
-#coop .preuve{min-width:0}
-#empreinte-coop{margin-top:8px}
-@media(max-width:900px){.coop-top,.coop-steps{grid-template-columns:minmax(0,1fr)}.coop .pkg p{max-width:unset}.coop .preuve{max-width:600px}.coop-steps h3{margin-bottom:6px}}
-@media(max-width:480px){.coop .btn{width:100%;padding-inline:12px}.coop{padding-block:32px}}
-
-</style>
-<noscript><style>.progress,.cmd button,#partage{display:none}</style></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Barlow:wght@400;600&display=swap">
+<script>
+// Avant l'affichage : solo ou à deux, et animations réduites au besoin.
+(d => {
+  const q = new URLSearchParams(location.search), lu = c => { try { return localStorage.getItem(c); } catch { return null; } };
+  const coop = /^#(coop|mod-coop|empreinte-coop|nouveautes-coop|limites-coop|retour-solo)$/.test(location.hash);
+  const m = [q.get("mode"), coop && "ami", lu("c5-guide-mode")].find(x => x === "solo" || x === "ami") || "solo";
+  d.className = "js m-" + m + ((q.get("anime") || lu("c5-anime")) === "0" ? " calme" : "");
+})(document.documentElement);
+</script>
+<style>:root{color-scheme:light;--fond:#091c15;--vert:#0b2419;--sable:#f5dfa0;--papier:#fff6dc;--encre:#14231b;--rouge:#c22c1e;--kraft:#dcc58c;--gris:#4a594f;--trait:#14231b2b;--ombre:0 1px 2px #0b241926,0 14px 30px -14px #0b241959}*{box-sizing:border-box;min-width:0}html{scroll-padding-top:28px;-webkit-text-size-adjust:100%}body{margin:0;background:var(--kraft);color:var(--encre);font:18px/1.6 Barlow,system-ui,sans-serif}h1,h2{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(50px,6.4vw,92px)}h2{font-size:clamp(34px,4.2vw,52px);display:flex;gap:.38em;align-items:baseline}h2 i{font-style:normal;color:#2f6a4c;flex:none}h3{font-size:25px;font-weight:600;line-height:1.2;margin:44px 0 12px;text-wrap:balance}h4{font-size:19px;font-weight:600;line-height:1.3;margin:24px 0 6px}p{margin:0 0 14px;max-width:62ch}a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1.5px}a:hover{color:#235c40}img{display:block;max-width:100%;height:auto}ul,ol{margin:0 0 16px;padding-left:1.35em;max-width:62ch}li{margin:0 0 7px}li::marker{font-weight:600;color:#2f6a4c}strong,b,th,dt{font-weight:600}code{font:600 .88em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}:focus-visible{outline:3px solid #2f6a4c;outline-offset:3px;border-radius:4px}[tabindex="-1"]:focus{outline:0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.saut{position:absolute;left:12px;top:-80px;z-index:30;background:var(--papier);padding:12px 18px;border-radius:6px}.saut:focus{top:12px}[hidden]{display:none!important}html:not(.js) :is(.choix,.q,.cherche,.suivi,.cmd button){display:none}.m-solo [data-m=ami],.m-ami [data-m=solo]{display:none!important}.b1,.b2{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 24px;border-radius:6px;font:600 18px/1.2 Barlow,system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer;border:2px solid transparent}.b1{background:var(--rouge);color:#fff}.b1:hover{background:#9f2117;color:#fff}.b2{background:none;border-color:#14231b59;color:var(--encre)}.b2:hover{border-color:var(--encre);background:#14231b12;color:var(--encre)}.sombre .b2{border-color:#fff6dc66;color:var(--papier)}.sombre .b2:hover{border-color:var(--papier);background:#fff6dc1a;color:var(--papier)}.sombre :focus-visible{outline-color:var(--sable)}.sombre .b2[aria-current=true]{background:var(--sable);border-color:var(--sable);color:var(--encre)}.lien{background:none;border:0;padding:6px 0;font:600 17px/1.3 Barlow,system-ui,sans-serif;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.lien:hover{color:#235c40}.lien:disabled{opacity:.45;cursor:default}.b2:has(input){position:relative}.b2 input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}.b2:has(:focus-visible){outline:3px solid #2f6a4c;outline-offset:3px}.barre{display:none}#sommaire{background:var(--vert);color:var(--papier)}#sommaire .tete{padding:18px 24px 0}#sommaire .retour{font-size:16px}#sommaire a:hover{color:var(--sable)}#sommaire .nom{font:400 30px/1.1 Shrikhand,Georgia,serif;margin:10px 0 14px;display:block}.choix{display:flex;gap:10px}.petit{padding:0 24px 14px}.petit .b2{flex:1;min-height:44px;padding:6px 8px;font-size:16px}.cherche{position:relative;padding:0 24px 14px}.cherche input{width:100%;height:48px;border:2px solid #fff6dc66;border-radius:6px;background:#fff6dc12;color:var(--papier);font:400 17px Barlow,system-ui,sans-serif;padding:0 44px 0 14px}.cherche input::placeholder{color:#fff6dcc4;opacity:1}.cherche input:focus{background:var(--papier);color:var(--encre);outline:3px solid var(--sable);outline-offset:0}.cherche input::-webkit-search-cancel-button{cursor:pointer}.cherche kbd{position:absolute;right:34px;top:10px;min-width:28px;height:28px;font-size:15px;border:1px solid #fff6dc66;background:none;color:var(--papier);pointer-events:none}.cherche input:not(:placeholder-shown)~kbd,.cherche input:focus~kbd{display:none}#sommaire ol{list-style:none;padding:0 0 16px;margin:0;max-width:none}#sommaire li{margin:0}#sommaire li.part{padding:10px 24px 3px;color:#f5dfa0;font-weight:600;font-size:16px}#sommaire li a{display:grid;grid-template-columns:30px 1fr;padding:4px 14px 4px 24px;font-size:17px;line-height:1.3;text-decoration:none}#sommaire li a span{color:#fff6dc99}#sommaire li a:focus-visible{outline-offset:-3px}#sommaire li a:hover{background:#fff6dc14;color:var(--papier)}#sommaire li a[aria-current]{background:var(--kraft);color:var(--encre);font-weight:600;border-radius:8px 0 0 8px;margin-left:10px;padding-left:14px}#sommaire li a[aria-current] span{color:var(--encre)}#compte{padding:4px 24px 8px;font-size:16px;margin:0}#resultats li a{display:block;padding:10px 24px;border-top:1px solid #fff6dc26}#resultats li a span{display:block;font-size:15px;color:#fff6dcc4;line-height:1.35}#resultats b{color:var(--sable)}#resultats mark,.surligne{background:var(--sable);color:var(--encre);border-radius:2px;padding:0 2px}.couv{position:relative;background:var(--fond);color:var(--papier);padding:clamp(36px,6vw,84px) clamp(20px,5vw,72px) clamp(110px,13vw,170px);overflow:hidden}.couv .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,64px);align-items:center;max-width:1180px;margin:auto}.couv h1{color:var(--sable);margin-bottom:18px}.couv p{font-size:20px;max-width:38ch}.couv .q{font-weight:600;margin:30px 0 12px;font-size:21px}.couv .choix{flex-wrap:wrap;margin-bottom:14px}.couv #etat{font-size:17px;min-height:3.2em;margin-bottom:14px}.pieces{position:relative;aspect-ratio:1/.92;margin:0}.pieces img{position:absolute;border:9px solid #fffdf4;box-shadow:0 18px 34px -10px #000a;object-fit:cover}.pieces img:nth-of-type(1){width:78%;aspect-ratio:3/2;left:20%;top:2%;transform:rotate(3deg)}.pieces img:nth-of-type(2){width:50%;aspect-ratio:4/5;left:0;top:24%;transform:rotate(-5deg);object-position:26% 0}.pieces img:nth-of-type(3){width:52%;aspect-ratio:3/2;left:46%;top:58%;transform:rotate(-2deg)}.pieces svg{position:absolute;width:30px;left:30%;top:17%;transform:rotate(-5deg)}.gueule{position:relative;height:clamp(70px,9vw,120px);margin-top:calc(-1*clamp(70px,9vw,120px))}.gueule::before,.gueule::after{content:"";position:absolute;inset:0;background:#b39a5f;clip-path:polygon(0 0,46% 72%,50% 76%,54% 72%,100% 0,100% 100%,0 100%)}.gueule::after{background:var(--kraft);top:7px}.pages{padding:0 clamp(0px,3vw,48px) 60px}.ch{position:relative;max-width:1040px;margin:0 auto 34px;background:var(--papier);padding:clamp(30px,5vw,64px) clamp(20px,6vw,76px) clamp(24px,3vw,36px);box-shadow:var(--ombre);border-radius:3px}.ch::before{content:"";position:absolute;left:20px;top:64px;bottom:64px;width:15px;background:radial-gradient(circle at 50% 50%,var(--kraft) 7px,#14231b40 7.5px,#0000 8.5px) 0 0/15px 100%;background-size:15px 210px;pointer-events:none}.ch>.intro{font-size:20px;margin:16px 0 26px}.pied{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center;margin-top:52px;padding-top:22px;border-top:2px solid var(--trait)}.pied span{color:var(--gris);font-size:16px}.pied .b2{justify-self:start}.pied .b2:last-child{justify-self:end}.ph{margin:0;background:#fffdf4;padding:9px 9px 0;box-shadow:0 1px 2px #0b241933,0 10px 22px -12px #0b241966}.ph a{display:block;cursor:zoom-in}.ph figcaption{font-size:16px;line-height:1.35;padding:9px 4px 11px}.ph.large{margin:26px 0}.cote{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3.4vw,42px);align-items:start}.cote>.ph,.cote>.pile{margin-top:6px}.deux{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:22px 0}.trois table{margin-bottom:14px}.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:22px 0}.faits{display:grid;grid-template-columns:max-content 1fr;gap:9px 20px;margin:0 0 20px;max-width:760px}.faits dt{color:#235c40}.faits dd{margin:0;max-width:60ch}.note{background:var(--sable);padding:18px 22px;border-radius:3px;margin:22px 0;max-width:760px}.note p:last-child,.note ul:last-child{margin-bottom:0}.v{font-weight:600;background:#cfe0c8;border-radius:3px;padding:0 6px;white-space:nowrap}.tab{overflow-x:auto;margin:16px 0 22px}table{border-collapse:collapse;width:100%;font-size:17px;line-height:1.4}th,td{text-align:left;vertical-align:top;padding:9px 16px 9px 0;border-bottom:1px solid var(--trait)}thead th{border-bottom:2px solid var(--encre)}td.n:last-child,th.n:last-child{padding-right:0}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}details.plus{border-top:1px solid var(--trait)}details.plus:last-of-type{border-bottom:1px solid var(--trait);margin-bottom:20px}details.plus>summary{display:flex;justify-content:space-between;gap:16px;align-items:center;font-weight:600;padding:14px 0;min-height:52px}details.plus>summary::after,.fiche>summary::after{content:"";flex:none;width:15px;height:15px;background:linear-gradient(var(--encre),var(--encre)) center/100% 2px no-repeat,linear-gradient(var(--encre),var(--encre)) center/2px 100% no-repeat}details.plus[open]>summary::after,.fiche[open]>summary::after{background-size:100% 2px,0 0}details.plus>summary:hover,.fiche>summary:hover{color:#235c40}details.plus>div{padding:0 0 12px}.fiche{border-top:2px solid var(--trait);scroll-margin-top:20px}.fiche:last-of-type{border-bottom:2px solid var(--trait)}.fiche>summary{display:grid;grid-template-columns:58px minmax(0,1fr) auto 15px;gap:0 14px;align-items:baseline;padding:16px 0;min-height:60px}.fiche>summary::after{align-self:center}.fiche>summary .no{font:400 27px/1 Shrikhand,Georgia,serif;color:#2f6a4c}.fiche>summary h3{margin:0;font-size:22px}.fiche>summary .ou{color:var(--gris);font-size:16px;text-align:right}.fiche>div{padding:6px 0 30px}.fiche .cote{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.groupe{margin:44px 0 14px}.rev{margin:18px 0;max-width:62ch}.rev summary{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;width:100%}.rev summary::after{content:"";height:44px;background:linear-gradient(var(--encre) 0 0) 0 0/96% 11px,linear-gradient(var(--encre) 0 0) 0 50%/82% 11px,linear-gradient(var(--encre) 0 0) 0 100%/63% 11px;background-repeat:no-repeat}.rev[open] summary::after{display:none}.rev[open] summary{margin-bottom:14px}.rev .f,.rev[open] .o{display:none}.rev[open] .f{display:inline}.rev>div>:last-child{margin-bottom:0}.suivi{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;margin:0 0 30px}.suivi progress{width:170px;height:10px;accent-color:#2f6a4c}.pas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(20px,3.4vw,42px);align-items:start;padding:30px 0;border-top:2px solid var(--trait)}.ch>h2+.pas{border-top:0}.pas h3{margin:0 0 14px;display:flex;gap:14px;align-items:center}.pas h3 label{cursor:pointer}.pas input[type=checkbox]{appearance:none;flex:none;width:32px;height:32px;margin:0;border:2px solid var(--encre);border-radius:4px;background:#fffdf4;cursor:pointer}.pas input:checked{background:#2f6a4c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 13 5 5 9-12'/%3E%3C/svg%3E") center/80% no-repeat;border-color:#2f6a4c}.voir{background:#cfe0c899;padding:14px 18px;border-radius:3px;margin:18px 0}.voir>:last-child{margin-bottom:0}.tree{font:600 15px/1.55 ui-monospace,Consolas,monospace;background:var(--vert);color:#fff6dcb8;padding:16px 18px;margin:0 0 14px;overflow-x:auto;border-radius:3px}.tree b{color:var(--sable)}.cmd{display:flex;flex-wrap:wrap;gap:2px 18px;align-items:center;margin:0 0 14px}.cmd code{background:#14231b12;padding:9px 12px;border-radius:3px;flex:0 1 auto}output{display:block;font-weight:600;margin:10px 0}output[data-result=ok]{color:#235c40}output[data-result=stop]{color:#a01f14}.meta{color:var(--gris);font-size:17px}.telech{padding:6px 0 4px}.telech>.b1{margin:8px 0 16px}.plan{margin:22px 0 30px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:26px;align-items:start}.plan svg{width:100%;height:auto;background:#fffdf4;box-shadow:var(--ombre)}.plan text{font:600 7px Barlow,sans-serif;fill:var(--encre)}.plan .p text{font-size:8.5px;text-anchor:middle;fill:#fff}.plan ol{list-style:none;padding:0;margin:0;font-size:17px;line-height:1.35}.plan li{display:grid;grid-template-columns:28px 1fr;margin:0 0 8px}.plan li>b{color:#2f6a4c}.plan li a{padding:3px 0}kbd{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:34px;padding:0 9px;border:2px solid var(--encre);border-bottom-width:5px;border-radius:6px;background:#fffdf4;font:600 16px/1 Barlow,system-ui,sans-serif;white-space:nowrap;vertical-align:middle}.keys{margin:0;max-width:760px}.keys>div{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:center;padding:9px 0;border-bottom:1px solid var(--trait)}.keys dt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.keys dd{margin:0}.clavier{container-type:inline-size;margin:24px 0 8px}.clavier .cadre{display:grid;grid-template-columns:15fr 3.3fr 2.6fr;gap:2.2cqw;background:var(--vert);padding:2cqw;border-radius:8px}.clavier .r{display:flex;gap:.45cqw;margin-bottom:.45cqw}.clavier i{flex:1 1 0;height:4.3cqw;display:flex;align-items:center;justify-content:center;border-radius:.6cqw;border:1px solid #fff6dc3d;color:#fff6dc8f;font:400 1.35cqw/1 Barlow,sans-serif;text-align:center}.clavier .u{background:var(--sable);border-color:var(--sable);border-bottom:.5cqw solid #c9ad63;color:var(--encre);font-weight:600;font-size:1.65cqw}.clavier .bas{align-self:end}.gens{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,3.4vw,42px);padding:28px 0;border-top:2px solid var(--trait);align-items:start}.gens h3{margin:0 0 8px}.ch>h2+.filtre,.ch>h2+.plus,.ch>h2+.cote{margin-top:26px}.filtre{display:block;max-width:520px;margin:0 0 20px;font-weight:600}.filtre input{display:block;width:100%;height:52px;margin-top:6px;border:2px solid #14231b8c;border-radius:6px;background:#fffdf4;font:400 18px Barlow,system-ui,sans-serif;color:var(--encre);padding:0 14px}footer{background:var(--vert);color:var(--papier);padding:40px clamp(20px,5vw,72px)}footer p{font-size:16px;max-width:80ch}footer a:hover{color:var(--sable)}.trouve{animation:trouve 2.2s}@keyframes trouve{0%,55%{background:var(--sable)}}dialog#grand{border:0;padding:0;background:var(--papier);color:var(--encre);max-width:min(1300px,96vw);max-height:96vh;overflow:auto;border-radius:3px}dialog#grand::backdrop{background:#091c15e6}dialog#grand header{display:flex;justify-content:space-between;gap:20px;align-items:center;padding:10px 18px}dialog#grand img{width:auto;max-height:82vh;margin:auto}@media (min-width:1080px){body{display:grid;grid-template-columns:292px minmax(0,1fr)}#sommaire{position:sticky;top:0;height:100vh;display:flex;flex-direction:column}#sommaire nav{position:relative;flex:1;overflow:auto;scrollbar-width:thin;scrollbar-color:#fff6dc4d #0000}}@media (max-width:1079px){html{scroll-padding-top:80px}.fiche{scroll-margin-top:0}.js .barre{display:block;position:sticky;top:0;z-index:10}.barre button{display:flex;width:100%;height:60px;align-items:center;justify-content:space-between;gap:16px;padding:0 20px;background:var(--vert);color:var(--papier);border:0;font:600 18px/1.2 Barlow,system-ui,sans-serif;text-align:left;cursor:pointer}.barre button span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.barre button span:last-child{text-decoration:underline;text-underline-offset:4px;flex:none}.barre button:focus-visible{outline:3px solid var(--sable);outline-offset:-4px}.js #sommaire{display:none}.js #sommaire.ouvert{display:block;position:fixed;inset:60px 0 0;z-index:9;overflow:auto;overscroll-behavior:contain}.js .ouvre{overflow:hidden}#sommaire li a{padding-top:9px;padding-bottom:9px;font-size:18px}.cherche kbd{display:none}}@media (max-width:900px){.cote,.fiche .cote,.pas,.gens,.plan{grid-template-columns:minmax(0,1fr)}.cote>.ph,.pas>.ph,.gens>.ph{max-width:560px}}@media (max-width:720px){body{font-size:17px}.ch{margin-bottom:16px;border-radius:0}.ch::before{display:none}.pages{padding:0 0 24px}.couv .in{grid-template-columns:minmax(0,1fr)}.pieces{max-width:420px;width:100%;margin:10px auto 0}.deux,.trois{grid-template-columns:minmax(0,1fr)}.faits{grid-template-columns:1fr;gap:0}.faits dd{margin-bottom:12px}.fiche>summary{grid-template-columns:44px minmax(0,1fr) 15px}.fiche>summary .ou{grid-column:2;grid-row:2;text-align:left}.fiche>summary::after{grid-column:3;grid-row:1}.pied{grid-template-columns:1fr}.pied span{order:3;text-align:center}.pied .b2,.pied .b2:last-child{justify-self:stretch}.keys>div{grid-template-columns:1fr;gap:8px}.clavier{display:none}.telech>.b1{width:100%}.plan .p circle{r:9px}.plan .p text{font-size:11.5px}.plan text{font-size:10px}.plan .nom{display:none}.rev summary{grid-template-columns:minmax(0,1fr);gap:14px;justify-items:start}.rev summary::after{width:100%}}@media (max-width:400px){.couv .choix .b2{width:100%}.b1,.b2{padding-left:14px;padding-right:14px}}@media (prefers-reduced-motion:no-preference){html:not(.calme){scroll-behavior:smooth}html:not(.calme) .pieces img{animation:sort .7s cubic-bezier(.2,.7,.2,1) backwards}html:not(.calme) .pieces img:nth-of-type(2){animation-delay:.1s}html:not(.calme) .pieces img:nth-of-type(3){animation-delay:.2s}@keyframes sort{from{translate:0 70px;opacity:0}}}@media print{body{display:block;background:#fff;font-size:9.5pt;line-height:1.42}h2{font-size:22pt}h3,.fiche>summary h3{font-size:12.5pt;margin-top:12pt}.fiche>summary h3{margin:0}table,.meta,.plan ol,.ph figcaption,.ch>.intro{font-size:9pt}th,td{padding-top:3pt;padding-bottom:3pt}ul,ol,p{max-width:none}li{margin-bottom:2pt}.cote,.fiche .cote,.pas,.gens{grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:14pt;padding-top:0;padding-bottom:8pt}.pas{padding-top:8pt}.gens{grid-template-columns:minmax(0,1fr) minmax(0,3.4fr);padding-top:8pt}.plan{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.trois{grid-template-columns:repeat(3,1fr)}.deux{grid-template-columns:1fr 1fr}.faits{grid-template-columns:max-content 1fr;gap:2pt 12pt}.faits dd{margin:0}.keys>div{grid-template-columns:150pt 1fr;padding:3pt 0}.fiche>summary,details.plus>summary{padding:6pt 0;min-height:0}.fiche>div,details.plus>div{padding:0 0 8pt}.fiche>summary::after,details.plus>summary::after{display:none}kbd{height:auto;min-width:0;padding:1pt 5pt;border-width:1px 1px 2px;font-size:8.5pt}.ph.large{max-width:200pt;margin:8pt 0}.clavier{display:block;break-inside:avoid}#sommaire,.barre,.pieces,.pied,.gueule,.saut,.suivi,.couv .choix,.couv .q,.couv .b1,#etat,.cherche,.filtre,.rev,dialog,.cmd button,#controle,#controle-coop{display:none!important}.couv{background:none;color:#000;padding:0 0 12pt}.couv h1{color:#000;font-size:34pt}.ch{box-shadow:none;padding:0;margin:0 0 20pt;max-width:none;background:none}.ch::before{display:none}.ph,.pas,.fiche,tr,.keys>div,.note{break-inside:avoid}h2,h3{break-after:avoid}.ph{max-width:240pt;box-shadow:none;border:1px solid #999;padding:4px}.note,.voir{background:none;border:1px solid #000}details::details-content{content-visibility:visible;block-size:auto}.pages{padding:0}footer{background:none;color:#000;padding:0}.tree{background:none;color:#000;border:1px solid #000;font-size:8.5pt;padding:6pt 8pt}.tree b{color:#000}.clavier *{print-color-adjust:exact}}</style>
 </head>
-<body>
-<nav aria-label="Guide"><div id="sommaire">
-<button id="ouvrir-menu" aria-expanded="false" aria-controls="sommaire" hidden>Sommaire <span aria-hidden="true">☰</span></button>
-<a href="index.html">← Accueil</a><a href="#fichiers">Solo</a><a href="#coop">Bêta coop</a><a href="#securite">Alertes Windows</a><a href="#installer">Installation</a><a href="#gestion">Mise à jour et retrait</a><a href="#jeu">Campagnes</a><a href="#touches">Commandes</a><a href="#aide">Aide</a>
-</div></nav>
-<header class="hero">
-<div class="visuel" role="img" aria-label="Joséphine face au portail du manoir de Corvo"></div>
-<div class="mot">
-<span class="serie">Windows · Solo et bêta coop</span>
-<h1>La cinquième enveloppe</h1>
-<p>Quatre étapes pour rejoindre CaseOh au motel et débloquer la suite, Les Sept Larmes, après la première campagne.</p>
-<div class="btns"><a class="btn" href="#fichiers">Installer en solo</a><a class="btn alt" href="#coop">Bêta coop</a><a class="btn alt" href="#installer">Guide illustré</a></div>
+<body id="haut">
+<a class="saut" href="#avant">Passer au contenu</a>
+<div class="barre"><button type="button" id="barre-menu" aria-expanded="false" aria-controls="sommaire"><span id="ici">Le guide</span><span id="mot">Sommaire</span></button></div>
+<aside id="sommaire" class="sombre" aria-label="Sommaire du guide">
+<div class="tete"><a class="retour" href="index.html">Retour au site</a><a class="nom" href="#haut" style="text-decoration:none">Le guide</a></div>
+<form class="cherche" role="search"><label class="sr" for="recherche">Chercher dans le guide</label><input id="recherche" type="search" placeholder="Chercher dans le guide" autocomplete="off" spellcheck="false" aria-controls="resultats"><kbd aria-hidden="true">/</kbd></form>
+<div class="choix petit" role="group" aria-label="Façon de jouer"><a class="b2" href="?mode=solo" data-choix="solo">Solo</a><a class="b2" href="?mode=ami" data-choix="ami">À deux</a></div>
+<p id="compte" role="status" aria-live="polite"></p>
+<nav aria-label="Chapitres"><ol id="resultats" hidden></ol><ol id="chapitres"><li class="part">Installer</li><li><a href="#avant"><span>1</span>Avant de commencer</a></li><li><a href="#fichiers"><span>2</span>Télécharger</a></li><li><a href="#installer"><span>3</span>Installer</a></li><li><a href="#premier-lancement"><span>4</span>Premier lancement</a></li><li class="part">Jouer</li><li><a href="#commencer"><span>5</span>Commencer l’histoire</a></li><li><a href="#coop"><span>6</span>Jouer avec un ami</a></li><li><a href="#jeu"><span>7</span>Les missions</a></li><li><a href="#larmes"><span>8</span>Les Sept Larmes et le casino</a></li><li><a href="#vehicules"><span>9</span>Véhicules et garage</a></li><li><a href="#gangs"><span>10</span>Gangs et police</a></li><li><a href="#personnages"><span>11</span>Personnages</a></li><li><a href="#touches"><span>12</span>Commandes</a></li><li class="part">Entretenir et dépanner</li><li><a href="#gestion"><span>13</span>Mettre à jour ou retirer</a></li><li><a href="#copies"><span>14</span>Sauvegardes</a></li><li><a href="#aide"><span>15</span>Si ça bloque</a></li><li><a href="#securite"><span>16</span>Alertes Windows</a></li><li><a href="#questions"><span>17</span>Questions fréquentes</a></li></ol></nav>
+</aside>
+<div id="pages">
+<header class="couv sombre"><div class="in">
+<div>
+<h1>Le guide</h1>
+<p>De l’installation jusqu’au manoir de Corvo, une page à la fois. Les surprises restent cachées tant que tu ne demandes pas à les voir.</p>
+<p class="q" id="q">Tu joues comment ?</p>
+<div class="choix" role="group" aria-labelledby="q"><a class="b2" href="?mode=solo" data-choix="solo">Je joue solo</a><a class="b2" href="?mode=ami" data-choix="ami">Je joue avec un ami</a></div>
+<p id="etat" aria-live="polite">Le guide montre les deux façons de jouer, l’une après l’autre.</p>
+<a class="b1" href="#fichiers">Aller au téléchargement</a>
 </div>
-</header>
+<div class="pieces" role="img" aria-label="Trois photos du dossier : le manoir de Corvo, CaseOh à table et Gaston au casino">
+<img src="img/guide-couverture.jpg" width="760" height="507" alt=""><img src="img/guide-caseoh-mange.jpg" width="800" height="533" alt=""><img src="img/guide-gaston.jpg" width="900" height="548" alt="">
+<svg viewBox="0 0 30 70" fill="none" stroke="#c9ced0" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M22 18v34a7 7 0 0 1-14 0V14a5 5 0 0 1 10 0v34"/></svg>
+</div>
+</div></header>
+<div class="gueule" aria-hidden="true"></div>
+<main class="pages">
+<section class="ch" id="avant" aria-labelledby="t-avant">
+<h2 id="t-avant" tabindex="-1"><i aria-hidden="true">1</i> <span>Avant de commencer</span></h2>
+<p class="intro">La cinquième enveloppe est un mod gratuit pour Schedule I. Il ajoute deux campagnes au jeu : l’enquête des cinq enveloppes, puis Les Sept Larmes.</p>
+<h3>Ce qu’il te faut</h3>
+<dl class="faits">
+<dt>Le jeu</dt><dd>Schedule I <strong>0.4.9f5</strong> sur Steam, branche normale (IL2CPP).</dd>
+<dt>Le PC</dt><dd>Windows 64 bits. Rien d’autre n’a été essayé.</dd>
+<dt>À télécharger</dt><dd>124 Mo environ.</dd>
+<dt>Internet</dt><dd>Pour le téléchargement et pour le premier lancement.</dd>
+<dt>Déjà inclus</dt><dd>MelonLoader 0.7.3, S1API Forked 3.3.0 et les deux campagnes.</dd>
+<dt>Ajouté au besoin</dt><dd>.NET 6 x64. L’installateur le prend chez Microsoft s’il manque.</dd>
+</dl>
+<details class="plus"><summary>Comment savoir si je suis sur la branche normale ?</summary><div>
+<p>Dans Steam, fais un clic droit sur Schedule I, puis choisis <strong>Propriétés</strong> et <strong>Bêtas</strong>. Aucune bêta du jeu ne doit être choisie.</p>
+</div></details>
+<details class="plus"><summary>Tu utilises déjà des mods ?</summary><div>
+<p>Vérifie leurs versions avant de procéder. L’installateur garde les versions plus récentes de MelonLoader et de S1API. Il remplace les plus anciennes et en met une copie de côté. La compatibilité avec chaque autre mod reste à vérifier.</p>
+</div></details>
+<h3>Solo ou bêta coop</h3>
+<div class="tab"><table>
+<thead><tr><th scope="col"><span class="sr">Sujet</span></th><th scope="col">Solo 0.9.1</th><th scope="col">Bêta coop 2 (0.10.0-beta.2)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Pour qui</th><td>Une personne.</td><td>Deux personnes, chacune sur son PC.</td></tr>
+<tr><th scope="row">État</th><td>Version de test, proposée par défaut.</td><td>Version expérimentale. Elle n’a jamais été essayée avec deux vrais joueurs.</td></tr>
+<tr><th scope="row">Contenu</th><td>Les deux campagnes au complet.</td><td>Les deux campagnes, plus les journées des personnages, les soirées de Gaston, les places passager et les vandales.</td></tr>
+<tr><th scope="row">Ensemble ?</th><td colspan="2">Une seule édition à la fois. Installer l’une remplace l’autre.</td></tr>
+</tbody></table></div>
+<h3>Prévois une partie neuve</h3>
+<p>L’histoire commence au début d’une <strong>nouvelle partie</strong>. Garde un emplacement de sauvegarde libre. Dans une partie déjà avancée, la campagne ne démarre pas toute seule.</p>
+<p>Un réglage touche quand même toutes tes parties : les piles ordinaires montent à 99. Tu peux <a href="#piles">revenir aux piles normales</a>.</p>
+<div class="note" data-m="ami"><p><strong>À deux, vérifiez aussi :</strong></p>
+<ul><li>chacun a le jeu sur Steam, dans la même version ;</li><li>vous êtes amis sur Steam ;</li><li>les deux PC reçoivent le même fichier de la bêta 2 ;</li><li>l’hôte garde ses vraies parties à part.</li></ul></div>
+<nav class="pied" aria-label="Chapitre précédent ou suivant"><a class="b2" href="#haut">Haut du guide</a><span>Page 1 sur 17</span><a class="b2" href="#fichiers">Suivant : Télécharger</a></nav>
+</section>
 
-<main>
-<section class="band sand get" id="fichiers"><div class="in">
-<div class="pkg">
-<h2>L'installateur 0.9.1 · Solo</h2>
-<p><strong>Interface R3</strong> · Déjà en 0.9.0 ? <a href="#gestion">Mets à jour ta partie du mod</a> sans recommencer la campagne.</p>
-<p>Prévu pour <strong>Schedule I 0.4.9f5</strong> sur Steam, branche normale IL2CPP, sous Windows 64 bits. Il contient MelonLoader 0.7.3, S1API Forked 3.3.0 et les deux campagnes.</p>
-<p><code>Installer-CinquiemeEnveloppe-0.9.1-r3.exe</code> · 124 Mo environ</p>
-<div><a class="btn" id="mod" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe">Télécharger le solo pour Windows</a></div>
+<section class="ch" id="fichiers" aria-labelledby="t-fichiers">
+<h2 id="t-fichiers" tabindex="-1"><i aria-hidden="true">2</i> <span>Télécharger</span></h2>
+<div data-m="solo" class="telech">
+<h3>Le solo 0.9.1</h3>
+<p>Le fichier installe tout ce qu’il faut. Prends-le ici ou sur la <a href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/tag/v0.9.1">page de la version 0.9.1</a>, nulle part ailleurs.</p>
+<a class="b1" id="mod" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/Installer-CinquiemeEnveloppe-0.9.1-r3.exe">Télécharger le solo pour Windows</a>
+<p class="meta"><code>Installer-CinquiemeEnveloppe-0.9.1-r3.exe</code><br>124 Mo environ, interface R3, sans signature numérique</p>
+<p>Déjà en 0.9.0 ? Tu peux <a href="#gestion">mettre le mod à jour</a> sans recommencer la campagne.</p>
+<h3>Vérifie ton fichier</h3>
 <div id="controle" hidden>
-<label for="fichier-local"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6m-14-11 2 2 4-4"/></svg> Vérifier mon fichier<input id="fichier-local" type="file" accept=".exe,.zip" aria-describedby="aide-verif"></label>
-<p id="aide-verif">Choisis l’EXE ou le ZIP déjà téléchargé. Le calcul SHA-256 se fait sur ton appareil, sans envoyer le fichier.</p>
+<p id="aide-verif">Choisis l’EXE ou le ZIP que tu viens de télécharger. Le calcul SHA-256 se fait sur ton appareil, sans envoyer le fichier.</p>
+<label class="b2">Vérifier mon fichier<input id="fichier-local" type="file" accept=".exe,.zip" aria-describedby="aide-verif"></label>
 <output id="verification" for="fichier-local" aria-live="polite"></output>
 </div>
-<p><a class="info-win" href="#securite">« Windows a protégé votre ordinateur » ou éditeur inconnu&nbsp;?</a></p>
-</div>
-<div>
-<details id="empreinte" data-size="123801088" data-label="Installateur R3"><summary>Comment vérifier le fichier manuellement&nbsp;?</summary>
+<details class="plus" id="empreinte" data-size="123801088" data-label="Installateur R3"><summary>Vérifier le fichier à la main</summary><div>
 <p>Vérifie que le fichier vient de la <a href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/tag/v0.9.1">version 0.9.1 du projet</a>. Dans PowerShell, tape <code>Get-FileHash</code> suivi d’un espace, glisse le fichier dans la fenêtre et appuie sur Entrée. Pour l’EXE, compare la valeur SHA-256 à celle ci-dessous. Pour le ZIP, utilise <a href="#zip">l’empreinte de l’archive</a>. Si les valeurs diffèrent, n’ouvre pas le fichier.</p>
-<div class="cmd"><code>36fd4bfe7cad7ea5e9b289d2ee724bdc244314c1eb7d3af680bb15e7c6e60f1d</code><button type="button" aria-label="Copier l’empreinte SHA-256">Copier</button></div>
-</details>
-<details><summary>Tu utilises déjà des mods&nbsp;?</summary>
-<p>Vérifie leurs versions avant de procéder. L’installateur garde les versions plus récentes de MelonLoader et de S1API. Il remplace les plus anciennes et en met une copie de côté. La compatibilité avec chaque autre mod reste à vérifier.</p>
-</details>
-<details id="zip" data-size="123566528" data-label="Archive ZIP"><summary>Installation manuelle avec le ZIP</summary>
-<p><a href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/CinquiemeEnveloppe-0.9.1-complet.zip">Télécharger le ZIP complet 0.9.1</a> · 124 Mo environ. Vérifie son empreinte SHA-256 avant de le décompresser.</p>
-<div class="cmd"><code>4e55775c6f929a8b98a9fbe0247c9b844ac6082b0a88b8f96c716ac9830c3deb</code><button type="button" aria-label="Copier l’empreinte du ZIP">Copier</button></div>
+<div class="cmd"><code>36fd4bfe7cad7ea5e9b289d2ee724bdc244314c1eb7d3af680bb15e7c6e60f1d</code><button class="lien" type="button" aria-label="Copier l’empreinte SHA-256">Copier</button></div>
+</div></details>
+<details class="plus" id="zip" data-size="123566528" data-label="Archive ZIP"><summary>Installation manuelle avec le ZIP</summary><div>
+<p><a href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.9.1/CinquiemeEnveloppe-0.9.1-complet.zip">Télécharger le ZIP complet 0.9.1</a>, 124 Mo environ. Vérifie son empreinte SHA-256 avant de le décompresser.</p>
+<div class="cmd"><code>4e55775c6f929a8b98a9fbe0247c9b844ac6082b0a88b8f96c716ac9830c3deb</code><button class="lien" type="button" aria-label="Copier l’empreinte du ZIP">Copier</button></div>
 <p>Choisis une seule méthode. Pour une installation manuelle, ferme le jeu, copie tes sauvegardes et vérifie que le runtime .NET 6 x64 est installé. Sur un jeu sans mods, extrais le contenu de <code>CinquiemeEnveloppe-0.9.1-complet.zip</code> à côté de <code>Schedule I.exe</code>.</p>
-<p>Si MelonLoader et S1API compatibles sont déjà installés, garde une copie de l’ancienne DLL ailleurs et copie uniquement <code>Mods\CinquiemeEnveloppe.dll</code> dans ton dossier <code>Mods</code>. Passe ensuite à <a href="#premier-lancement">l’étape 3</a> depuis Steam.</p>
-</details>
+<p>Si MelonLoader et S1API compatibles sont déjà installés, garde une copie de l’ancienne DLL ailleurs et copie uniquement <code>Mods\CinquiemeEnveloppe.dll</code> dans ton dossier <code>Mods</code>. Passe ensuite au <a href="#premier-lancement">premier lancement</a> depuis Steam.</p>
+</div></details>
 </div>
-</div></section>
 
-<section class="band coop" id="coop" aria-labelledby="titre-coop"><div class="in">
-<div class="coop-top">
-<div class="pkg">
-<span class="serie">Windows 64 bits · 0.10.0-beta.2</span>
-<h2 id="titre-coop">Bêta coop 2</h2>
-<p>Invite un ami dans ta campagne. Sur chaque PC, installez <strong>la même bêta</strong> pour Schedule I 0.4.9f5 sur Steam, branche normale IL2CPP.</p>
-<p class="beta-warning"><strong>Version expérimentale.</strong> Les deux PC doivent avoir la bêta 2. La synchronisation entre deux joueurs Steam reste à confirmer. Utilise une partie d’essai à part.</p>
-<div><a class="btn" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.10.0-beta.2/Installer-CinquiemeEnveloppe-0.10.0-beta.2-COOP.exe" data-coop id="mod-coop"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Télécharger la bêta coop 2</a></div>
-<p class="meta-beta">EXE · 124 Mo · <a href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/tag/v0.10.0-beta.2">Notes de version</a></p>
+<div data-m="ami" class="telech">
+<h3>La bêta coop 2</h3>
+<p>Téléchargez <strong>le même fichier sur les deux PC</strong>. Il est prévu pour Schedule I 0.4.9f5 sur Steam, branche normale IL2CPP, sous Windows 64 bits.</p>
+<a class="b1" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/v0.10.0-beta.2/Installer-CinquiemeEnveloppe-0.10.0-beta.2-COOP.exe" data-coop id="mod-coop">Télécharger la bêta coop 2</a>
+<p class="meta"><code>Installer-CinquiemeEnveloppe-0.10.0-beta.2-COOP.exe</code><br>124 Mo, sans signature numérique, <a href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/tag/v0.10.0-beta.2">notes de version</a></p>
+<p><strong>Déjà sur la bêta 1 ?</strong> Fermez le jeu et utilisez l’installateur de la bêta 2 sur chaque PC. Gardez le même dossier Steam et choisissez <strong>Réinstaller ou mettre à jour</strong>.</p>
+<h3>Vérifiez votre fichier</h3>
+<div id="controle-coop" hidden>
+<p id="aide-coop">Le calcul se fait sur votre appareil. Le fichier n’est envoyé nulle part.</p>
+<label class="b2">Vérifier mon EXE coop<input id="fichier-coop" type="file" accept=".exe" aria-describedby="aide-coop"></label>
+<output id="verification-coop" for="fichier-coop" aria-live="polite"></output>
 </div>
-<div class="preuve">
-<figure class="pic"><a href="img/coop-010-beta2.png" data-title="La coop est activée automatiquement sur chaque PC." aria-label="Agrandir la fenêtre de l’installateur coop"><img width="1248" height="788" src="img/coop-010-beta2.png" alt="Fenêtre Coop prête avec les commandes Retirer la bêta et Lancer Schedule I." loading="lazy"></a><figcaption>Gardez la même version sur tous les PC du groupe.</figcaption></figure>
-<details id="empreinte-coop" data-size="123907584" data-label="Installateur bêta coop"><summary>Nom du fichier et empreinte SHA-256</summary>
-<p><code>Installer-CinquiemeEnveloppe-0.10.0-beta.2-COOP.exe</code><br>123 907 584 octets. Si l’empreinte diffère, ne lance pas le fichier.</p>
-<div class="cmd"><code>9924d4f23156c8c32baf3b2a1469a88949e4801810b77c7315290dc7ad03a554</code><button type="button" aria-label="Copier l’empreinte de la bêta coop">Copier</button></div>
-</details>
-</div></div>
-<div class="beta-check"><div id="controle-coop" hidden><label for="fichier-coop">Vérifier mon EXE coop<input id="fichier-coop" type="file" accept=".exe" aria-describedby="aide-coop"></label><output id="verification-coop" for="fichier-coop" aria-live="polite"></output></div><p id="aide-coop">Le fichier reste sur ton appareil. L’EXE est non signé. <a href="#securite">Comprendre une alerte Windows</a></p></div>
-<p><strong>Déjà sur la bêta 1&nbsp;?</strong> Fermez le jeu et utilisez l’installateur de la bêta 2 sur chaque PC. Gardez le même dossier Steam et choisissez <strong>Réinstaller ou mettre à jour</strong>.</p>
-<div class="coop-steps">
-<div><h3>1. Installez la bêta</h3><p>Fermez le jeu, vérifiez le dossier Steam et choisissez <strong>Installer</strong> ou <strong>Réinstaller ou mettre à jour</strong>. La bêta remplace le solo. Elle copie les sauvegardes, installe MelonLoader et S1API et active la coop.</p></div>
-<div><h3>2. Ouvrez la partie</h3><p>Au premier lancement, laissez la fenêtre noire ouverte. Au menu, quittez puis relancez le jeu depuis Steam. L’hôte crée une nouvelle partie dans un emplacement libre ou charge une copie où la campagne du mod est active. Après l’introduction, rejoignez CaseOh au motel près de la porte 2.</p></div>
-<div><h3>3. Invitez un ami</h3><p>L’hôte envoie une invitation Steam. Attendez <strong>« Campagne commune · groupe synchronisé »</strong> avant un achat. L’invité utilise <kbd>F6</kbd> pour l’objectif, <kbd>F7</kbd> pour l’action proposée et <kbd>F9</kbd> pour acheter chez Frankie.</p></div>
+<details class="plus" id="empreinte-coop" data-size="123907584" data-label="Installateur bêta coop"><summary>Nom du fichier et empreinte SHA-256</summary><div>
+<p><code>Installer-CinquiemeEnveloppe-0.10.0-beta.2-COOP.exe</code><br>123 907 584 octets. Si l’empreinte diffère, ne lancez pas le fichier.</p>
+<div class="cmd"><code>9924d4f23156c8c32baf3b2a1469a88949e4801810b77c7315290dc7ad03a554</code><button class="lien" type="button" aria-label="Copier l’empreinte de la bêta coop">Copier</button></div>
+</div></details>
 </div>
-<details id="nouveautes-coop"><summary>Quoi de neuf dans la bêta 2&nbsp;?</summary><p>CaseOh, Frankie et Sacha ont des occupations et 168 répliques d’ambiance réparties entre leurs sept activités.</p><p>Gaston passe au casino certains soirs. L’heure de sa visite varie. Écoutez les habitués et cherchez sa table de blackjack.</p><p>Chez Sacha, six voitures ont deux places. La tondeuse en a une. Le Bastion en a quatre. Videz le coffre d’un véhicule acheté avant de le revendre.</p><p>L’escouade SWAT arrive en fourgon. En ville, un guetteur des gangs peut suivre votre voiture à distance. Repérez-le pour qu’il fasse demi-tour.</p><p>Chez l’hôte, F8 indique aussi l’activité des revendeurs et les trajets à vérifier. Page préc. et Page suiv. permettent de parcourir l’équipe.</p><p>À la Clé d’or, consultez le détail des frais de carburant et de stationnement avec F9 avant de confirmer le paiement.</p></details>
-<details id="limites-coop"><summary>Qu’est-ce qui a été testé&nbsp;?</summary><p>Les premiers essais de la campagne commune ont utilisé un invité simulé. Les achats, les primes et la reconnexion ont été testés en simulation. Consultez les notes de version pour les limites de cette bêta.</p><p>Les invitations Steam, la reconnexion et l’affichage chez l’invité restent à vérifier sur deux PC. L’installation sur un PC sans .NET 6 reste aussi à tester.</p><p>La campagne du mod ne démarre pas automatiquement sur une ancienne sauvegarde créée sans le mod. Pour un premier essai, l’hôte choisit une nouvelle partie.</p></details>
-<details><summary>Comment revenir après une coupure&nbsp;?</summary><p>Si vous êtes encore en ville tous les deux, attendez 20 secondes puis comparez vos objectifs avec <kbd>F6</kbd>. Avant de refaire un achat, vérifiez vos soldes et vos inventaires. Si l’invité a quitté le salon, l’hôte garde la partie ouverte. L’invité peut essayer <strong>Rejoindre la partie</strong> dans la liste d’amis Steam. Si nécessaire, l’hôte renvoie une invitation.</p></details>
-<details id="retour-solo"><summary>Comment revenir au solo&nbsp;?</summary><p>Sur chaque PC, fermez Schedule I et rouvrez l’installateur coop. Cliquez sur <strong>Retirer la bêta</strong>. Réinstallez ensuite le <a href="#fichiers">solo 0.9.1</a> et reprenez la partie solo d’avant l’essai. Gardez votre partie coop à part.</p></details>
-</div></section>
+<p>« Windows a protégé votre ordinateur » ou « Éditeur inconnu » ? <a href="#securite">Reconnais l’alerte</a> avant de cliquer.</p>
+<nav class="pied" aria-label="Chapitre précédent ou suivant"><a class="b2" href="#avant">Précédent : Avant de commencer</a><span>Page 2 sur 17</span><a class="b2" href="#installer">Suivant : Installer</a></nav>
+</section>
 
-<section class="band pine safe" id="securite" aria-labelledby="titre-windows">
-<div class="in">
-<div>
-<p class="serie">Avant d’ouvrir le fichier</p>
-<h2 id="titre-windows">Pourquoi Windows m’avertit&nbsp;?</h2>
-<p>L’installateur du mod est récent et <strong>sans signature numérique</strong>. Windows peut manquer d’informations sur son origine. Le titre de la fenêtre permet de distinguer quatre situations.</p>
-<p class="pause"><strong>En cas de blocage, arrête l’installation.</strong> Garde tes protections actives. Une empreinte identique confirme que tu as le fichier publié, sans garantir son innocuité.</p>
+<section class="ch" id="installer" aria-labelledby="t-installer">
+<h2 id="t-installer" tabindex="-1"><i aria-hidden="true">3</i> <span>Installer</span></h2>
+<p class="intro">Il y a quatre étapes, du fichier jusqu’au motel. Coche-les à mesure : ta progression reste dans ce navigateur, ici et sur la page d’accueil.</p>
+<div class="suivi"><output id="compteur" for="p1 p2 p3 p4" aria-live="polite">0 étape sur 4</output><progress id="avance" aria-label="Étapes terminées" max="4" value="0"></progress><button class="lien" type="button" id="effacer" disabled>Tout décocher</button></div>
+<div class="pas"><div>
+<h3><input type="checkbox" id="p1"><label for="p1">1. Ouvre l’installateur</label></h3>
+<div data-m="solo">
+<ol><li>Ferme Schedule I et laisse Steam ouvert.</li><li>Ouvre le fichier téléchargé, une fois vérifié.</li><li>Regarde la ligne « Dossier du jeu ». Elle doit mener à ta bibliothèque Steam.</li></ol>
+<div class="voir"><p><strong>Tu dois voir</strong> « Jeu détecté » en haut à droite et un bouton rouge <strong>Installer</strong>.</p></div>
 </div>
-<div>
-<details open id="smartscreen">
-<summary><b>01</b> «&nbsp;Windows a protégé votre ordinateur&nbsp;»</summary>
-<p>SmartScreen tient compte de la réputation du fichier et de son éditeur. Cette version peut encore être peu connue. Cet avertissement seul ne permet pas de conclure à une infection.</p>
-<p>Ferme l’alerte. Vérifie la <a href="#fichiers">source et l’empreinte du fichier</a>. Si le doute persiste, attends une version vérifiée par ton système.</p>
-<p><a href="https://support.microsoft.com/fr-fr/windows/security/windows-security/app-browser-control-in-the-windows-security-app">Comprendre SmartScreen chez Microsoft</a></p>
-</details>
-<details id="editeur">
-<summary><b>02</b> «&nbsp;Éditeur inconnu&nbsp;»</summary>
-<p>Le contrôle de compte d’utilisateur peut apparaître si le dossier Steam exige des droits supplémentaires. Sans signature, Windows ne peut pas certifier qui a publié ce programme.</p>
-<p>Refuse toute demande inattendue ou dont tu ne peux pas vérifier l’origine. Le composant .NET 6, s’il manque, provient de Microsoft et fait l’objet d’une vérification séparée.</p>
-<p><a href="https://support.microsoft.com/fr-fr/windows/security/user-account-control-settings">Les demandes d’autorisation de Windows</a></p>
-</details>
-<details id="antivirus">
-<summary><b>03</b> Menace détectée ou fichier en quarantaine</summary>
-<p>Si ton antivirus donne un nom de menace, n’ouvre pas le fichier. Laisse-le en quarantaine. Ne crée pas d’exclusion et n’essaie pas l’archive ZIP pour contourner l’alerte.</p>
-<p>Dans <strong>Sécurité Windows → Historique de protection</strong>, relève le nom de la détection, le fichier et la date. Masque les informations personnelles avant de signaler le problème.</p>
-<p><a href="https://support.microsoft.com/fr-fr/windows/security/windows-security/protection-history-in-the-windows-security-app">Consulter l’historique de protection chez Microsoft</a></p>
-</details>
-<details id="smart-app-control">
-<summary><b>04</b> Contrôle intelligent des applications</summary>
-<p>Sous Windows 11, le contrôle intelligent des applications (Smart App Control) peut bloquer cet installateur non signé sans proposer de bouton pour continuer. Si cela arrive, laisse la protection active et arrête l’installation.</p>
-<p><a href="https://support.microsoft.com/fr-fr/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions">Consulter l’aide de Microsoft sur Smart App Control</a></p>
-</details>
-</div></div></section>
+<div data-m="ami">
+<ol><li>Fermez Schedule I sur les deux PC et laissez Steam ouvert.</li><li>Chacun ouvre le fichier de la bêta 2, une fois vérifié.</li><li>Regardez la ligne « Dossier du jeu ». Elle doit mener à votre bibliothèque Steam.</li></ol>
+<div class="voir"><p><strong>Vous devez voir</strong> « Bêta coop 2 » tout en haut. Le bouton rouge dit <strong>Réinstaller ou mettre à jour</strong> si le mod est déjà là, sinon <strong>Installer</strong>.</p></div>
+</div>
+<p>Rien n’est détecté ? Clique sur <strong>Choisir le dossier du jeu</strong>. Le chemin est faux ? Clique sur <strong>Changer de dossier</strong>. Dans les deux cas, choisis <code>Schedule I.exe</code>.</p>
+<details class="plus"><summary>Où est mon jeu ?</summary><div><p>Dans Steam, fais un clic droit sur Schedule I, puis choisis <strong>Gérer</strong> et <strong>Parcourir les fichiers locaux</strong>.</p></div></details>
+</div>
+<div data-m="solo"><figure class="ph"><a href="img/guide-pas1.jpg" aria-label="Agrandir : Vérifie le dossier affiché avant d&#x27;installer."><img src="img/guide-pas1.jpg" width="1000" height="612" alt="La mention Jeu détecté et le dossier de Schedule I au-dessus du bouton Installer." loading="lazy" decoding="async"></a><figcaption>Vérifie le dossier affiché avant d’installer.</figcaption></figure></div>
+<div data-m="ami"><figure class="ph"><a href="img/guide-coop-depart.jpg" aria-label="Agrandir : La bêta 2 sur un PC qui avait déjà le mod."><img src="img/guide-coop-depart.jpg" width="1000" height="612" alt="L&#x27;écran Activer la coop avec le dossier du jeu et le bouton Réinstaller ou mettre à jour." loading="lazy" decoding="async"></a><figcaption>La bêta 2 sur un PC qui avait déjà le mod.</figcaption></figure></div>
+</div>
 
-<section class="band" id="installer"><div class="in">
-<h2>Du fichier au motel · Solo</h2>
-<p style="margin-top:12px">Clique sur une image pour l’agrandir et coche les étapes à mesure. <span id="partage">La liste et la visite en 3D partagent ta progression dans ce navigateur.</span></p>
-<div class="progress"><output id="compteur" for="p1 p2 p3 p4" aria-live="polite">0 sur 4</output><progress id="avance" aria-label="Étapes terminées" max="4" value="0"></progress><button type="button" id="effacer" disabled>Tout décocher</button></div>
-<ol class="steps">
-<li><input type="checkbox" id="p1"><div>
-<h3><label for="p1">Ouvre l’installateur</label></h3>
-<p>Ferme Schedule I et laisse Steam ouvert. <a href="#fichiers">Télécharge le fichier Windows et vérifie-le</a>. Ouvre-le seulement si les contrôles sont concluants.</p>
-<p>Si une alerte apparaît, arrête-toi et <a href="#securite">identifie le message de Windows</a>. Dans l’installateur, vérifie que le dossier correspond à ta bibliothèque Steam.</p>
-<p>Si la détection échoue, clique sur <strong>Choisir le dossier du jeu</strong>. Si le chemin est incorrect, choisis <strong>Changer de dossier</strong>. Sélectionne ensuite <code>Schedule I.exe</code>.</p>
-<details><summary>Où est mon jeu&nbsp;?</summary><p>Dans Steam, fais un clic droit sur Schedule I, puis choisis <strong>Gérer</strong> et <strong>Parcourir les fichiers locaux</strong>.</p></details>
-</div><figure class="pic"><a href="img/guide-091-dossier.png" data-title="Vérifie le dossier affiché." aria-label="Agrandir · Vérifie le dossier affiché."><img width="1248" height="764" src="img/guide-091-dossier.png" alt="La mention Jeu détecté et le dossier de Schedule I au-dessus du bouton Installer." loading="lazy" decoding="async"></a><figcaption><span>Agrandir ↗</span>Vérifie le dossier affiché.</figcaption></figure></li>
-<li><input type="checkbox" id="p2"><div>
-<h3><label for="p2">Clique sur Installer</label></h3>
-<p>Le programme copie tes sauvegardes existantes dans un dossier daté sous <code>Documents\Schedule I - copies de sauvegarde</code>. Si Windows range tes Documents dans OneDrive, elles sont là. Il place ensuite le mod et les composants requis dans le dossier du jeu.</p>
-<p>Si .NET 6 x64 manque, l’installateur le télécharge chez Microsoft. Windows peut demander une autorisation. Attends que le bouton <strong>Lancer Schedule I</strong> apparaisse.</p>
-<details><summary>Vérifier les fichiers installés</summary>
+<div class="pas"><div>
+<h3><input type="checkbox" id="p2"><label for="p2">2. Clique sur Installer</label></h3>
+<p>Le programme copie d’abord tes sauvegardes dans un dossier daté, sous <code>Documents\Schedule I - copies de sauvegarde</code>. Si Windows range tes Documents dans OneDrive, elles sont là. Il place ensuite le mod et ses composants dans le dossier du jeu.</p>
+<p>Si .NET 6 x64 manque, il le télécharge chez Microsoft. Windows peut alors demander une autorisation.</p>
+<div data-m="solo" class="voir"><p><strong>Tu dois voir</strong> une barre qui avance, puis « Tout est prêt » et le bouton <strong>Lancer Schedule I</strong>.</p></div>
+<div data-m="ami" class="voir"><p><strong>Vous devez voir</strong> « Coop prête », la mention « Mod installé » et le bouton <strong>Lancer Schedule I</strong>. La bêta remplace le solo et active la coop toute seule.</p></div>
+<details class="plus"><summary>Vérifier les fichiers installés</summary><div>
 <pre class="tree" tabindex="0" aria-label="Emplacements à vérifier dans le dossier du jeu">Schedule I
 ├ Schedule I.exe
 ├ <b>version.dll</b>
@@ -340,208 +176,771 @@ nav a{font-size:16px}
 ├ <b>Plugins</b>
 │  └ S1APILoader.MelonLoader.dll
 └ <b>UserLibs</b>
-   └ S1Interop.Runtime.dll</pre>
-</details>
-</div><figure class="pic"><a href="img/guide-091-progression.png" data-title="Attends la fin de la copie." aria-label="Agrandir · Attends la fin de la copie."><img width="1248" height="764" src="img/guide-091-progression.png" alt="La barre indique l’avancement de la préparation des fichiers." loading="lazy" decoding="async"></a><figcaption><span>Agrandir ↗</span>Attends la fin de la copie.</figcaption></figure></li>
-<li id="premier-lancement"><input type="checkbox" id="p3"><div>
-<h3><label for="p3">Clique sur Lancer Schedule I</label></h3>
-<p>Reste connecté à Internet et laisse la fenêtre noire de MelonLoader ouverte. Attends le menu principal, quitte normalement le jeu, puis <strong>relance-le une fois depuis Steam</strong>.</p>
-<p class="note">Sur notre PC, la 0.9.1 avec l’installateur R3 a mis 89 secondes à afficher le menu. Cette première préparation peut prendre plus longtemps. Si la mémoire manque, ferme les autres programmes lourds après avoir enregistré ton travail.</p>
-</div><figure class="pic"><a href="img/guide-091-lancer.png" data-title="Le bouton rouge lance le jeu." aria-label="Agrandir · Le bouton rouge lance le jeu."><img width="1248" height="788" src="img/guide-091-lancer.png" alt="L’écran Tout est prêt affiche le bouton Lancer Schedule I." loading="lazy" decoding="async"></a><figcaption><span>Agrandir ↗</span>Le bouton rouge lance le jeu.</figcaption></figure></li>
-<li><input type="checkbox" id="p4"><div>
-<h3><label for="p4">Commence ou reprends ta partie</label></h3>
-<p>Pour une première partie, choisis un emplacement libre et termine l’introduction en ville. Après le texto de CaseOh, approche-toi à pied du perron de la chambre 2 du motel. Le dialogue démarre quand tu arrives près de lui.</p>
-<p>Après une mise à jour, reprends ta sauvegarde du mod. Garde une copie de ta partie d’origine. Les fois suivantes, lance le jeu normalement depuis Steam.</p>
-</div><figure class="pic"><a href="img/guide-motel.jpg" data-title="Premier dialogue avec CaseOh au motel." aria-label="Agrandir · Premier dialogue avec CaseOh au motel."><img src="img/guide-motel.jpg" alt="CaseOh devant la chambre 2 du motel. Il te demande si tu as reçu son texto." width="1920" height="1080" loading="lazy" decoding="async"></a><figcaption><span>Agrandir ↗</span>Premier dialogue avec CaseOh au motel.</figcaption></figure></li>
-</ol></div></section>
+   └ S1Interop.Runtime.dll</pre></div></details>
+</div>
+<div data-m="solo"><figure class="ph"><a href="img/guide-pas2.jpg" aria-label="Agrandir : Attends la fin de la copie."><img src="img/guide-pas2.jpg" width="1000" height="612" alt="L&#x27;écran Installation en cours, avec une barre à 55 %." loading="lazy" decoding="async"></a><figcaption>Attends la fin de la copie.</figcaption></figure></div>
+<div data-m="ami"><figure class="ph"><a href="img/guide-coop-pret.jpg" aria-label="Agrandir : Quand c&#x27;est fini, gardez la même version sur les deux PC."><img src="img/guide-coop-pret.jpg" width="1000" height="631" alt="L&#x27;écran Coop prête avec les commandes Retirer la bêta et Lancer Schedule I." loading="lazy" decoding="async"></a><figcaption>Quand c’est fini, gardez la même version sur les deux PC.</figcaption></figure></div>
+</div>
+<nav class="pied" aria-label="Chapitre précédent ou suivant"><a class="b2" href="#fichiers">Précédent : Télécharger</a><span>Page 3 sur 17</span><a class="b2" href="#premier-lancement">Suivant : Premier lancement</a></nav>
+</section>
 
-<section class="band pine" id="gestion"><div class="in two">
-<div><h2>Mettre à jour</h2>
-<p>Ferme le jeu et ouvre l’installateur de la version voulue. Vérifie le dossier, puis clique sur <strong>Réinstaller ou mettre à jour</strong>. L’installateur R3 refuse de remplacer une version plus récente du mod par une ancienne. Si le mod n’est pas dans ce dossier, le bouton s’appelle <strong>Installer</strong>.</p>
+<section class="ch" id="premier-lancement" aria-labelledby="t-premier-lancement">
+<h2 id="t-premier-lancement" tabindex="-1"><i aria-hidden="true">4</i> <span>Premier lancement</span></h2>
+<div class="pas"><div>
+<h3><input type="checkbox" id="p3"><label for="p3">3. Clique sur Lancer Schedule I</label></h3>
+<p>Le premier démarrage prépare les fichiers du jeu. Il est plus long que les autres, et ça arrive une seule fois.</p>
+<ol><li>Reste connecté à Internet.</li><li>Une fenêtre noire s’ouvre avec des lignes de texte. C’est MelonLoader. Laisse-la ouverte.</li><li>Attends le menu principal.</li><li>Quitte le jeu normalement.</li><li><strong>Relance-le une fois depuis Steam.</strong></li></ol>
+<div class="voir"><p><strong>Tu dois voir</strong> la fenêtre noire, puis le menu habituel de Schedule I. Sur notre PC, la 0.9.1 avec l’installateur R3 a mis 89 secondes à afficher le menu. Ça peut être plus long sur le tien.</p></div>
+<p>Si la mémoire manque, enregistre ton travail et ferme les autres programmes lourds.</p>
+<p>Les fois suivantes, lance le jeu depuis Steam, comme d’habitude.</p>
+<details class="plus"><summary>Comment savoir si le mod est bien là ?</summary><div><p>Dans le dossier du jeu, ouvre <code>MelonLoader\Latest.log</code> et cherche <code>La cinquieme enveloppe</code>. La ligne donne la version : <code>v0.9.1</code> pour le solo, <code>v0.10.0-beta.2</code> pour la bêta coop.</p></div></details>
+</div>
+<div data-m="solo"><figure class="ph"><a href="img/guide-pas3.jpg" aria-label="Agrandir : Le bouton rouge lance le jeu."><img src="img/guide-pas3.jpg" width="1000" height="631" alt="L&#x27;écran Tout est prêt affiche le bouton Lancer Schedule I." loading="lazy" decoding="async"></a><figcaption>Le bouton rouge lance le jeu.</figcaption></figure></div>
+<div data-m="ami"><figure class="ph"><a href="img/guide-coop-lancer.jpg" aria-label="Agrandir : Faites-le sur chaque PC, avant d&#x27;inviter."><img src="img/guide-coop-lancer.jpg" width="900" height="387" alt="Le bas de la fenêtre Coop prête, avec le bouton rouge Lancer Schedule I." loading="lazy" decoding="async"></a><figcaption>Faites-le sur chaque PC, avant d’inviter.</figcaption></figure></div>
+</div>
+<nav class="pied" aria-label="Chapitre précédent ou suivant"><a class="b2" href="#installer">Précédent : Installer</a><span>Page 4 sur 17</span><a class="b2" href="#commencer">Suivant : Commencer l’histoire</a></nav>
+</section>
+
+<section class="ch" id="commencer" aria-labelledby="t-commencer">
+<h2 id="t-commencer" tabindex="-1"><i aria-hidden="true">5</i> <span>Commencer l’histoire</span></h2>
+<div class="pas"><div>
+<h3><input type="checkbox" id="p4"><label for="p4">4. Commence ou reprends ta partie</label></h3>
+<ol><li>Crée une nouvelle partie dans un emplacement libre.</li><li>Termine l’introduction du jeu, « Welcome to Hyland Point ».</li><li>Retourne au motel, au nord-ouest de la ville. À moins de 70 m, <strong>CaseOh t’envoie un texto</strong>.</li><li>Approche-toi de lui à pied. Il attend sur le trottoir, entre les portes 1 et 2.</li></ol>
+<div class="voir"><p><strong>Tu dois voir</strong> la scène démarrer toute seule. <kbd>Retour arrière</kbd> la passe.</p></div>
+<p>Après une mise à jour, reprends simplement ta sauvegarde du mod.</p>
+</div>
+<figure class="ph"><a href="img/guide-scene.jpg" aria-label="Agrandir : La première scène, devant le motel."><img src="img/guide-scene.jpg" width="1080" height="695" alt="CaseOh devant le motel. Il demande : C&#x27;est toi qui as reçu mon texto ? Regarde le coin de cette étiquette." loading="lazy" decoding="async"></a><figcaption>La première scène, devant le motel.</figcaption></figure>
+</div>
+<h3>Rien ne se passe ?</h3>
+<ul>
+<li>L’histoire attend si la police te poursuit ou si ça tire autour. Sème-les, puis reviens.</li>
+<li>Descends de ton véhicule. La scène démarre à pied seulement.</li>
+<li>Vérifie que l’introduction est vraiment finie.</li>
+<li>Dans une vieille partie, la campagne ne démarre pas. <a href="#vieille-partie">Voir la solution</a>.</li>
+</ul>
+<h3>Ensuite</h3>
+<p>Les objectifs s’ajoutent à ton journal de quêtes. L’histoire du jeu continue à côté : vends, monte de rang et reviens voir CaseOh quand tu as ce qu’il demande.</p>
+<div class="note"><p><strong>Sauvegarde à la main avant de quitter.</strong> Les premières missions n’enregistrent pas toutes seules. <a href="#copies">Voir lesquelles</a>.</p></div>
+<nav class="pied" aria-label="Chapitre précédent ou suivant"><a class="b2" href="#premier-lancement">Précédent : Premier lancement</a><span>Page 5 sur 17</span><a class="b2" href="#coop">Suivant : Jouer avec un ami</a></nav>
+</section>
+
+<section class="ch" id="coop" aria-labelledby="t-coop">
+<h2 id="t-coop" tabindex="-1"><i aria-hidden="true">6</i> <span>Jouer avec un ami</span></h2>
+<p class="intro">La bêta coop 2 vous met à deux dans la même campagne. L’hôte ouvre sa partie, l’autre le rejoint par Steam.</p>
+<div class="note" id="limites-coop"><p><strong>Ce qui n’est pas encore prouvé.</strong> Personne n’a joué cette bêta à deux sur Steam. Tous les essais ont été faits sur un seul PC, avec un invité simulé. Il reste à confirmer :</p>
+<ul><li>les invitations Steam et la reconnexion ;</li><li>l’affichage chez l’invité ;</li><li>les achats et le partage des primes entre deux vrais joueurs ;</li><li>l’installation sur un PC sans .NET 6.</li></ul>
+<p>Prenez une partie d’essai et gardez vos parties solo à part.</p></div>
+<h3>Vous retrouver dans la même partie</h3>
+<ol>
+<li>Installez la bêta 2 sur les deux PC. <a href="?mode=ami#fichiers" data-choix="ami">Passe au guide à deux</a> pour voir les étapes.</li>
+<li>Faites chacun le <a href="#premier-lancement">premier lancement</a> : menu, quitter, relancer depuis Steam.</li>
+<li>L’hôte crée une nouvelle partie, ou charge une copie où la campagne du mod est active.</li>
+<li>L’hôte envoie une invitation Steam.</li>
+<li>Attendez le message <strong>« Campagne commune · groupe synchronisé »</strong> avant d’acheter quoi que ce soit.</li>
+<li>Appuyez tous les deux sur <kbd>F6</kbd> et comparez vos objectifs.</li>
+</ol>
+<h3>Ce que fait l’invité</h3>
+<dl class="keys">
+<div><dt><kbd>F6</kbd></dt><dd>Ouvrir et fermer l’objectif du groupe.</dd></div>
+<div><dt><kbd>F7</kbd></dt><dd>Faire l’action proposée à l’écran : lancer une rencontre, reprendre le sac, rejoindre un défi.</dd></div>
+<div><dt><kbd>F9</kbd></dt><dd>Acheter chez Frankie. <kbd>←</kbd> <kbd>→</kbd> changent l’article, un deuxième <kbd>F9</kbd> paie, en espèces seulement.</dd></div>
+</dl>
+<h3>L’argent et la caisse</h3>
+<ul>
+<li>Les primes de mission sont partagées à parts égales. Le prix de la marchandise va à celui qui la vend.</li>
+<li>Celui qui avance les frais d’un contrat est remboursé avant le partage.</li>
+<li>Si le porteur de la caisse 05 tombe, elle reste par terre 90 secondes. L’autre peut la ramasser.</li>
+<li>Même chose à la banque : le sac peut changer de mains.</li>
+</ul>
+<details class="plus"><summary>Comment revenir après une coupure ?</summary><div><p>Si vous êtes encore en ville tous les deux, attendez 20 secondes, puis comparez vos objectifs avec <kbd>F6</kbd>. Avant de refaire un achat, vérifiez vos soldes et vos inventaires.</p><p>Si l’invité a quitté le salon, l’hôte garde la partie ouverte. L’invité peut essayer <strong>Rejoindre la partie</strong> dans la liste d’amis Steam. Au besoin, l’hôte renvoie une invitation.</p></div></details>
+<details class="plus" id="nouveautes-coop"><summary>Quoi de neuf dans la bêta 2 ?</summary><div>
+<ul>
+<li>CaseOh, Frankie et Sacha ont des occupations, et 168 répliques d’ambiance réparties entre leurs sept activités.</li>
+<li>Gaston passe au casino certains soirs. L’heure de sa visite varie. Écoutez les habitués et cherchez sa table de blackjack.</li>
+<li>Chez Sacha, six voitures ont deux places. La tondeuse en a une. Le Bastion en a quatre. Videz le coffre d’un véhicule acheté avant de le revendre.</li>
+<li>L’escouade SWAT arrive en fourgon. En ville, un guetteur des gangs peut suivre votre voiture à distance. Repérez-le pour qu’il fasse demi-tour.</li>
+<li>Chez l’hôte, F8 indique aussi l’activité des revendeurs et les trajets à vérifier. Page préc. et Page suiv. parcourent l’équipe.</li>
+<li>À la Clé d’or, F9 montre le détail des frais de carburant et de stationnement avant le paiement.</li>
+</ul>
+<p>Limite connue : près de la banque, le fourgon du SWAT peut se garer après quelques mètres. L’escouade continue alors à pied.</p></div></details>
+<details class="plus" id="retour-solo"><summary>Comment revenir au solo ?</summary><div><p>Sur chaque PC, fermez Schedule I et rouvrez l’installateur coop. Cliquez sur <strong>Retirer la bêta</strong>. Réinstallez ensuite le <a href="?mode=solo#fichiers" data-choix="solo">solo 0.9.1</a> et reprenez la partie solo d’avant l’essai. Gardez votre partie coop à part.</p></div></details>
+<nav class="pied" aria-label="Chapitre précédent ou suivant"><a class="b2" href="#commencer">Précédent : Commencer l’histoire</a><span>Page 6 sur 17</span><a class="b2" href="#jeu">Suivant : Les missions</a></nav>
+</section>
+<section class="ch" id="jeu" aria-labelledby="t-jeu">
+<h2 id="t-jeu" tabindex="-1"><i aria-hidden="true">7</i> <span>Les missions</span></h2>
+<p class="intro">Ouvre la fiche de la mission où tu es rendu. Les réponses et les fins restent cachées tant que tu ne cliques pas sur « Révéler ».</p>
+<div class="note"><p><strong>Avant de quitter le jeu, sauvegarde à la main.</strong> De la mission 01 à la mission 10, seule la fin du casse enregistre toute seule.</p></div>
+
+<h3 id="plan">Le plan de l’enquête</h3>
+<div class="plan"><div><svg viewBox="0 0 320 256" role="img" aria-label="Plan à l’échelle des dix lieux du mod"><g stroke="#14231b" stroke-opacity=".09" stroke-width=".7"><path d="M20 0V256"/><path d="M70 0V256"/><path d="M120 0V256"/><path d="M170 0V256"/><path d="M220 0V256"/><path d="M270 0V256"/><path d="M0 18H320"/><path d="M0 68H320"/><path d="M0 118H320"/><path d="M0 168H320"/><path d="M0 218H320"/></g><g fill="none" stroke="#2f6a4c" stroke-width="1"><path d="M8 104q4-3 8 0t8 0M12 172q4-3 8 0t8 0M60 176q4-3 8 0t8 0M46 88q4-3 8 0t8 0" stroke-opacity=".6"/></g><rect x="9" y="115" width="72" height="46" fill="#cfe0c8" stroke="#2f6a4c"/><path d="M81 136L106 143" stroke="#2f6a4c" stroke-width="3" stroke-dasharray="1.500 1.500"/><path d="M127 34 L135 203 L191 123 L271 53 L45 138 L187 232 L207 23" fill="none" stroke="#2f6a4c" stroke-width="1.300" stroke-dasharray="4 3" stroke-linejoin="round"/><a class="p" href="#mission-01" aria-label="1, Motel"><circle cx="127" cy="34" r="7.500" fill="#2f6a4c"/><text x="127" y="37">1</text></a><text class="nom" x="127" y="23" text-anchor="middle">Motel</text><a class="p" href="#mission-04" aria-label="2, Quais"><circle cx="135" cy="203" r="7.500" fill="#2f6a4c"/><text x="135" y="206">2</text></a><text class="nom" x="124" y="205" text-anchor="end">Quais</text><a class="p" href="#mission-06" aria-label="3, Marco"><circle cx="191" cy="123" r="7.500" fill="#2f6a4c"/><text x="191" y="126">3</text></a><text class="nom" x="180" y="125" text-anchor="end">Marco</text><a class="p" href="#mission-casse" aria-label="4, Banque"><circle cx="271" cy="53" r="7.500" fill="#2f6a4c"/><text x="271" y="56">4</text></a><text class="nom" x="282" y="55" text-anchor="start">Banque</text><a class="p" href="#mission-08" aria-label="5, Barge"><circle cx="45" cy="138" r="7.500" fill="#2f6a4c"/><text x="45" y="141">5</text></a><text class="nom" x="45" y="156" text-anchor="middle">Barge</text><a class="p" href="#vehicules" aria-label="6, Clé d’or"><circle cx="187" cy="232" r="7.500" fill="#2f6a4c"/><text x="187" y="235">6</text></a><text class="nom" x="187" y="249" text-anchor="middle">Clé d’or</text><a class="p" href="#larmes" aria-label="7, Casino"><circle cx="207" cy="23" r="7.500" fill="#2f6a4c"/><text x="207" y="26">7</text></a><text class="nom" x="218" y="25" text-anchor="start">Casino</text><a class="p" href="#defi-2" aria-label="8, Champ de tir"><circle cx="248" cy="219" r="7.500" fill="#14231b"/><text x="248" y="222">8</text></a><text class="nom" x="248" y="236" text-anchor="middle">Champ de tir</text><a class="p" href="#defi-4" aria-label="9, Entrepôt"><circle cx="228" cy="125" r="7.500" fill="#14231b"/><text x="228" y="128">9</text></a><text class="nom" x="239" y="127" text-anchor="start">Entrepôt</text><a class="p" href="#b2" aria-label="10, Manoir"><circle cx="283" cy="168" r="7.500" fill="#14231b"/><text x="283" y="171">10</text></a><text class="nom" x="294" y="170" text-anchor="start">Manoir</text><g stroke="#14231b" stroke-width="1.200" fill="none"><path d="M22 46V20M17 26l5-7 5 7M14 240h50M14 237v6M64 237v6"/></g><text x="22" y="56" text-anchor="middle">N</text><text x="39" y="235" text-anchor="middle">50 m</text></svg><p class=meta>Croquis à l’échelle, sans les rues. Le trait suit l’ordre de l’histoire. Touche un numéro pour ouvrir la bonne fiche.</p></div>
+<ol>
+<li><b>1</b><span><a href="#mission-01"><strong>Le motel</strong></a>, au nord-ouest. CaseOh, et la plaque d’égout derrière.</span></li>
+<li><b>2</b><span><a href="#mission-04"><strong>Les quais</strong></a>, au sud-ouest, derrière les conteneurs rouges et bleus.</span></li>
+<li><b>3</b><span><a href="#mission-06"><strong>Le garage de Marco</strong></a>, au centre.</span></li>
+<li><b>4</b><span><a href="#mission-casse"><strong>La Banque Meridian</strong></a>, au centre-ville.</span></li>
+<li><b>5</b><span><a href="#mission-08"><strong>La barge de Frankie</strong></a>, sur l’eau à l’ouest. On y va par la passerelle des quais.</span></li>
+<li><b>6</b><span><a href="#vehicules"><strong>Clé d’or</strong></a>, au sud. Sacha, ses autos et la borne EXPRESS.</span></li>
+<li><b>7</b><span><a href="#larmes"><strong>Le casino</strong></a>, au nord. Gaston.</span></li>
+<li><b>8</b><span><a href="#defi-2"><strong>Le champ de tir</strong></a>, au sud.</span></li>
+<li><b>9</b><span><a href="#defi-4"><strong>L’entrepôt</strong></a>, à l’est de chez Marco.</span></li>
+<li><b>10</b><span><a href="#b2"><strong>Le manoir</strong></a>, au sud-est.</span></li>
+</ol></div>
+
+<h3>Prépare-toi d’avance</h3>
+<p>Quelques missions demandent un produit que ton rang ne permet pas encore de faire. Voici quoi débloquer.</p>
+<div class="tab"><table><thead><tr><th scope="col">Avant</th><th scope="col">Débloque</th><th scope="col">Au rang</th><th scope="col">Où l’acheter</th></tr></thead><tbody>
+<tr><td>Mission 01</td><td>De l’engrais, pour la qualité Premium</td><td>Street Rat IV</td><td></td></tr>
+<tr><td>Mission 03</td><td>La Mixing Station</td><td>Hoodlum</td><td>À la quincaillerie</td></tr>
+<tr><td>Mission 03</td><td>La Mega Bean</td><td>Peddler 3</td><td>Au Gas-Mart</td></tr>
+<tr><td>Mission 05</td><td>Le Drying Rack, pour la qualité Heavenly</td><td>Hustler 3</td><td>Chez Oscar, à l’entrepôt, le soir</td></tr>
+</tbody></table></div>
+
+<h3 class="groupe">CaseOh, au motel</h3>
+<details class="fiche" id="mission-01"><summary><span class="no">01</span><h3>La chambre 17</h3><span class="ou">Le motel</span></summary><div>
+<div class="cote"><div>
+<dl class="faits"><dt>Où aller</dt><dd>Au motel. CaseOh est sur le trottoir, entre les portes 1 et 2.</dd>
+<dt>Apporte</dt><dd>2 unités emballées du même produit, de qualité Premium ou mieux.</dd>
+<dt>Récompense</dt><dd>Le prix de ta marchandise. Pas de prime.</dd></dl>
+<ol><li>Monte la qualité avec de l’engrais.</li><li>Emballe exactement 2 unités.</li><li>Parle à CaseOh et choisis « Tiens. (2 unités…) ».</li></ol>
+<p><strong>Le piège :</strong> il refuse le vrac, les emballages qui ne tombent pas juste et une case verrouillée de ton inventaire.</p>
+</div><figure class="ph"><a href="img/guide-caseoh.jpg" aria-label="Agrandir : CaseOh, à son poste."><img src="img/guide-caseoh.jpg" width="800" height="672" alt="CaseOh sur le trottoir du motel, devant la porte 2." loading="lazy" decoding="async"></a><figcaption>CaseOh, à son poste.</figcaption></figure></div>
+</div></details>
+<details class="fiche" id="mission-02"><summary><span class="no">02</span><h3>La même affaire</h3><span class="ou">Le motel</span></summary><div>
+<dl class="faits"><dt>Où aller</dt><dd>Au motel, deux jours différents.</dd>
+<dt>Apporte</dt><dd>3 unités emballées, Premium ou mieux. Puis 3 autres, un autre jour.</dd>
+<dt>Récompense</dt><dd>500 $ à la deuxième livraison, en plus du prix.</dd></dl>
+<p><strong>Le piège :</strong> la deuxième livraison doit être <strong>exactement le même produit</strong> que la première. Mets-en 3 unités de côté avant de vendre le reste. Deux livraisons le même jour, ça ne marche pas.</p>
+</div></details>
+<details class="fiche" id="mission-03"><summary><span class="no">03</span><h3>Le coin bleu</h3><span class="ou">Le motel</span></summary><div>
+<dl class="faits"><dt>Où aller</dt><dd>À ta Mixing Station, puis au motel.</dd>
+<dt>Apporte</dt><dd>1 Carbone bleu emballé.</dd>
+<dt>Récompense</dt><dd>1 000 $. Tu gardes le Carbone bleu.</dd></dl>
+<ol><li>Prends une weed de base : OG Kush, Sour Diesel, Green Crack ou Granddaddy Purple.</li><li>Mélange-la avec un <strong>Cuke</strong>.</li><li>Mélange le résultat avec une <strong>Mega Bean</strong>.</li><li>Emballe une unité et choisis « Regarde mon emballage ».</li></ol>
+<p><strong>Le piège :</strong> ce n’est pas une vente. Pars d’une weed de base, pas d’un mélange, et respecte l’ordre.</p>
+</div></details>
+<details class="fiche" id="mission-04"><summary><span class="no">04</span><h3>Retour à l’envoyeur</h3><span class="ou">Les quais</span></summary><div>
+<div class="cote"><div>
+<dl class="faits"><dt>Où aller</dt><dd>Aux quais, au sud-ouest, derrière les conteneurs rouges et bleus, au bord de l’eau.</dd>
+<dt>Apporte</dt><dd>Rien d’obligatoire. Une arme aide, un véhicule aussi.</dd>
+<dt>Récompense</dt><dd>2 000 $.</dd></dl>
+<ol><li>Prends la caisse 05. Jusqu’à trois gardes rôdent autour.</li><li>Ramène-la au motel, dans tes bras ou dans le coffre d’un véhicule.</li><li>À 40 m du motel, les gardes attaquent encore une fois. Débarrasse-t’en.</li><li>Remets la caisse à CaseOh.</li></ol>
+<p><strong>Le piège :</strong> CaseOh refuse la caisse tant qu’un ennemi est debout près de lui. Si tu tombes en chemin, elle retourne aux quais. À pied, elle te ralentit un peu.</p>
+</div><figure class="ph"><a href="img/guide-caisse.jpg" aria-label="Agrandir : La caisse 05, au bord de l&#x27;eau."><img src="img/guide-caisse.jpg" width="800" height="533" alt="La caisse 05, au pied d&#x27;un mur de briques près des conteneurs." loading="lazy" decoding="async"></a><figcaption>La caisse 05, au bord de l’eau.</figcaption></figure></div>
+</div></details>
+<details class="fiche" id="mission-05"><summary><span class="no">05</span><h3>Pas de deuxième chance</h3><span class="ou">Le motel</span></summary><div>
+<div class="cote"><div>
+<dl class="faits"><dt>Où aller</dt><dd>Au motel.</dd>
+<dt>Apporte</dt><dd>5 unités Heavenly emballées du même produit.</dd>
+<dt>Récompense</dt><dd>3 000 $, en plus du prix.</dd></dl>
+<ol><li>Fais sécher ta récolte sur un Drying Rack pour atteindre Heavenly.</li><li>Emballe exactement 5 unités.</li><li>Livre-les à CaseOh.</li></ol>
+<p><strong>Le piège :</strong> une glacière t’attend au bout du stationnement avec une meilleure offre. Lis le papier avant de confirmer.</p>
+<details class="rev"><summary><span class="b2"><span class="o">Révéler ce que coûte la glacière</span><span class="f">Cacher ce que coûte la glacière</span></span></summary><div><p>La glacière paie le double de ton lot, tout de suite. Mais tu perds la prime de 3 000 $, et CaseOh veut quand même 5 autres unités Heavenly pour continuer.</p></div></details>
+</div><figure class="ph"><a href="img/guide-glaciere.jpg" aria-label="Agrandir : La glacière, au bout du stationnement."><img src="img/guide-glaciere.jpg" width="800" height="533" alt="Une glacière rouge posée sur le trottoir du motel, un papier jaune sur le couvercle." loading="lazy" decoding="async"></a><figcaption>La glacière, au bout du stationnement.</figcaption></figure></div>
+</div></details>
+<details class="fiche" id="mission-06"><summary><span class="no">06</span><h3>Le sept cassé</h3><span class="ou">Garage de Marco et motel</span></summary><div>
+<div class="cote"><div>
+<dl class="faits"><dt>Où aller</dt><dd>Derrière le garage de Marco, près de la benne. Puis sur le trottoir du motel.</dd>
+<dt>Apporte</dt><dd>Les deux bouts du bordereau.</dd>
+<dt>Récompense</dt><dd>Pas de prime. La suite s’ouvre.</dd></dl>
+<ol><li>Ramasse les deux morceaux de papier, dans l’ordre que tu veux.</li><li>Dis à CaseOh « J’ai les deux bouts ».</li><li>Compare les trois reçus au bordereau et choisis le vrai.</li></ol>
+<p><strong>Le piège :</strong> les trois reçus portent le même numéro. Un des faux a aussi un défaut d’impression, mais ce n’est pas le bon.</p>
+<details class="rev"><summary><span class="b2"><span class="o">Révéler comment reconnaître le vrai</span><span class="f">Cacher comment reconnaître le vrai</span></span></summary><div><p>Regarde les <strong>7</strong>. Sur le vrai reçu, il leur manque un bout de la barre, comme sur le bordereau. Le faux avec un défaut a un problème sur le <strong>3</strong>. La lettre du bon reçu change d’une partie à l’autre.</p></div></details>
+</div><figure class="ph"><a href="img/guide-bordereau.jpg" aria-label="Agrandir : Un des deux bouts, au motel."><img src="img/guide-bordereau.jpg" width="800" height="516" alt="Un bout de papier jaune sur le trottoir, au pied de l&#x27;escalier du motel." loading="lazy" decoding="async"></a><figcaption>Un des deux bouts, au motel.</figcaption></figure></div>
+</div></details>
+<details class="fiche" id="mission-casse"><summary><span class="no">$</span><h3>Le casse</h3><span class="ou">Banque Meridian</span></summary><div>
+<div class="cote"><div>
+<dl class="faits"><dt>Où aller</dt><dd>À la Banque Meridian, au centre-ville. La porte de service donne sur la ruelle, à côté des avocats.</dd>
+<dt>Quand</dt><dd>La banque est ouverte de 8 h à 18 h. Le soir, il reste deux gardiens.</dd>
+<dt>Récompense</dt><dd>20 000 $, une seule fois.</dd></dl>
+<ol><li>Repère l’entrée et la porte de service, dans l’ordre que tu veux.</li><li>Reviens et entre. La porte de service se force en quatre secondes, mais ça s’entend.</li><li>Le coffre est au bout du comptoir, à gauche. Appuie une fois pour regarder, une deuxième fois pour lancer la perceuse. <strong>L’alarme part à ce moment-là.</strong></li><li>Reste collé à la perceuse pendant une minute, en trois étapes. Quand la mèche fume, change-la.</li><li>Prends le sac et sors.</li><li>Sème la police, <strong>puis</strong> rapporte le sac à CaseOh.</li></ol>
+<p><strong>Les pièges :</strong> si tu quittes la banque plus de 15 secondes pendant le perçage, c’est raté. Ne sauvegarde pas et ne quitte pas avec le sac sur le dos : ça compte comme un échec. Un échec donne 0 $ et ferme la banque pendant 7 jours de jeu.</p>
+</div><div class="pile"><figure class="ph"><a href="img/guide-banque.jpg" aria-label="Agrandir : Le coffre, derrière le comptoir."><img src="img/guide-banque.jpg" width="900" height="598" alt="Le hall de la Banque Meridian : le comptoir, les guichets et la porte ronde du coffre au fond." loading="lazy" decoding="async"></a><figcaption>Le coffre, derrière le comptoir.</figcaption></figure></div></div>
+<figure class="ph large"><a href="img/guide-perceuse.jpg" aria-label="Agrandir : Le bandeau dit à quelle étape tu es."><img src="img/guide-perceuse.jpg" width="900" height="600" alt="La perceuse posée devant le coffre. Le bandeau indique : étape 2 de 3, le mécanisme." loading="lazy" decoding="async"></a><figcaption>Le bandeau dit à quelle étape tu es.</figcaption></figure>
+</div></details>
+
+<h3 class="groupe">Frankie, sur sa barge</h3>
+<details class="fiche" id="mission-porte"><summary><span class="no">?</span><h3>La porte de Frankie</h3><span class="ou">Derrière le motel</span></summary><div>
+<dl class="faits"><dt>Où aller</dt><dd>Derrière le motel, jusqu’à la plaque d’égout.</dd><dt>Apporte</dt><dd>Rien. Viens à pied.</dd></dl>
+<p>La scène démarre quand tu approches. Ensuite, rendez-vous aux quais.</p>
+<p><strong>Le piège :</strong> ne reste pas debout sur la plaque. Elle s’ouvre.</p>
+</div></details>
+<details class="fiche" id="mission-07"><summary><span class="no">07</span><h3>Le rat a les clés</h3><span class="ou">Les quais</span></summary><div>
+<dl class="faits"><dt>Où aller</dt><dd>Aux quais. Suis le rat dans trois cours.</dd><dt>Apporte</dt><dd>Rien.</dd><dt>Récompense</dt><dd>5 000 $.</dd></dl>
+<ol><li>Approche-toi du rat. Il part devant et s’arrête dans chaque cour.</li><li>À la troisième, prends la mallette.</li><li>Traverse la passerelle au bout du quai et remets la mallette à Frankie, sur la barge.</li></ol>
+<p><strong>Le piège :</strong> laisse-lui de l’avance, mais reste à quelques mètres. Si tu quittes la partie, il repart de la dernière cour atteinte.</p>
+</div></details>
+<details class="fiche" id="mission-08"><summary><span class="no">08</span><h3>Service après-vente</h3><span class="ou">La barge</span></summary><div>
+<div class="cote"><div>
+<dl class="faits"><dt>Où aller</dt><dd>Au magasin de Frankie, sur la barge.</dd><dt>Apporte</dt><dd>Une bonne arme. Le magasin ouvre à cette mission.</dd><dt>Récompense</dt><dd>12 000 $.</dd></dl>
+<ol><li>Achète ce qu’il te faut, puis dis « J’suis prêt. Qu’ils viennent. »</li><li>Les Éclusiers arrivent par la passerelle, en deux vagues.</li><li>Gagne d’une de ces deux façons : <strong>tiens 90 secondes</strong>, ou <strong>porte les deux caisses</strong> au point de repli, dans le hangar.</li></ol>
+<p><strong>Le piège :</strong> s’ils gardent les mains sur une caisse trop longtemps, c’est perdu. Tu peux recommencer. Et pour gagner par le repli, pas besoin que les ennemis soient par terre.</p>
+</div><figure class="ph"><a href="img/guide-frankie.jpg" aria-label="Agrandir : Frankie, et son magasin au fond."><img src="img/guide-frankie.jpg" width="900" height="600" alt="Frankie sur la barge, son magasin Service après-vente derrière lui." loading="lazy" decoding="async"></a><figcaption>Frankie, et son magasin au fond.</figcaption></figure></div>
+</div></details>
+<details class="fiche" id="mission-09"><summary><span class="no">09</span><h3>Ferraille neuve</h3><span class="ou">La barge</span></summary><div>
+<dl class="faits"><dt>Où aller</dt><dd>À l’encan, au bout de la barge.</dd><dt>Apporte</dt><dd>Tes yeux. Les trois fiches se lisent gratuitement.</dd><dt>Récompense</dt><dd>25 000 $.</dd></dl>
+<ol><li>Lis les trois fiches au complet et compare le poids, la remorque et les témoins.</li><li>Choisis un lot. Il faut appuyer deux fois pour confirmer.</li><li>Monte à bord et touche les trois cibles sur l’eau, sans sortir du terrain.</li></ol>
+<p><strong>Le piège :</strong> plus d’obus ? Sors du terrain. L’engin revient à sa place avec le plein, sans frais.</p>
+<details class="rev"><summary><span class="b2"><span class="o">Révéler le bon lot</span><span class="f">Cacher le bon lot</span></span></summary><div><p>Un seul lot cache un vrai char : <strong>46 tonnes</strong>, une remorque surbaissée à neuf essieux et aucun témoin. La presse d’imprimerie est lourde aussi, mais elle voyage sur une remorque ordinaire, devant témoins. La vraie ferraille pèse 4 tonnes. La lettre change d’une partie à l’autre. Se tromper ne coûte rien.</p></div></details>
+</div></details>
+<details class="fiche" id="mission-10"><summary><span class="no">10</span><h3>Vol de nuit</h3><span class="ou">La barge et le large</span></summary><div>
+<dl class="faits"><dt>Où aller</dt><dd>Au magasin, au hangar, puis dans les airs.</dd><dt>Apporte</dt><dd>Rien. L’hélicoptère est prêté.</dd><dt>Récompense</dt><dd>40 000 $.</dd></dl>
+<ol><li>Demande le registre à Frankie.</li><li>Range-le dans l’armoire du hangar.</li><li>Monte dans le Frelon, sur l’aire marquée d’un H. Passe dans les six balises, dans l’ordre.</li><li>Pose-toi sur le radeau, près de Frankie.</li><li>Reviens te poser au hangar avec lui.</li></ol>
+<p><kbd>Espace</kbd> monte et <kbd>Ctrl gauche</kbd> descend. Si tu lâches tout, l’appareil reste en l’air.</p>
+<p><strong>Le piège :</strong> laisse le rotor prendre sa vitesse pendant trois ou quatre secondes avant de monter. Si le Frelon tombe à l’eau, il revient au hangar sans frais.</p>
+</div></details>
+
+<h3 class="groupe">Sacha, chez Clé d’or</h3>
+<details class="fiche" id="mission-cle"><summary><span class="no">?</span><h3>La troisième clé</h3><span class="ou">Clé d’or</span></summary><div>
+<div class="cote"><div><dl class="faits"><dt>Où aller</dt><dd>Chez Clé d’or, au sud de la ville.</dd><dt>Apporte</dt><dd>La clé rouge.</dd></dl><p>Parle à Sacha au comptoir et choisis « J’ai ta troisième clé ».</p></div><figure class="ph"><a href="img/guide-sacha.jpg" aria-label="Agrandir : Sacha, au comptoir de Clé d&#x27;or."><img src="img/guide-sacha.jpg" width="900" height="600" alt="Sacha en complet pâle devant le comptoir de Clé d&#x27;or, avec Frankie et le rat." loading="lazy" decoding="async"></a><figcaption>Sacha, au comptoir de Clé d’or.</figcaption></figure></div>
+</div></details>
+<details class="fiche" id="mission-11"><summary><span class="no">11</span><h3>Une clé de trop</h3><span class="ou">Clé d’or et la ville</span></summary><div>
+<div class="cote"><div><dl class="faits"><dt>Où aller</dt><dd>Au stationnement de Clé d’or, puis trois balises en ville.</dd><dt>Apporte</dt><dd>Rien. L’auto est prêtée.</dd><dt>Récompense</dt><dd>Pas de prime.</dd></dl>
+<ol><li>Prends la M3 bleue de prêt, dehors à droite.</li><li>Passe les trois balises dans l’ordre : est, nord, centre.</li><li>Stationne-toi, descends, et ouvre la valise à l’arrière.</li></ol>
+<p><strong>Le piège :</strong> la valise s’ouvre à pied, derrière l’auto. Perdu l’auto ? Demande à Sacha de rappeler le prêt.</p></div><figure class="ph"><a href="img/guide-m3.jpg" aria-label="Agrandir : La M3 de prêt."><img src="img/guide-m3.jpg" width="900" height="600" alt="La M3 bleue de prêt dans le stationnement de Clé d&#x27;or." loading="lazy" decoding="async"></a><figcaption>La M3 de prêt.</figcaption></figure></div>
+</div></details>
+<details class="fiche" id="mission-12"><summary><span class="no">12</span><h3>Le reflet</h3><span class="ou">Le motel</span></summary><div>
+<div class="cote"><div><dl class="faits"><dt>Où aller</dt><dd>Au motel, avec la M3.</dd><dt>Récompense</dt><dd>Pas de prime. Sacha ouvre ses ventes et ses contrats.</dd></dl>
+<ol><li>Stationne la M3 dans le grand cercle.</li><li>Descends et place-toi à pied dans le petit cercle.</li><li>Vise la vitre de l’auto et garde <kbd>E</kbd> enfoncé.</li></ol>
+<p><strong>Le piège :</strong> il y a deux cercles. Le grand est pour l’auto, le petit est pour toi.</p></div><figure class="ph"><a href="img/guide-reflet.jpg" aria-label="Agrandir : Cadre la vitre et tiens E."><img src="img/guide-reflet.jpg" width="900" height="586" alt="La vitre de la M3 vue depuis le petit cercle. L&#x27;écran dit : garde E enfoncé pour fixer le reflet." loading="lazy" decoding="async"></a><figcaption>Cadre la vitre et tiens E.</figcaption></figure></div>
+</div></details>
+<details class="fiche" id="mission-13"><summary><span class="no">13</span><h3>Source 05</h3><span class="ou">Clé d’or</span></summary><div>
+<div class="cote"><div><dl class="faits"><dt>Où aller</dt><dd>Chez Clé d’or.</dd><dt>Récompense</dt><dd>Une des fins, et la suite.</dd></dl>
+<ol><li>Demande à Sacha d’ouvrir le double fond du registre et écoute les trois.</li><li>Si tu veux toutes les options, cherche les trois preuves avant de choisir.</li><li>Donne ta décision à Sacha.</li></ol>
+<p><strong>Le piège :</strong> le choix est définitif. Fais une sauvegarde à part juste avant.</p></div><figure class="ph"><a href="img/guide-trio.jpg" aria-label="Agrandir : Les trois, enfin dans la même pièce."><img src="img/guide-trio.jpg" width="900" height="582" alt="CaseOh, Sacha et Frankie réunis au comptoir de Clé d&#x27;or." loading="lazy" decoding="async"></a><figcaption>Les trois, enfin dans la même pièce.</figcaption></figure></div>
+<details class="rev"><summary><span class="b2"><span class="o">Révéler où sont les trois preuves</span><span class="f">Cacher où sont les trois preuves</span></span></summary><div><ul><li><strong>Le ticket</strong>, au motel. Il est là dès que tu connais la banque.</li><li><strong>La facture</strong>, sur la barge. Elle est là dès la mission 08.</li><li><strong>La photo complète</strong>, au petit cercle du motel, pendant la mission 13.</li></ul></div></details>
+<details class="rev"><summary><span class="b2"><span class="o">Révéler les trois fins</span><span class="f">Cacher les trois fins</span></span></summary><div><dl class="faits"><dt>A, tout révéler</dt><dd>Le registre devient public. CaseOh quitte le motel. La pression des gangs baisse de 15 partout.</dd><dt>B, prendre la place</dt><dd>Tes contrats paient 15 % de plus. La pression des gangs monte de 20 partout.</dd><dt>C, briser l’entente</dt><dd>Il faut les trois preuves. Tes réparations coûtent 20 % de moins, et le rat déménage chez Clé d’or.</dd></dl><p>Les trois fins mènent aux Sept Larmes.</p></div></details>
+</div></details>
+<h3>Et après ?</h3>
+<p>Sacha t’envoie un texto. La suite se passe <a href="#larmes">au casino</a>. Tu peux aussi prendre ses <a href="#contrats">contrats</a> pour ramasser de l’argent.</p>
+<nav class="pied" aria-label="Chapitre précédent ou suivant"><a class="b2" href="#coop">Précédent : Jouer avec un ami</a><span>Page 7 sur 17</span><a class="b2" href="#larmes">Suivant : Les Sept Larmes et le casino</a></nav>
+</section>
+<section class="ch" id="larmes" aria-labelledby="t-larmes">
+<h2 id="t-larmes" tabindex="-1"><i aria-hidden="true">8</i> <span>Les Sept Larmes et le casino</span></h2>
+<p class="intro">La deuxième campagne s’ouvre après ton choix final chez Sacha, peu importe la fin. Elle commence à la table de blackjack du casino, avec Gaston.</p>
+<h3>Trouver Gaston</h3>
+<div class="cote"><div>
+<p>Le casino est au nord de la ville. Cherche un vieux soldat avec un béret, à la table de blackjack.</p>
+<p><span class="v">Solo 0.9.1</span> Gaston est toujours à sa table.</p>
+<p><span class="v">Bêta coop 2</span> Gaston a ses soirs :</p>
+<ul><li>le casino est ouvert de 16 h à 5 h ;</li><li>il arrive à une heure qui change, entre la fin de l’après-midi et minuit, et reste de 3 à 5 heures ;</li><li>il saute environ un soir sur trois, mais jamais deux de suite ;</li><li>quand il ne vient pas, un mot plié t’attend sur sa chaise ;</li><li>entre deux défis, il est parfois sur le trottoir, près du motel.</li></ul>
+<p>Pendant le premier défi, il vient tous les soirs.</p>
+</div><figure class="ph"><a href="img/guide-gaston.jpg" aria-label="Agrandir : Gaston, à la table de blackjack."><img src="img/guide-gaston.jpg" width="900" height="548" alt="Gaston, béret sur la tête, assis à la table de blackjack du casino." loading="lazy" decoding="async"></a><figcaption>Gaston, à la table de blackjack.</figcaption></figure></div>
+<h3>Les cinq défis</h3>
+<p>Ils se jouent dans l’ordre. Chacun rapporte <strong>250 000 $</strong> quand tu reviens voir Gaston. <kbd>F6</kbd> ouvre le journal, <kbd>F4</kbd> tourne ses pages et <kbd>F7</kbd> recommence une épreuve.</p>
+<details class="fiche" id="defi-1"><summary><span class="no">1</span><h3>L’As</h3><span class="ou">Le casino</span></summary><div>
+<p>Gagne <strong>trois mains de blackjack d’affilée</strong> contre Gaston. Chaque main coûte 50 000 $ en liquide. <kbd>E</kbd> tire une carte, <kbd>R</kbd> reste.</p>
+<p>Une égalité rend la mise et garde ta série. Une défaite la remet à zéro. Si la main est interrompue, tu es remboursé.</p>
+<p><strong>Le piège :</strong> apporte assez de liquide pour perdre une ou deux fois. L’argent du compte ne sert pas à cette table.</p>
+</div></details>
+<details class="fiche" id="defi-2"><summary><span class="no">2</span><h3>L’Aiguille</h3><span class="ou">Le champ de tir</span></summary><div>
+<div class="cote"><div>
+<p>Touche <strong>15 cibles en 90 secondes</strong>, dont 5 mobiles, avec 8 tirs à la tête et 70 % de précision. Garde <kbd>T</kbd> enfoncé pour utiliser le fusil de prêt.</p>
+<p><strong>Le piège :</strong> arroser fait tomber ta précision. Prends le temps de viser la tête : elle compte pour deux conditions à la fois.</p>
+</div><figure class="ph"><a href="img/guide-tir.jpg" aria-label="Agrandir : Le bandeau compte tout pour toi."><img src="img/guide-tir.jpg" width="900" height="518" alt="Le stand de tir. Le bandeau compte les secondes, les cibles, les mobiles et les têtes." loading="lazy" decoding="async"></a><figcaption>Le bandeau compte tout pour toi.</figcaption></figure></div>
+</div></details>
+<details class="fiche" id="defi-3"><summary><span class="no">3</span><h3>Pédale</h3><span class="ou">Clé d’or</span></summary><div>
+<p>Vole le coupé stationné chez Clé d’or et livre-le <strong>en 240 secondes</strong>, avec au moins <strong>70 % de carrosserie</strong>. Une voiture des Chromes te suit.</p>
+<p><strong>Le piège :</strong> enlève tes propres autos de la place avant de commencer. Et conduis proprement : chaque mur coûte plus cher qu’un détour.</p>
+</div></details>
+<details class="fiche" id="defi-4"><summary><span class="no">4</span><h3>Courant d’air</h3><span class="ou">L’entrepôt</span></summary><div>
+<div class="cote"><div>
+<p>Traverse l’entrepôt et prends les plans au fond, avec <kbd>E</kbd>. Il y a <strong>12 gardes et 3 caméras</strong>. Reste hors des cônes de vision, dessinés au sol.</p>
+<p><strong>Le piège :</strong> aucun coup de feu, sauf avec une arme silencieuse. Le Moustique de Frankie en est une.</p>
+</div><figure class="ph"><a href="img/guide-entrepot.jpg" aria-label="Agrandir : Les cônes montrent où ils regardent."><img src="img/guide-entrepot.jpg" width="900" height="600" alt="L&#x27;allée de l&#x27;entrepôt vue de haut, avec les cônes de vision orange dessinés au sol." loading="lazy" decoding="async"></a><figcaption>Les cônes montrent où ils regardent.</figcaption></figure></div>
+</div></details>
+<details class="fiche" id="defi-5"><summary><span class="no">5</span><h3>Le Survivant</h3><span class="ou">Le camp, à côté du motel</span></summary><div>
+<div class="cote"><div>
+<p>Tiens <strong>six vagues</strong>, de trois à huit adversaires. Tu as deux trousses de soin, avec <kbd>H</kbd>, et le fusil de prêt, avec <kbd>T</kbd>.</p>
+<p><strong>Le piège :</strong> garde tes deux trousses pour les dernières vagues. Mets les blocs entre eux et toi.</p>
+</div><figure class="ph"><a href="img/guide-camp.jpg" aria-label="Agrandir : La première vague, au camp."><img src="img/guide-camp.jpg" width="900" height="518" alt="Le camp, des blocs verts de chaque côté. Le bandeau indique : vague 1 sur 6, soins 2 sur 2." loading="lazy" decoding="async"></a><figcaption>La première vague, au camp.</figcaption></figure></div>
+</div></details>
+
+<h3>Le garage B2 et Joséphine</h3>
+<details class="fiche" id="b2"><summary><span class="no">B2</span><h3>Sous le manoir</h3><span class="ou">Près du manoir</span></summary><div>
+<div class="cote"><div>
+<p>Gaston te donne une clé à la sortie du camp. Va au disjoncteur <strong>B2</strong>, près du manoir, et ouvre avec <kbd>E</kbd>. Écoute ensuite la radio au complet.</p>
+<ul><li><kbd>B</kbd> achète Joséphine, le char : <strong>5 000 000 $ en liquide</strong>.</li><li><kbd>N</kbd> continue à pied. L’achat est facultatif, la fin est la même.</li><li><kbd>R</kbd>, à la radio, répare et recharge le char gratuitement.</li><li><kbd>B</kbd>, une fois à bord, le monte à la surface.</li></ul>
+</div><figure class="ph"><a href="img/guide-b2.jpg" aria-label="Agrandir : La radio est à gauche en entrant."><img src="img/guide-b2.jpg" width="900" height="600" alt="Le garage B2, les néons allumés, Joséphine au centre et la radio à gauche." loading="lazy" decoding="async"></a><figcaption>La radio est à gauche en entrant.</figcaption></figure></div>
+</div></details>
+<details class="fiche" id="express"><summary><span class="no">$</span><h3>Ramasser cinq millions</h3><span class="ou">Clé d’or, puis le motel</span></summary><div>
+<p>Les cinq défis donnent 1 250 000 $ en tout. Pour le reste, il y a le <strong>contrat express</strong> : une borne EXPRESS au fond du stationnement de Clé d’or. Prends une sacoche avec <kbd>E</kbd> et livre-la près du motel. Elle paie <strong>200 000 $</strong>.</p>
+<p>Tu peux recommencer autant que tu veux, jusqu’à l’assaut. Avec les cinq défis en poche et sans autre revenu, il faut 19 sacoches pour atteindre 5 000 000 $.</p>
+</div></details>
+
+<h3>Le domaine de Corvo</h3>
+<details class="fiche" id="assaut"><summary><span class="no">05</span><h3>L’assaut</h3><span class="ou">Le manoir</span></summary><div>
+<div class="cote"><div>
+<p>Démarre avec <kbd>B</kbd> à bord du char, ou <kbd>E</kbd> à pied. <kbd>F7</kbd> reprend au dernier point atteint.</p>
+<ol><li><strong>Le portail.</strong> Dix gardes et deux véhicules armés.</li><li><strong>La cour.</strong> Douze gardes. Surveille le toit : deux tireurs et deux lance-roquettes.</li><li><strong>Le salon.</strong> Huit gardes lourds. Le char reste dehors. Une fois la pièce vide, regarde les cadres au mur avant d’ouvrir la porte du fond.</li><li><strong>Silas Corvo.</strong> 980 points de vie, trois phases et du renfort en cours de route.</li><li><strong>La fuite.</strong> Prends la bague, ouvre le coffre, puis sors en 120 secondes.</li></ol>
+<p>Rapporte ensuite les diamants à Gaston. Ça paie <strong>2 000 000 $</strong>, une seule fois.</p>
+<p><span class="v">Bêta coop 2</span> Il t’attend toute la nuit à sa table.</p>
+</div><figure class="ph"><a href="img/guide-corvo.jpg" aria-label="Agrandir : Silas Corvo."><img src="img/guide-corvo.jpg" width="800" height="564" alt="Silas Corvo, en complet noir, pistolet à la main, devant le mur de coffrets." loading="lazy" decoding="async"></a><figcaption>Silas Corvo.</figcaption></figure></div>
+<details class="rev"><summary><span class="b2"><span class="o">Révéler la fin</span><span class="f">Cacher la fin</span></span></summary><div><p>Le coffre contient six pierres. Il en manque une. Une voix inconnue apprend la mort de Corvo et demande qu’on trouve le vieux.</p></div></details>
+</div></details>
+<h3>Ce qu’il reste après la fin</h3>
+<p>Quatre lettres sont cachées en ville. Le record d’Inès t’attend au champ de tir : les mêmes 15 cibles, mais en 60 secondes. Et Gaston a des anecdotes quand tu t’assois à côté de lui.</p>
+<details class="rev"><summary><span class="b2"><span class="o">Révéler où sont les lettres</span><span class="f">Cacher où sont les lettres</span></span></summary><div><ul><li>Près du camp, au motel.</li><li>Près de l’entrée du champ de tir.</li><li>Près du comptoir de Sacha.</li><li>Près de la porte de l’entrepôt.</li></ul><p>Les quatre débloquent un camouflage pour Joséphine.</p></div></details>
+
+<h3 id="machines">Les machines du casino</h3>
+<p>Il y a sept machines de trois sortes. Vise un bouton et appuie sur <kbd>E</kbd> pour jouer ou pour changer la mise : <strong>10, 20, 50, 100 ou 200 $</strong>, en liquide. À la longue, la maison garde toujours un peu.</p>
+<div class="trois">
+<div><h4>Les Sept Larmes</h4><p>Trois rouleaux. Trois symboles pareils paient :</p>
+<table><tbody><tr><td>Larme</td><td class="n">200 × la mise</td></tr><tr><td>Sept</td><td class="n">60 ×</td></tr><tr><td>Corbeau</td><td class="n">25 ×</td></tr><tr><td>Cloche</td><td class="n">12 ×</td></tr><tr><td>Enveloppe</td><td class="n">8 ×</td></tr><tr><td>Cerise</td><td class="n">5 ×</td></tr></tbody></table>
+<p>Une cerise à gauche rend la mise. Deux la doublent. Chaque larme ajoute une mise à la bourse, et la septième la verse au complet.</p></div>
+<div><h4>Cinq Enveloppes</h4><p>Cinq lignes. Par mise de ligne, pour 3, 4 ou 5 symboles :</p>
+<table><tbody><tr><td>Sept</td><td class="n">30 / 150 / 500</td></tr><tr><td>Char</td><td class="n">20 / 60 / 250</td></tr><tr><td>Corbeau</td><td class="n">12 / 40 / 125</td></tr><tr><td>Cloche</td><td class="n">10 / 25 / 75</td></tr><tr><td>Dés</td><td class="n">6 / 15 / 40</td></tr><tr><td>Feuille</td><td class="n">6 / 12 / 30</td></tr></tbody></table>
+<p>L’enveloppe remplace n’importe quel symbole. Trois coffres donnent 5 tours gratuits, à gains doublés.</p></div>
+<div><h4>La Roue de Frankie</h4><p>24 cases égales :</p>
+<table><tbody><tr><td>10 × la mise</td><td class="n">1 case</td></tr><tr><td>3 ×</td><td class="n">1 case</td></tr><tr><td>2 ×</td><td class="n">2 cases</td></tr><tr><td>Mise rendue</td><td class="n">4 cases</td></tr><tr><td>Moitié rendue</td><td class="n">3 cases</td></tr><tr><td>Rien</td><td class="n">13 cases</td></tr></tbody></table></div>
+</div>
+<nav class="pied" aria-label="Chapitre précédent ou suivant"><a class="b2" href="#jeu">Précédent : Les missions</a><span>Page 8 sur 17</span><a class="b2" href="#vehicules">Suivant : Véhicules et garage</a></nav>
+</section>
+
+<section class="ch" id="vehicules" aria-labelledby="t-vehicules">
+<h2 id="t-vehicules" tabindex="-1"><i aria-hidden="true">9</i> <span>Véhicules, char et garage</span></h2>
+<p class="intro">Sacha vend ce qui se conduit en ville. Frankie vend ce qui ne devrait pas exister. Les deux prennent d’abord ton liquide, puis ton compte.</p>
+<h3>Chez Sacha, à la Clé d’or</h3>
+<div class="tab"><table><thead><tr><th scope="col">Modèle</th><th scope="col">Dès la mission</th><th scope="col" class="n">Prix</th></tr></thead><tbody>
+<tr><td>Tondeuse autoportée</td><td>12</td><td class="n">12 500 $</td></tr><tr><td>Microcar</td><td>12</td><td class="n">37 500 $</td></tr><tr><td>BMW M3 Competition</td><td>12</td><td class="n">325 000 $</td></tr><tr><td>BMW M4 CSL</td><td>12</td><td class="n">575 000 $</td></tr><tr><td>BMW M5 CS</td><td>12</td><td class="n">825 000 $</td></tr><tr><td>Mercedes-AMG</td><td>13</td><td class="n">1 180 000 $</td></tr><tr><td>Porsche 911 GT3 RS</td><td>13</td><td class="n">1 650 000 $</td></tr></tbody></table></div>
+<div class="trois"><figure class="ph"><a href="img/guide-tondeuse.jpg" aria-label="Agrandir : La tondeuse"><img src="img/guide-tondeuse.jpg" width="640" height="427" alt="La tondeuse autoportée rouge." loading="lazy" decoding="async"></a><figcaption>La tondeuse</figcaption></figure><figure class="ph"><a href="img/guide-micro.jpg" aria-label="Agrandir : La microcar"><img src="img/guide-micro.jpg" width="640" height="427" alt="La microcar verte, ronde comme une bille." loading="lazy" decoding="async"></a><figcaption>La microcar</figcaption></figure><figure class="ph"><a href="img/guide-gt3.jpg" aria-label="Agrandir : La GT3 RS"><img src="img/guide-gt3.jpg" width="640" height="427" alt="La Porsche 911 GT3 RS blanche aux jantes rouges." loading="lazy" decoding="async"></a><figcaption>La GT3 RS</figcaption></figure></div>
+<ul>
+<li>Choisis la couleur avant d’acheter. Ce que tu vois au présentoir, c’est ce que tu gardes.</li>
+<li>L’essai est gratuit à partir de la mission 13.</li>
+<li>Tu peux avoir un seul exemplaire de chaque modèle.</li>
+<li>L’atelier lève son rideau de 8 h à 19 h.</li>
+<li><span class="v">Bêta coop 2</span> Six voitures ont une place passager. La tondeuse n’en a pas.</li>
+</ul>
+<h3>Chez Frankie, sur la barge</h3>
+<div class="tab"><table><thead><tr><th scope="col">Engin</th><th scope="col">Quand</th><th scope="col" class="n">Prix</th><th scope="col">Munitions</th></tr></thead><tbody>
+<tr><td>Bastion, le blindé</td><td>Mission 10</td><td class="n">2 800 000 $</td><td>Aucune</td></tr><tr><td>Goliath, le char</td><td>Mission 10</td><td class="n">6 500 000 $</td><td>20 obus, 4 500 $ chacun</td></tr><tr><td>Frelon, l’hélicoptère</td><td>Après la mission 10</td><td class="n">9 800 000 $</td><td>12, à 6 000 $ chacune</td></tr></tbody></table></div>
+<p>Joséphine, elle, ne se vend pas chez Frankie. <a href="#b2">Elle attend au B2</a>.</p>
+<h3>Assurer, réparer, revendre</h3>
+<dl class="faits"><dt>Assurance</dt><dd>5 % du prix. Elle sert une fois.</dd><dt>Réparation</dt><dd>Jusqu’à 12 % du prix, selon les dégâts.</dd><dt>Épave</dt><dd>35 % du prix pour la récupérer, ou 8 % si elle est assurée.</dd><dt>Revente</dt><dd>Au plus 60 % du prix.</dd><dt>Auto perdue</dt><dd>Demande au vendeur de la ramener. Il faut que sa place soit libre.</dd></dl>
+<p><span class="v">Bêta coop 2</span> Vide le coffre avant de revendre, sinon la vente est refusée.</p>
+<details class="plus" id="frais"><summary>Frais de carburant et de stationnement (bêta coop 2)</summary><div>
+<p>Au comptoir de Clé d’or, <kbd>F9</kbd> montre le détail et un deuxième <kbd>F9</kbd> paie, en espèces. Le carburant coûte de 2 à 6 $ par 100 m, jusqu’à 120 $. Le stationnement coûte 10 $ par nuit et par véhicule, jusqu’à 60 $.</p><p>Rien n’est prélevé tout seul et rien ne bloque ton auto si tu ne paies pas. Pour les enlever : <code>FraisGarage = false</code> dans <a href="#reglages">les réglages</a>.</p></div></details>
+<h3 id="contrats">Les contrats de Sacha</h3>
+<div class="tab"><table><thead><tr><th scope="col">Contrat</th><th scope="col">Quand</th><th scope="col">Ce que tu mets</th><th scope="col">Ce que ça paie</th></tr></thead><tbody>
+<tr><td>Vente en gros</td><td>Dès la mission 12</td><td>40 unités Premium du même produit</td><td>Le prix, plus 60 000 $</td></tr>
+<tr><td>Transport de prestige</td><td>Dès la mission 13</td><td>12 000 $ et une auto achetée chez Sacha</td><td>92 000 $</td></tr>
+<tr><td>Encan express</td><td>Après la fin choisie</td><td>65 000 $ et une auto achetée chez Sacha</td><td>215 000 $</td></tr></tbody></table></div>
+<ul><li>Un contrat de chaque sorte par jour.</li><li>Pour le transport, garde la même auto du début à la fin, passe au contrôle près du lave-auto et reviens avant minuit.</li><li>Pour l’encan, tu as moins de 3 heures de jeu, et il faut finir avant de dormir. En retard, la mise est perdue.</li></ul>
+<h3>Conduire Joséphine et le Goliath</h3>
+<p>Clic gauche ou <kbd>G</kbd> tire un obus. Le clic droit maintenu fait chanter la mitrailleuse de Joséphine, jusqu’à la surchauffe. <kbd>F5</kbd> change sa vue. Attends que l’écran dise « Canon aligné » avant de tirer.</p>
+<h3>Piloter le Frelon</h3>
+<p><kbd>Espace</kbd> monte, <kbd>Ctrl gauche</kbd> descend, <kbd>←</kbd> et <kbd>→</kbd> glissent de côté sans tourner. Lâche tout et il reste sur place. Un atterrissage normal ne l’abîme pas.</p>
+<nav class="pied" aria-label="Chapitre précédent ou suivant"><a class="b2" href="#larmes">Précédent : Les Sept Larmes et le casino</a><span>Page 9 sur 17</span><a class="b2" href="#gangs">Suivant : Gangs et police</a></nav>
+</section>
+
+<section class="ch" id="gangs" aria-labelledby="t-gangs">
+<h2 id="t-gangs" tabindex="-1"><i aria-hidden="true">10</i> <span>Les gangs et la police</span></h2>
+<h3>Deux gangs, deux territoires</h3>
+<div class="deux"><div><figure class="ph"><a href="img/guide-eclusiers.jpg" aria-label="Agrandir : Les Éclusiers tiennent les quais, Northtown et Westville."><img src="img/guide-eclusiers.jpg" width="800" height="533" alt="Deux Éclusiers en salopette jaune et tuque verte, armés, sur le trottoir." loading="lazy" decoding="async"></a><figcaption>Les Éclusiers tiennent les quais, Northtown et Westville.</figcaption></figure></div><div><figure class="ph"><a href="img/guide-chromes.jpg" aria-label="Agrandir : Les Chromes tiennent Downtown, Uptown et Suburbia."><img src="img/guide-chromes.jpg" width="800" height="535" alt="Une membre des Chromes, veston bleu et verres fumés, court avec une arme." loading="lazy" decoding="async"></a><figcaption>Les Chromes tiennent Downtown, Uptown et Suburbia.</figcaption></figure></div></div>
+<p>Chaque quartier a une <strong>pression</strong>, de 0 à 100. Plus elle monte, plus les attaques sont grosses et mieux armées.</p>
+<div class="tab"><table><thead><tr><th scope="col">Pression</th><th scope="col">Ce qui arrive</th><th scope="col">Combien</th></tr></thead><tbody><tr><td>25 et plus</td><td>Interception d’une livraison</td><td>2 ou 3</td></tr><tr><td>50 et plus</td><td>Embuscade dans la rue</td><td>4 ou 5</td></tr><tr><td>75 et plus</td><td>Assaut de ton dépôt, annoncé 30 secondes d’avance</td><td>6 à 8, en deux vagues</td></tr></tbody></table></div>
+<dl class="faits"><dt>Elle monte</dt><dd>Avec une vente de 1 000 $ ou plus, un contrat disputé, une cargaison que tu reprends ou un coup à la banque.</dd><dt>Elle baisse</dt><dd>De 8 par jour tranquille et de 15 quand tu repousses une attaque. Le gang te laisse alors la paix quelques jours.</dd><dt>La limite</dt><dd>Un seul incident par jour dans toute la ville.</dd></dl>
+<h3>S’ils te volent</h3>
+<p>Si tu tombes, le gang prend au plus 8 paquets d’une seule pile. Rien d’autre. Une mission <strong>Revanche</strong> s’ajoute au journal : va reprendre ton stock à leur planque, aux conteneurs des quais pour les Éclusiers, derrière la caserne de pompiers pour les Chromes. Garde une case libre dans ton inventaire.</p>
+<p>Repousser un assaut de dépôt paie 2 500 $. Si la caisse part, la revanche en rend la moitié.</p>
+<p><span class="v">Bêta coop 2</span> Un guetteur peut te suivre de loin. Regarde-le en face et il s’en va. Pendant une attaque, un membre du gang peut aussi s’en prendre à ton véhicule. Il avertit avant de cogner.</p>
+<h3>S’équiper chez Frankie</h3>
+<div class="tab"><table><thead><tr><th scope="col">Arme</th><th scope="col">Dès la mission</th><th scope="col" class="n">Prix</th><th scope="col">Recharge</th></tr></thead><tbody>
+<tr><td>Bâton de hockey</td><td>08</td><td class="n">900 $</td><td>Aucune</td></tr><tr><td>Moustique, pistolet silencieux</td><td>08</td><td class="n">3 600 $</td><td>60 $</td></tr><tr><td>Riveteuse R-24</td><td>08</td><td class="n">4 800 $</td><td>90 $ les 24 rivets</td></tr><tr><td>Mononcle .44, revolver</td><td>08</td><td class="n">14 500 $</td><td>140 $</td></tr><tr><td>Bûcheron, fusil à plombs</td><td>08</td><td class="n">32 000 $</td><td>160 $ les 8 cartouches</td></tr><tr><td>Guêpe, mitraillette</td><td>08</td><td class="n">58 000 $</td><td>320 $</td></tr><tr><td>F-17, fusil d’assaut</td><td>09</td><td class="n">185 000 $</td><td>850 $</td></tr><tr><td>Héron, carabine à lunette</td><td>09</td><td class="n">340 000 $</td><td>1 500 $ les 5 balles</td></tr><tr><td>Atlas, mitrailleuse</td><td>09</td><td class="n">1 150 000 $</td><td>3 200 $ la bande</td></tr><tr><td>Castor, lance-grenades</td><td>10</td><td class="n">720 000 $</td><td>4 800 $ les 4 grenades</td></tr></tbody></table></div>
+<h3>Les sept paliers de la police</h3>
+<div class="cote"><div>
+<ol class="paliers"><li><strong>Alerte radio.</strong> Deux patrouilles.</li><li><strong>SWAT.</strong> Quatre agents, une vingtaine de secondes après l’appel. <span class="v">Bêta coop 2</span> Ils arrivent en fourgon.</li><li><strong>Forces spécialisées.</strong> Un barrage sur la route.</li><li><strong>Armée.</strong> Quatre soldats.</li><li><strong>Armée en force.</strong> Six soldats et une tourelle. Un trait rouge avertit avant le tir.</li><li><strong>Soutien aérien.</strong> Un hélicoptère te cherche avec huit soldats au sol.</li><li><strong>Alerte maximale.</strong> Troupes d’élite, hélicoptère armé et char. Un cercle rouge avec une croix au sol, c’est là que l’obus tombe.</li></ol>
+</div><figure class="ph"><a href="img/guide-fourgon.jpg" aria-label="Agrandir : Le fourgon du SWAT, dans la bêta coop 2."><img src="img/guide-fourgon.jpg" width="900" height="600" alt="Le fourgon noir du SWAT, gyrophare rouge allumé, dans la rue des Chromes." loading="lazy" decoding="async"></a><figcaption>Le fourgon du SWAT, dans la bêta coop 2.</figcaption></figure></div>
+<h3>T’en sortir</h3>
+<ul><li>Casse la ligne de vue. Les unités fouillent autour de ta dernière position connue.</li><li>Un toit te cache de l’hélicoptère.</li><li>Quand tu vois un trait ou un cercle rouge, bouge tout de suite.</li><li>Après une arrestation, tu as 45 secondes de répit pour le couvre-feu.</li></ul>
+<p>C’est trop ? Tu peux <a href="#reglages">couper les gangs ou les renforts</a> sans toucher à l’histoire.</p>
+<nav class="pied" aria-label="Chapitre précédent ou suivant"><a class="b2" href="#vehicules">Précédent : Véhicules et garage</a><span>Page 10 sur 17</span><a class="b2" href="#personnages">Suivant : Personnages</a></nav>
+</section>
+
+<section class="ch" id="personnages" aria-labelledby="t-personnages">
+<h2 id="t-personnages" tabindex="-1"><i aria-hidden="true">11</i> <span>Les personnages et leurs habitudes</span></h2>
+<p class="intro">Dans le solo 0.9.1, chacun t’attend à son poste. Dans la bêta coop 2, ils ont une journée à eux. Ils reviennent à leur poste dès que l’histoire a besoin d’eux.</p>
+<div class="gens"><figure class="ph"><a href="img/guide-caseoh-mange.jpg" aria-label="Agrandir : CaseOh, à l&#x27;heure du dîner."><img src="img/guide-caseoh-mange.jpg" width="800" height="533" alt="CaseOh attablé au restaurant, un burger à la main." loading="lazy" decoding="async"></a><figcaption>CaseOh, à l’heure du dîner.</figcaption></figure><div>
+<h3>CaseOh</h3><p>Ton premier contact. Il achète ce que tu fabriques et ramasse des étiquettes.</p>
+<dl class="faits"><dt>Son poste</dt><dd>Le trottoir du motel, entre les portes 1 et 2.</dd></dl>
+<p><span class="v">Bêta coop 2</span> Il ne va jamais bien loin :</p>
+<dl class="faits"><dt>11 h à 14 h</dt><dd>Il dîne souvent chez Taco Ticklers.</dd><dt>17 h à 21 h</dt><dd>Il y retourne pour souper.</dd><dt>9 h à 20 h</dt><dd>Il passe parfois au banc du skatepark.</dd><dt>21 h 30 à 6 h</dt><dd>Il prend une collation à la table ronde, devant le bureau du motel.</dd></dl></div></div>
+<div class="gens"><figure class="ph"><a href="img/guide-frankie.jpg" aria-label="Agrandir : Frankie ne quitte pas la barge."><img src="img/guide-frankie.jpg" width="900" height="600" alt="Frankie sur sa barge, une fourchette plantée dans les cheveux." loading="lazy" decoding="async"></a><figcaption>Frankie ne quitte pas la barge.</figcaption></figure><div>
+<h3>Cranky Frankie 2.0, et le rat</h3><p>Il vend des armes et des engins. Le rat tient les comptes.</p>
+<dl class="faits"><dt>Son poste</dt><dd>Devant son magasin, sur la barge.</dd></dl>
+<p><span class="v">Bêta coop 2</span> Il ne quitte jamais la barge, mais il se promène : l’établi du hangar, le bord de l’eau, les lots de l’encan.</p></div></div>
+<div class="gens"><figure class="ph"><a href="img/guide-sacha-tel.jpg" aria-label="Agrandir : Sacha, devant ses autos."><img src="img/guide-sacha-tel.jpg" width="800" height="533" alt="Sacha, complet pâle et lunettes, dans le stationnement de Clé d&#x27;or." loading="lazy" decoding="async"></a><figcaption>Sacha, devant ses autos.</figcaption></figure><div>
+<h3>Sacha</h3><p>Il tient Clé d’or. Il vend des autos, prête la M3 et donne les contrats.</p>
+<dl class="faits"><dt>Son poste</dt><dd>Le comptoir de Clé d’or.</dd></dl>
+<p><span class="v">Bêta coop 2</span> Il tourne autour de ses autos, prend un café au fond et sort téléphoner. De 8 h à 19 h, il surveille aussi le mécanicien.</p></div></div>
+<div class="gens"><figure class="ph"><a href="img/guide-mot.jpg" aria-label="Agrandir : Pas de Gaston ce soir ? Lis le mot."><img src="img/guide-mot.jpg" width="800" height="533" alt="Un mot plié, posé sur la chaise vide de Gaston." loading="lazy" decoding="async"></a><figcaption>Pas de Gaston ce soir ? Lis le mot.</figcaption></figure><div>
+<h3>Gaston Beaudry</h3><p>Un ancien de la 9e escouade. C’est lui qui donne les cinq défis.</p>
+<dl class="faits"><dt>Son poste</dt><dd>La table de blackjack du casino. <a href="#larmes">Ses soirs, dans la bêta</a>.</dd></dl>
+<p>Quatre noms reviennent dans ses histoires : Léo, Inès, Théo et Maude.</p></div></div>
+<p>Tu préfères qu’ils restent en place ? Dans la bêta, règle <code>VieDesPersonnages = false</code> dans <a href="#reglages">les réglages</a>.</p>
+<nav class="pied" aria-label="Chapitre précédent ou suivant"><a class="b2" href="#gangs">Précédent : Gangs et police</a><span>Page 11 sur 17</span><a class="b2" href="#touches">Suivant : Commandes</a></nav>
+</section>
+
+<section class="ch" id="touches" aria-labelledby="t-touches">
+<h2 id="t-touches" tabindex="-1"><i aria-hidden="true">12</i> <span>Toutes les commandes</span></h2>
+<p class="intro">Les touches allumées servent dans le mod. Le reste du clavier garde son rôle dans le jeu.</p>
+<div class="clavier" aria-hidden="true"><div class="cadre"><div><div class="r"><i>Échap</i><i>F1</i><i>F2</i><i>F3</i><i class=u>F4</i><i class=u>F5</i><i class=u>F6</i><i class=u>F7</i><i class=u>F8</i><i class=u>F9</i><i>F10</i><i>F11</i><i>F12</i></div><div class="r"><i>#</i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i><i>-</i><i>=</i><i class=u style="flex-grow:2.2">Retour arr.</i></div><div class="r"><i style="flex-grow:1.5">Tab</i><i>Q</i><i>W</i><i class=u>E</i><i class=u>R</i><i class=u>T</i><i>Y</i><i>U</i><i>I</i><i>O</i><i>P</i><i>^</i><i>ç</i><i style="flex-grow:1.5"></i></div><div class="r"><i style="flex-grow:1.8">Verr.</i><i>A</i><i>S</i><i>D</i><i>F</i><i class=u>G</i><i class=u>H</i><i>J</i><i>K</i><i>L</i><i>;</i><i>è</i><i style="flex-grow:2.2">Entrée</i></div><div class="r"><i style="flex-grow:2.3">Maj</i><i>Z</i><i>X</i><i>C</i><i>V</i><i class=u>B</i><i class=u>N</i><i>M</i><i>,</i><i>.</i><i>é</i><i style="flex-grow:2.7">Maj</i></div><div class="r"><i class=u style="flex-grow:1.6">Ctrl g.</i><i>Win</i><i style="flex-grow:1.2">Alt</i><i class=u style="flex-grow:6.5">Espace</i><i style="flex-grow:1.2">Alt</i><i>Win</i><i style="flex-grow:1.6">Ctrl</i></div></div><div><div class="r"><i>Inser</i><i>Orig.</i><i class=u>Page préc.</i></div><div class="r"><i>Suppr</i><i>Fin</i><i class=u>Page suiv.</i></div><div class="r"><i style="visibility:hidden"></i></div><div class="r"><i style="visibility:hidden"></i></div><div class="r"><i style="visibility:hidden"></i><i>↑</i><i style="visibility:hidden"></i></div><div class="r"><i class=u>←</i><i>↓</i><i class=u>→</i></div></div><div class="bas"><svg viewBox="0 0 60 84" width="100%"><path d="M29 2H22A19 19 0 0 0 3 21V36H29Z" fill="#f5dfa0"/><path d="M31 2H38A19 19 0 0 1 57 21V36H31Z" fill="#f5dfa0"/><path d="M3 38H57V56A27 26 0 0 1 3 56Z" fill="none" stroke="#fff6dc" stroke-opacity=".35"/><rect x="27.500" y="12" width="5" height="13" rx="2.500" fill="#0b2419"/></svg></div></div></div>
+<h3>En tout temps</h3>
+<dl class="keys"><div><dt><kbd>E</kbd></dt><dd>Parler, prendre, ouvrir.</dd></div><div><dt><kbd>Retour arrière</kbd></dt><dd>Passer une scène de la première campagne.</dd></div><div><dt><kbd>Espace</kbd></dt><dd>Avancer un dialogue des Sept Larmes.</dd></div><div><dt><kbd>F6</kbd></dt><dd>Ouvrir le journal des Sept Larmes. <span class="v">Bêta coop 2</span> Chez l’invité, l’objectif du groupe.</dd></div><div><dt><kbd>F4</kbd></dt><dd>Tourner les pages du journal.</dd></div><div><dt><kbd>F8</kbd></dt><dd>Suivre tes employés. <span class="v">Bêta coop 2</span> <kbd>Page préc.</kbd> et <kbd>Page suiv.</kbd> changent de page, et les revendeurs y sont aussi.</dd></div></dl>
+<h3>Pendant les défis et l’assaut</h3>
+<dl class="keys"><div><dt><kbd>T</kbd> maintenu</dt><dd>Tirer avec l’arme de prêt.</dd></div><div><dt><kbd>H</kbd></dt><dd>Te soigner au camp.</dd></div><div><dt><kbd>F7</kbd></dt><dd>Reprendre au point de contrôle.</dd></div><div><dt><kbd>E</kbd> ou <kbd>R</kbd></dt><dd>Au blackjack : tirer une carte, ou rester.</dd></div></dl>
+<h3>Au garage B2</h3>
+<dl class="keys"><div><dt><kbd>B</kbd></dt><dd>Acheter Joséphine, la monter à la surface, puis lancer l’assaut à bord.</dd></div><div><dt><kbd>N</kbd></dt><dd>Continuer à pied.</dd></div><div><dt><kbd>R</kbd></dt><dd>À la radio, réparer et recharger.</dd></div></dl>
+<h3>Dans un char</h3>
+<dl class="keys"><div><dt><kbd>Clic gauche</kbd> ou <kbd>G</kbd></dt><dd>Tirer un obus.</dd></div><div><dt><kbd>Clic droit</kbd> maintenu</dt><dd>La mitrailleuse de Joséphine.</dd></div><div><dt><kbd>F5</kbd></dt><dd>Changer la vue de Joséphine sur la route.</dd></div></dl>
+<h3>Dans le Frelon</h3>
+<dl class="keys"><div><dt><kbd>Espace</kbd></dt><dd>Monter.</dd></div><div><dt><kbd>Ctrl gauche</kbd></dt><dd>Descendre.</dd></div><div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Glisser de côté sans tourner.</dd></div><div><dt><kbd>Clic gauche</kbd> ou <kbd>G</kbd></dt><dd>Tirer.</dd></div></dl>
+<h3>À deux, dans la bêta coop 2</h3>
+<dl class="keys"><div><dt><kbd>F7</kbd></dt><dd>Invité : faire l’action proposée.</dd></div><div><dt><kbd>F9</kbd></dt><dd>Invité : acheter chez Frankie. Tout le monde : voir et payer les frais à la Clé d’or.</dd></div><div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Changer d’article dans les achats.</dd></div></dl>
+<nav class="pied" aria-label="Chapitre précédent ou suivant"><a class="b2" href="#personnages">Précédent : Personnages</a><span>Page 12 sur 17</span><a class="b2" href="#gestion">Suivant : Mettre à jour ou retirer</a></nav>
+</section>
+
+<section class="ch" id="gestion" aria-labelledby="t-gestion">
+<h2 id="t-gestion" tabindex="-1"><i aria-hidden="true">13</i> <span>Mettre à jour ou retirer</span></h2>
+<div class="cote"><div>
+<h3>Mettre à jour</h3>
+<ol><li>Ferme le jeu et ouvre l’installateur de la version voulue.</li><li>Vérifie le dossier du jeu.</li><li>Clique sur <strong>Réinstaller ou mettre à jour</strong>.</li></ol>
+<p>L’installateur R3 refuse de remplacer une version plus récente du mod par une ancienne. Si le mod n’est pas dans ce dossier, le bouton s’appelle <strong>Installer</strong>.</p>
 <p>Les fichiers remplacés sont conservés sous <code>CinquiemeEnveloppe-Aide\avant-installation</code>, dans le dossier du jeu. Les copies de tes parties restent dans Documents.</p>
-<figure class="pic"><a href="img/guide-091-gestion.png" data-title="La gestion d’une installation existante." aria-label="Agrandir · La gestion d’une installation existante."><img width="1248" height="764" src="img/guide-091-gestion.png" alt="Le mod est détecté. Les commandes Réinstaller ou mettre à jour et Retirer le mod sont disponibles." loading="lazy" decoding="async"></a><figcaption><span>Agrandir ↗</span>La gestion d’une installation existante.</figcaption></figure>
-</div>
-<div><h2>Retirer le mod</h2>
-<p>Termine l’activité en cours, reviens en ville à pied et quitte le jeu. Rouvre l’installateur, puis clique sur <strong>Retirer le mod</strong> et confirme avec <strong>OK</strong>.</p>
-<p>Seule la DLL de campagne est retirée. MelonLoader, S1API et tes autres mods restent en place. Reprends une partie antérieure au mod. <a href="#copies">Retrouver tes sauvegardes</a>.</p>
-</div></div></section>
+</div><figure class="ph"><a href="img/guide-gestion-091.jpg" aria-label="Agrandir : L&#x27;installateur reconnaît le mod déjà en place."><img src="img/guide-gestion-091.jpg" width="1000" height="612" alt="Le mod est détecté. Les commandes Réinstaller ou mettre à jour et Retirer le mod sont disponibles." loading="lazy" decoding="async"></a><figcaption>L’installateur reconnaît le mod déjà en place.</figcaption></figure></div>
+<h3>Retirer le mod</h3>
+<ol><li>Termine l’activité en cours, reviens en ville à pied et quitte le jeu.</li><li>Rouvre l’installateur.</li><li>Clique sur <strong>Retirer le mod</strong> et confirme avec <strong>OK</strong>. Pour la bêta coop, le bouton dit <strong>Retirer la bêta</strong>.</li></ol>
+<p>Seule la DLL de campagne est retirée. MelonLoader, S1API et tes autres mods restent en place. Reprends ensuite une partie antérieure au mod. <a href="#copies">Retrouver tes sauvegardes</a>.</p>
+<nav class="pied" aria-label="Chapitre précédent ou suivant"><a class="b2" href="#touches">Précédent : Commandes</a><span>Page 13 sur 17</span><a class="b2" href="#copies">Suivant : Sauvegardes</a></nav>
+</section>
 
-<section class="band sand" id="jeu"><div class="in">
-<h2>Du motel au manoir de Corvo</h2>
-<p style="margin-top:12px">Suis la piste de cinq enveloppes, de la banque Meridian à la barge de Frankie. Après le choix final chez Sacha, cherche Gaston à la table de blackjack du casino pour commencer Les Sept Larmes.</p>
-<div class="shots" id="shots">
-<figure><img src="img/portail.jpg" alt="Le portail de Corvo, à bord de Joséphine" loading="lazy"><figcaption>Le portail de Corvo, à bord de Joséphine</figcaption></figure>
-<figure><img src="img/banque.jpg" alt="La Banque Meridian" loading="lazy"><figcaption>La Banque Meridian</figcaption></figure>
-<figure><img src="img/salon.jpg" alt="Le salon de la 9e escouade" loading="lazy"><figcaption>Le salon de la 9e escouade</figcaption></figure>
-<figure><img src="img/boss-091.jpg" width="1200" height="675" alt="Silas Corvo devant son coffre" loading="lazy"><figcaption>Silas Corvo devant son coffre</figcaption></figure>
-<figure><img src="img/garage.jpg" alt="Clé d'or, le garage de Sacha" loading="lazy"><figcaption>Clé d'or, le garage de Sacha</figcaption></figure>
-</div></div></section>
-<section class="band pine" id="touches"><div class="in"><h2>Les commandes utiles</h2><dl class="keys" id="keys">
-<div><dt>E</dt><dd>Interagir et parler</dd></div>
-<div><dt>Retour arrière</dt><dd>Passer une scène de la campagne</dd></div>
-<div><dt>Espace</dt><dd>Avancer un dialogue des Sept Larmes</dd></div>
-<div><dt>F6 et F4</dt><dd>Ouvrir le journal et tourner les pages</dd></div>
-<div><dt>F8</dt><dd>Suivi des employés</dd></div>
-<div><dt>F7</dt><dd>Reprendre au point de contrôle pendant une épreuve</dd></div>
-<div><dt>Clic gauche</dt><dd>Tirer un obus</dd></div>
-<div><dt>Clic droit maintenu</dt><dd>Mitrailleuse du char</dd></div>
-<div><dt>F5</dt><dd>Changer la vue du char sur la route</dd></div>
-<div><dt>B</dt><dd>Acheter à la console ou sortir au volant</dd></div>
-<div><dt>N</dt><dd>Quitter le garage à pied après la bande</dd></div>
-<div><dt>R</dt><dd>Réparer et recharger à la console</dd></div>
-<div><dt>T maintenu</dt><dd>Arme de prêt à pied</dd></div>
-<div><dt>H</dt><dd>Se soigner au camp</dd></div>
-<div><dt>Espace et Ctrl gauche</dt><dd>Monter et descendre en hélicoptère</dd></div>
-</dl></div></section>
-<section class="band" id="aide"><div class="in two">
-<div><h2>Si ça bloque</h2>
-<details open><summary>Le jeu est encore ouvert</summary><p>Attends la fermeture complète de Schedule I, puis clique sur <strong>Réessayer</strong>. Si Steam ne répond pas au lancement, ouvre Steam et lance le jeu depuis ta bibliothèque.</p></details>
-<details><summary>Steam propose un autre dossier</summary><p>Dans Steam, ouvre les fichiers locaux de Schedule I. Dans l’installateur, clique sur <strong>Changer de dossier</strong> et sélectionne <code>Schedule I.exe</code> à cet emplacement.</p></details>
-<details><summary>Le mod semble absent</summary><p>Cherche la ligne <code>La cinquieme enveloppe v0.9.1</code> dans <code>MelonLoader\Latest.log</code>. Vérifie que <code>version.dll</code> se trouve à côté de <code>Schedule I.exe</code> et que la DLL de campagne se trouve directement dans <code>Mods</code>. Si nécessaire, <a href="#gestion">réinstalle le mod</a>.</p></details>
-<details><summary>MelonLoader réclame .NET</summary><p>Rouvre l’installateur et clique sur <strong>Réinstaller ou mettre à jour</strong>. Il recherche le runtime .NET 6 x64 et l’installe s’il manque. Une autre version majeure peut coexister avec lui.</p></details>
-<details><summary>Le jeu a été mis à jour</summary><p>Ce mod a été essayé avec Schedule I 0.4.9f5. Si Steam a changé la version du jeu, attends la confirmation de compatibilité avant de modifier ta partie.</p></details>
-<details><summary>Je veux garder les piles normales</summary><p>Les piles ordinaires montent à 99 dans toutes les parties. Les objets uniques et les limites déjà supérieures restent inchangés. Ferme le jeu, règle <code>TailleDesPiles = 0</code> dans <code>UserData\CinquiemeEnveloppe.cfg</code> puis relance.</p></details>
-<details><summary>Peut-on jouer à deux&nbsp;?</summary><p>Oui, avec la <a href="#coop">bêta coop 0.10.0-beta.2</a> sur les deux PC. Gardez vos sauvegardes solo à part. La synchronisation à distance reste expérimentale.</p></details>
+<section class="ch" id="copies" aria-labelledby="t-copies">
+<h2 id="t-copies" tabindex="-1"><i aria-hidden="true">14</i> <span>Sauvegardes</span></h2>
+<div class="note"><p><strong>Sauvegarde toi-même avant de quitter.</strong> Pendant les missions 01 à 10, le mod n’enregistre pas ta progression, à part la fin du casse.</p></div>
+<h3>Ce qui s’enregistre tout seul</h3>
+<div class="tab"><table><thead><tr><th scope="col">Moment</th><th scope="col">Tout seul ?</th></tr></thead><tbody><tr><td>Missions 01 à 06</td><td>Non</td></tr><tr><td>Le casse, réussi ou raté</td><td>Oui</td></tr><tr><td>Missions 07 à 10</td><td>Non</td></tr><tr><td>Rencontre de Sacha, missions 11 à 13</td><td>Oui</td></tr><tr><td>Contrats, achats, réparations et reventes de véhicules</td><td>Oui</td></tr><tr><td>Les Sept Larmes</td><td>Oui, aux étapes importantes</td></tr></tbody></table></div>
+<p>L’enregistrement attend que tu sois libre : pas de scène, pas de conversation. Ne sauvegarde pas avec le sac de la banque sur le dos.</p>
+<h3>Où sont tes parties</h3>
+<p>Pour ouvrir le dossier du jeu, appuie sur <kbd>Windows</kbd> <kbd>R</kbd>, colle ce chemin et valide.</p>
+<div class="cmd"><code>%USERPROFILE%\AppData\LocalLow\TVGS\Schedule I\Saves</code><button class="lien" type="button" aria-label="Copier le chemin des sauvegardes">Copier</button></div>
+<p>L’installateur fait aussi des copies datées dans <code>Documents\Schedule I - copies de sauvegarde</code>, ou dans le dossier Documents de OneDrive si Windows l’utilise.</p>
+<h3>Reprendre une copie</h3>
+<ol><li>Ferme le jeu.</li><li>Mets une copie du dossier actuel de côté.</li><li>Remets seulement la partie voulue à son emplacement d’origine.</li></ol>
+<p>Après avoir retiré le mod, évite d’enregistrer une partie qui contient des objets du mod. Recharger sans le mod une partie jouée avec lui n’a pas été vérifié.</p>
+<nav class="pied" aria-label="Chapitre précédent ou suivant"><a class="b2" href="#gestion">Précédent : Mettre à jour ou retirer</a><span>Page 14 sur 17</span><a class="b2" href="#aide">Suivant : Si ça bloque</a></nav>
+</section>
+
+<section class="ch" id="aide" aria-labelledby="t-aide">
+<h2 id="t-aide" tabindex="-1"><i aria-hidden="true">15</i> <span>Si ça bloque</span></h2>
+<label class="filtre" hidden>Décris ton problème en un ou deux mots<input id="symptome" type="search" autocomplete="off" placeholder="Exemple : dossier, .NET, CaseOh"></label>
+<div id="pannes">
+<details class="plus"><summary>Le jeu est encore ouvert</summary><div><p>Attends la fermeture complète de Schedule I, puis clique sur <strong>Réessayer</strong>. Si Steam ne répond pas au lancement, ouvre Steam et lance le jeu depuis ta bibliothèque.</p></div></details>
+<details class="plus"><summary>Steam propose un autre dossier</summary><div><p>Dans Steam, ouvre les fichiers locaux de Schedule I. Dans l’installateur, clique sur <strong>Changer de dossier</strong> et choisis <code>Schedule I.exe</code> à cet emplacement.</p></div></details>
+<details class="plus"><summary>Le premier lancement est très long</summary><div><p>C’est normal une fois. Sur notre PC, le menu a pris 89 secondes. Laisse la fenêtre noire ouverte et ferme les autres programmes lourds.</p></div></details>
+<details class="plus"><summary>Le mod semble absent</summary><div><p>Cherche la ligne <code>La cinquieme enveloppe v0.9.1</code> dans <code>MelonLoader\Latest.log</code>. Vérifie que <code>version.dll</code> se trouve à côté de <code>Schedule I.exe</code> et que la DLL de campagne se trouve directement dans <code>Mods</code>. Si nécessaire, <a href="#gestion">réinstalle le mod</a>.</p></div></details>
+<details class="plus"><summary>MelonLoader réclame .NET</summary><div><p>Rouvre l’installateur et clique sur <strong>Réinstaller ou mettre à jour</strong>. Il recherche le runtime .NET 6 x64 et l’installe s’il manque. Une autre version majeure peut coexister avec lui.</p></div></details>
+<details class="plus"><summary>Steam a mis le jeu à jour</summary><div><p>Ce mod a été essayé avec Schedule I 0.4.9f5. Si Steam a changé la version du jeu, attends la confirmation de compatibilité avant de modifier ta partie.</p></div></details>
+<details class="plus" id="vieille-partie"><summary>CaseOh n’envoie pas de texto</summary><div><p>Termine l’introduction, reviens à moins de 70 m du motel et sème la police. La campagne ne démarre pas d’elle-même dans une partie déjà avancée.</p><p>Pour l’essayer quand même, travaille sur une <strong>copie</strong> de ta partie : ferme le jeu, règle <code>DemarrerSurPartieExistante = true</code> dans <a href="#reglages">les réglages</a>, puis relance.</p></div></details>
+<details class="plus"><summary>CaseOh refuse ma marchandise</summary><div><p>Il faut le compte exact, dans des emballages qui tombent juste, avec la qualité demandée et le même produit partout. Déverrouille la case de ton inventaire. Le vrac ne passe pas.</p></div></details>
+<details class="plus"><summary>CaseOh refuse la caisse ou le sac</summary><div><p>Pour la caisse, éloigne ou bats les gardes autour du motel. Pour le sac de la banque, sème d’abord la police.</p></div></details>
+<details class="plus"><summary>La porte de la banque est fermée</summary><div><p>La banque ouvre de 8 h à 18 h. En dehors de ces heures, passe par la porte de service, dans la ruelle. Après un échec, le coffre attend 7 jours de jeu.</p></div></details>
+<details class="plus"><summary>Gaston n’est pas au casino</summary><div><p>Dans la bêta coop 2, il ne vient pas tous les soirs. S’il y a un mot plié sur sa chaise, repasse un autre soir. Dans le solo, il est toujours là, une fois la première campagne finie.</p></div></details>
+<details class="plus"><summary>Le char de l’encan n’a plus d’obus</summary><div><p>Sors du terrain quelques secondes. Il revient à sa place avec le plein.</p></div></details>
+<details class="plus"><summary>Impossible d’acheter ou de revendre un véhicule</summary><div><p>Tu peux avoir un seul exemplaire par modèle, et sa place doit être libre. Pour vendre, sors du véhicule. Dans la bêta coop 2, vide aussi le coffre.</p></div></details>
+<details class="plus" id="piles"><summary>Je veux garder les piles normales</summary><div><p>Les piles ordinaires montent à 99 dans toutes les parties. Les objets uniques et les limites déjà supérieures restent inchangés. Ferme le jeu, règle <code>TailleDesPiles = 0</code> dans <code>UserData\CinquiemeEnveloppe.cfg</code>, puis relance.</p></div></details>
+<details class="plus"><summary>Mon ami et moi, on ne voit pas le même objectif</summary><div><p>Attendez 20 secondes, puis comparez avec <kbd>F6</kbd>. Vérifiez que les deux PC ont la bêta 2. L’invité peut quitter et rejoindre par la liste d’amis Steam.</p></div></details>
 </div>
-<div><h2 id="copies">Tes sauvegardes</h2>
-<p>Les copies datées se trouvent dans <code>Documents\Schedule I - copies de sauvegarde</code>, ou dans le dossier Documents de OneDrive si Windows l’utilise. Pour ouvrir le dossier utilisé par le jeu, appuie sur <strong>Windows + R</strong>, colle le chemin ci-dessous et valide.</p>
-<div class="cmd" style="margin-top:14px"><code>%USERPROFILE%\AppData\LocalLow\TVGS\Schedule I\Saves</code><button type="button" aria-label="Copier le chemin des sauvegardes">Copier</button></div>
-<p style="margin-top:14px">La restauration est manuelle. Ferme le jeu, conserve une copie séparée du dossier actuel et récupère uniquement la partie voulue à son emplacement d’origine. Après retrait, évite d’enregistrer une partie qui contient des objets du mod.</p>
-<h3>État de la version</h3>
-<p>La 0.9.1 est une version de test. Les contrôles sur PC sont décrits dans les <a href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/tag/v0.9.1">notes de version</a>. Une campagne complète à vitesse normale et la compatibilité avec d’autres configurations restent à confirmer.</p></div>
-</div></section>
+<p id="aucun" hidden>Aucun symptôme ne correspond. Essaie un autre mot, ou cherche dans tout le guide avec le champ du sommaire.</p>
+<h3 id="reglages">Changer les réglages</h3>
+<p>Ferme le jeu et ouvre <code>UserData\CinquiemeEnveloppe.cfg</code> avec le Bloc-notes, dans le dossier du jeu. Le fichier apparaît après le premier lancement.</p>
+<div class="tab"><table><thead><tr><th scope="col">Réglage</th><th scope="col">Ce qu’il fait</th></tr></thead><tbody>
+<tr><td><code>Gangs = false</code></td><td>Plus d’attaques, de guetteurs ni de pression.</td></tr>
+<tr><td><code>RenfortsDePolice = false</code></td><td>Seulement la police normale du jeu.</td></tr>
+<tr><td><code>TailleDesPiles = 0</code></td><td>Les piles normales du jeu.</td></tr>
+<tr><td><code>SecondesParReplique = 6</code></td><td>Des scènes plus lentes. La valeur de départ est 4,5.</td></tr>
+<tr><td><code>CasinoDuMod = false</code></td><td>Les machines d’origine du casino.</td></tr>
+<tr><td><code>TelephoneDuMod = false</code></td><td>Le téléphone d’origine.</td></tr>
+<tr><td><code>DecorAllege = true</code></td><td>Moins de lumières et de petits détails, pour un PC plus lent.</td></tr>
+<tr><td><code>Volume = 0.8</code></td><td>Le son des armes et des moteurs, de 0 à 1.</td></tr>
+<tr><td><code>CarboneBleuTrainees = false</code></td><td>Aucune traînée bleue à l’écran.</td></tr>
+<tr><td><code>VieDesPersonnages = false</code></td><td><span class="v">Bêta coop 2</span> Les personnages restent à leur poste.</td></tr>
+<tr><td><code>FraisGarage = false</code></td><td><span class="v">Bêta coop 2</span> Ni carburant ni stationnement.</td></tr>
+</tbody></table></div>
+<p>Les touches du char, de l’hélicoptère et de F8 se changent aussi dans ce fichier.</p>
+<nav class="pied" aria-label="Chapitre précédent ou suivant"><a class="b2" href="#copies">Précédent : Sauvegardes</a><span>Page 15 sur 17</span><a class="b2" href="#securite">Suivant : Alertes Windows</a></nav>
+</section>
+
+<section class="ch" id="securite" aria-labelledby="t-securite">
+<h2 id="t-securite" tabindex="-1"><i aria-hidden="true">16</i> <span>Alertes Windows</span></h2>
+<p class="intro">L’installateur est récent et <strong>sans signature numérique</strong>. Windows peut manquer d’informations sur son origine. Le titre de la fenêtre te dit dans quel cas tu es.</p>
+<div class="note"><p><strong>En cas de blocage, arrête l’installation.</strong> Garde tes protections actives. Une empreinte identique confirme que tu as le fichier publié, sans garantir son innocuité.</p></div>
+<details class="plus" id="smartscreen" open><summary>« Windows a protégé votre ordinateur »</summary><div>
+<p>SmartScreen tient compte de la réputation du fichier et de son éditeur. Cette version peut encore être peu connue. Cet avertissement seul ne permet pas de conclure à une infection.</p>
+<p>Ferme l’alerte. Vérifie la <a href="#fichiers">source et l’empreinte du fichier</a>. Si le doute persiste, attends une version vérifiée par ton système.</p>
+<p><a href="https://support.microsoft.com/fr-fr/windows/security/windows-security/app-browser-control-in-the-windows-security-app">Comprendre SmartScreen chez Microsoft</a></p></div></details>
+<details class="plus" id="editeur"><summary>« Éditeur inconnu »</summary><div>
+<p>Le contrôle de compte d’utilisateur peut apparaître si le dossier Steam exige des droits supplémentaires. Sans signature, Windows ne peut pas certifier qui a publié ce programme.</p>
+<p>Refuse toute demande inattendue ou dont tu ne peux pas vérifier l’origine. Le composant .NET 6, s’il manque, provient de Microsoft et fait l’objet d’une vérification séparée.</p>
+<p><a href="https://support.microsoft.com/fr-fr/windows/security/user-account-control-settings">Les demandes d’autorisation de Windows</a></p></div></details>
+<details class="plus" id="antivirus"><summary>Menace détectée ou fichier en quarantaine</summary><div>
+<p>Si ton antivirus donne un nom de menace, n’ouvre pas le fichier. Laisse-le en quarantaine. Ne crée pas d’exclusion et n’essaie pas l’archive ZIP pour contourner l’alerte.</p>
+<p>Dans <strong>Sécurité Windows</strong>, ouvre <strong>Historique de protection</strong> et relève le nom de la détection, le fichier et la date. Masque les informations personnelles avant de signaler le problème.</p>
+<p><a href="https://support.microsoft.com/fr-fr/windows/security/windows-security/protection-history-in-the-windows-security-app">Consulter l’historique de protection chez Microsoft</a></p></div></details>
+<details class="plus" id="smart-app-control"><summary>Contrôle intelligent des applications</summary><div>
+<p>Sous Windows 11, le contrôle intelligent des applications (Smart App Control) peut bloquer cet installateur non signé sans proposer de bouton pour continuer. Si cela arrive, laisse la protection active et arrête l’installation.</p>
+<p><a href="https://support.microsoft.com/fr-fr/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions">Consulter l’aide de Microsoft sur Smart App Control</a></p></div></details>
+<nav class="pied" aria-label="Chapitre précédent ou suivant"><a class="b2" href="#aide">Précédent : Si ça bloque</a><span>Page 16 sur 17</span><a class="b2" href="#questions">Suivant : Questions fréquentes</a></nav>
+</section>
+
+<section class="ch" id="questions" aria-labelledby="t-questions">
+<h2 id="t-questions" tabindex="-1"><i aria-hidden="true">17</i> <span>Questions fréquentes</span></h2>
+<details class="plus"><summary>Est-ce vraiment gratuit ?</summary><div><p>Oui. C’est un mod de fans, gratuit et non officiel. Il faut seulement avoir Schedule I sur Steam.</p></div></details>
+<details class="plus"><summary>Puis-je continuer ma partie actuelle ?</summary><div><p>Garde-la telle quelle et commence une nouvelle partie pour l’histoire. Il existe un réglage pour lancer la campagne dans une partie avancée, à essayer <a href="#vieille-partie">sur une copie seulement</a>.</p></div></details>
+<details class="plus"><summary>L’histoire du jeu continue-t-elle ?</summary><div><p>Oui. Les quêtes du jeu et celles du mod avancent côte à côte.</p></div></details>
+<details class="plus"><summary>Faut-il acheter le char pour finir ?</summary><div><p>Non. L’assaut se fait aussi à pied, et la fin est la même.</p></div></details>
+<details class="plus"><summary>Peut-on jouer à deux ?</summary><div><p>Oui, avec la <a href="#coop">bêta coop 0.10.0-beta.2</a> sur les deux PC. Gardez vos sauvegardes solo à part. La synchronisation à distance reste expérimentale.</p></div></details>
+<details class="plus"><summary>Est-ce que ça marche avec mes autres mods ?</summary><div><p>L’installateur les laisse en place, mais la compatibilité avec chacun reste à vérifier.</p></div></details>
+<details class="plus"><summary>Pourquoi certains textes sont-ils en anglais ?</summary><div><p>Ce sont des indications du jeu d’origine. Les dialogues du mod sont en français.</p></div></details>
+<details class="plus"><summary>La version est-elle finie ?</summary><div><p>La 0.9.1 est une version de test. Les contrôles sur PC sont décrits dans les <a href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/tag/v0.9.1">notes de version</a>. Une campagne complète à vitesse normale et la compatibilité avec d’autres configurations restent à confirmer.</p></div></details>
+<nav class="pied" aria-label="Chapitre précédent ou suivant"><a class="b2" href="#securite">Précédent : Alertes Windows</a><span>Page 17 sur 17</span><a class="b2" href="#haut">Haut du guide</a></nav>
+</section>
+
 </main>
-<footer><div class="in"><p>Mod de fans gratuit et non officiel. Schedule I appartient à TVGS. MelonLoader est de LavaGang et S1API de ifBars. Les illustrations montrent le mod en jeu et l’installateur R3 avec un dossier de démonstration.</p><a href="index.html">Retour à l’accueil</a></div></footer>
-
-<dialog id="grand" aria-labelledby="legende"><header><strong id="legende"></strong><button type="button" autofocus>Fermer ×</button></header><img alt=""></dialog>
+<footer class="sombre"><p>Mod de fans gratuit et non officiel. Schedule I appartient à TVGS. MelonLoader est de LavaGang et S1API de ifBars. Les illustrations montrent le mod en jeu, l’installateur R3 et celui de la bêta 2 avec un dossier de démonstration.</p><p><a href="index.html">Retour à l’accueil</a></p></footer>
+</div>
+<dialog id="grand" aria-labelledby="legende"><header><strong id="legende"></strong><button class="lien" type="button" autofocus>Fermer</button></header><img alt=""></dialog>
 <script src="lien.js"></script>
 <script>
 {
-const mod = document.getElementById("mod");
-// Le lien de la version reste utilisable si le chargement de lien.js échoue.
-const direct = mod.getAttribute("href");
-const url = direct; // Même version que le fichier et son empreinte, y compris après une nouvelle publication.
-if (url) {
-  mod.href = url;
-  mod.removeAttribute("aria-disabled");
-  mod.classList.remove("off");
-  mod.textContent = "Télécharger le solo pour Windows";
-} else {
-  mod.textContent = "Téléchargement en attente de validation";
+const $ = id => document.getElementById(id), tous = (s, r = document) => [...r.querySelectorAll(s)];
+const racine = document.documentElement, main = $("pages"), menu = $("sommaire"), rouleau = menu.querySelector("nav"), barre = $("barre-menu");
+const range = (c, v) => { try { return v === undefined ? localStorage.getItem(c) : localStorage.setItem(c, v); } catch { return null; } };
+// Seul ou à deux : le choix vient de l'adresse, sinon du dernier passage.
+const ETAT = { solo: "Tu vois les étapes du solo 0.9.1.", ami: "Vous voyez les étapes de la bêta coop 2, à installer sur les deux PC." };
+function mode(m, garder) {
+racine.classList.remove("m-solo", "m-ami"); racine.classList.add("m-" + m);
+tous(".choix a").forEach(a => a.dataset.choix === m ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+$("etat").textContent = ETAT[m];
+if (garder) {
+range("c5-guide-mode", m);
+const u = new URL(location); u.searchParams.set("mode", m); history.replaceState(history.state, "", u);
 }
-for (const b of document.querySelectorAll(".cmd button")) b.onclick = async () => {
-  try { await navigator.clipboard.writeText(b.previousElementSibling.textContent); b.textContent = "Copié"; }
-  catch { window.getSelection()?.selectAllChildren(b.previousElementSibling); b.textContent = "Texte sélectionné"; }
-  setTimeout(() => b.textContent = "Copier", 2000);
+}
+const modeActuel = () => racine.classList.contains("m-ami") ? "ami" : "solo";
+mode(modeActuel());
+document.addEventListener("click", e => {
+const a = e.target.closest("[data-choix]");
+if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+e.preventDefault(); mode(a.dataset.choix, true);
+if (a.hash) aller($(a.hash.slice(1)).querySelector("h2"));
+});
+// Une ancre peut être dans une fiche fermée ou dans l'autre mode.
+function montrer(el) {
+const bloc = el.closest("[data-m]");
+if (bloc && bloc.dataset.m !== modeActuel()) mode(bloc.dataset.m);
+for (let d = el.closest("details"); d; d = d.parentElement.closest("details")) if (!d.matches(".rev") || d === el) d.open = true;
+}
+function versAncre() {
+let el = null;
+try { el = $(decodeURIComponent(location.hash.slice(1))); } catch {}
+if (el && main.contains(el)) { montrer(el); el.scrollIntoView(); }
+}
+addEventListener("hashchange", versAncre);
+document.addEventListener("click", e => {
+const a = e.target.closest('a[href^="#"]');
+if (!a) return;
+const el = $(a.hash.slice(1));
+if (el) { if (main.contains(el)) montrer(el); fermer(false); if (a.hash === location.hash) el.scrollIntoView(); }
+});
+// Le chapitre au milieu de l'écran allume son onglet.
+const liens = new Map(tous("#chapitres a").map(a => [a.hash.slice(1), a]));
+const vus = new Set(), chapitres = tous(".ch");
+const oeil = new IntersectionObserver(l => {
+l.forEach(e => e.isIntersecting ? vus.add(e.target) : vus.delete(e.target));
+const ici = chapitres.find(c => vus.has(c));
+if (!ici) { if (scrollY < innerHeight * .5) { liens.forEach(a => a.removeAttribute("aria-current")); $("ici").textContent = "Le guide"; } return; }
+liens.forEach((a, id) => {
+if (id !== ici.id) return a.removeAttribute("aria-current");
+if (a.hasAttribute("aria-current")) return;
+a.setAttribute("aria-current", "true"); $("ici").textContent = a.textContent.replace(/^(\d+)/, "$1 · ");
+if (getComputedStyle(menu).position === "sticky") rouleau.scrollTop = a.offsetTop - rouleau.clientHeight / 2;
+});
+}, { rootMargin: "-35% 0px -64% 0px" });
+chapitres.forEach(c => oeil.observe(c));
+// Sommaire plein écran au téléphone.
+function fermer(retour = true) {
+if (!menu.classList.contains("ouvert")) return;
+menu.classList.remove("ouvert"); racine.classList.remove("ouvre"); main.inert = false;
+barre.setAttribute("aria-expanded", "false"); $("mot").textContent = "Sommaire";
+if (retour) barre.focus();
+}
+barre.onclick = () => {
+if (menu.classList.contains("ouvert")) return fermer();
+menu.classList.add("ouvert"); racine.classList.add("ouvre"); main.inert = true;
+barre.setAttribute("aria-expanded", "true"); $("mot").textContent = "Fermer"; menu.scrollTop = 0;
 };
-
+matchMedia("(min-width:1080px)").addEventListener("change", () => fermer(false));
+// Recherche dans la page, rien ne sort du navigateur. Les révélations restent hors de l'index.
+const plat = s => s.normalize("NFC").replace(/[^\x00-\x7f]/g, c => c.normalize("NFD")[0]).replace(/[’'\u00a0\s]/g, " ").toLowerCase();
+let index;
+function indexer() {
+index = [];
+const lire = (n, u, chap, m) => {
+for (const c of n.childNodes) {
+if (c.nodeType === 3) { if (u) u.texte += c.data; continue; }
+if (c.nodeType !== 1 || c.matches("script,.pied,.rev>div,svg,[aria-hidden=true],output")) continue;
+const mm = c.dataset.m || m;
+if (c.matches("h2,h3,h4,summary")) {
+const t = c.querySelector("h3") || (c.tagName === "H2" ? c.lastElementChild : c);
+u = { el: c, titre: t.innerText?.trim() || t.textContent.trim(), chap, texte: "", lieu: plat(c.querySelector(".ou")?.textContent || ""), m: mm };
+if (c.closest(".rev")) u.titre = "Une révélation, dans « " + chap + " »";
+index.push(u);
+} else if (c.tagName === "DETAILS") lire(c, u, chap, mm);
+else { if (u) u.texte += " "; if (/^(DIV|SECTION|OL|UL|LI|DL|FIGURE|TABLE|TBODY|THEAD|TR|TD|TH|DT|DD|P)$/.test(c.tagName)) { const x = lire(c, u, chap, mm); if (x && c.tagName !== "SECTION") u = x; } else if (u) u.texte += c.textContent; }
+}
+return u;
+};
+for (const c of chapitres) lire(c, null, liens.get(c.id).lastChild.textContent.trim());
+for (const u of index) { u.titre = u.titre.replace(/\s+/g, " "); u.texte = u.texte.replace(/\s+/g, " "); u.texte = u.texte.trim(); u.t = plat(u.titre); u.x = plat(u.texte); }
+}
+const champ = $("recherche"), liste = $("resultats"), compte = $("compte");
+function extrait(u, mots) {
+const p = Math.max(0, Math.min(...mots.map(m => { const i = u.x.indexOf(m); return i < 0 ? 1e9 : i; })) - 40), d = p > 1e6 ? 0 : p;
+let a = d ? u.x.indexOf(" ", d) + 1 : 0, z = u.x.length > a + 125 ? u.x.lastIndexOf(" ", a + 125) : u.x.length, bout = u.texte.slice(a, z), bx = u.x.slice(a, z), s = document.createElement("span"), i = 0;
+if (a) s.append("… ");
+while (i < bout.length) {
+let j = -1, l = 0;
+for (const m of mots) { const k = bx.indexOf(m, i); if (k >= 0 && (j < 0 || k < j)) { j = k; l = m.length; } }
+if (j < 0) { s.append(bout.slice(i)); break; }
+s.append(bout.slice(i, j)); const k = document.createElement("mark"); k.textContent = bout.slice(j, j + l); s.append(k); i = j + l;
+}
+if (z < u.x.length) s.append(" …");
+return s;
+}
+function chercher() {
+const q = plat(champ.value).trim(), mots = q.split(" ").filter(Boolean);
+const actif = q.length > 1 || /^[a-z]$/.test(q);
+$("chapitres").hidden = actif; liste.hidden = !actif; liste.replaceChildren();
+if (!actif) { compte.textContent = ""; return; }
+if (!index) indexer();
+const ici = modeActuel();
+const r = index.filter(u => (!u.m || u.m === ici) && mots.every(m => u.t.includes(m) || u.x.includes(m) || u.lieu.includes(m)))
+.map(u => ({ u, n: mots.reduce((s, m) => s + (u.t.startsWith(m) ? 9 : u.t.includes(" " + m) ? 7 : u.t.includes(m) ? 4 : 0) + (u.lieu.includes(m) ? 10 : 0) + (/^f\d+$/.test(m) && u.chap === "Commandes" ? 6 : 0) + (u.x.includes(" " + m) ? 2 : u.x.includes(m) ? 1 : 0), 0) + (u.x.includes(q) ? 2 : 0) }))
+.sort((a, b) => b.n - a.n).slice(0, 14);
+compte.textContent = r.length ? r.length + (r.length > 1 ? " passages trouvés" : " passage trouvé") : "Rien trouvé. Essaie un seul mot, par exemple « banque » ou « F6 ».";
+for (const { u } of r) {
+const li = document.createElement("li"), a = document.createElement("a"), b = document.createElement("b"), c = document.createElement("span");
+a.href = "#" + (u.el.closest("[id]:not(h2)")?.id || ""); b.textContent = u.titre; c.textContent = u.chap;
+a.append(b); if (u.chap !== u.titre) a.append(c); a.append(extrait(u, mots));
+a.onclick = e => { e.preventDefault(); e.stopPropagation(); aller(u.el); };
+li.append(a); liste.append(li);
+}
+}
+function aller(el) {
+fermer(false); montrer(el);
+const id = el.closest("[id]:not(h2)")?.id; if (id) history.pushState(null, "", "#" + id);
+el.scrollIntoView(); if (el.tagName !== "SUMMARY") el.tabIndex = -1; el.focus({ preventScroll: true });
+el.classList.remove("trouve"); void el.offsetWidth; el.classList.add("trouve");
+}
+champ.addEventListener("input", chercher);
+champ.closest("form").addEventListener("submit", e => { e.preventDefault(); liste.querySelector("a")?.click(); });
+menu.addEventListener("keydown", e => {
+if (liste.hidden || !["ArrowDown", "ArrowUp"].includes(e.key)) return;
+const l = [champ, ...tous("a", liste)], i = l.indexOf(document.activeElement);
+if (i < 0) return;
+e.preventDefault(); l[(i + (e.key === "ArrowDown" ? 1 : l.length - 1)) % l.length].focus();
+});
+document.addEventListener("keydown", e => {
+if (e.key === "Escape") {
+if (menu.contains(document.activeElement) && champ.value) { champ.value = ""; chercher(); champ.focus(); e.preventDefault(); } else fermer();
+}
+if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest("input,textarea,dialog")) {
+e.preventDefault(); if (barre.offsetParent && !menu.classList.contains("ouvert")) barre.click(); champ.focus(); champ.select();
+}
+});
+// Symptômes : filtre sur place.
+const filtre = $("symptome");
+filtre.closest("label").hidden = false;
+filtre.addEventListener("input", () => {
+const mots = plat(filtre.value).split(" ").filter(Boolean); let n = 0;
+for (const d of tous("#pannes>details")) { const oui = mots.every(m => plat(d.textContent).includes(m)); d.hidden = !oui; n += oui; }
+$("aucun").hidden = n > 0;
+});
+for (const b of tous(".cmd button")) b.onclick = async () => {
+const code = b.previousElementSibling;
+try { await navigator.clipboard.writeText(code.textContent); b.textContent = "Copié"; }
+catch { getSelection()?.selectAllChildren(code); b.textContent = "Texte sélectionné"; }
+setTimeout(() => b.textContent = "Copier", 2000);
+};
 // Le navigateur lit le fichier localement. Aucun formulaire ni envoi au serveur.
 function activerControle(input, zone, resultId, coop) {
-const localFile = document.getElementById(input);
-if (window.crypto?.subtle && window.File && File.prototype.arrayBuffer) {
-  document.getElementById(zone).hidden = false;
-  const status = document.getElementById(resultId);
-  const clearResult = () => { status.textContent = ""; delete status.dataset.result; };
-  localFile.addEventListener("click", clearResult);
-  localFile.addEventListener("cancel", clearResult);
-  localFile.addEventListener("change", async () => {
-    clearResult();
-    const file = localFile.files[0];
-    if (!file) return;
-    const show = (message, result) => {
-      const name = document.createElement("bdi");
-      name.textContent = file.name;
-      status.replaceChildren(name, " · " + message);
-      status.dataset.result = result;
-    };
-    const type = file.name.split(".").pop().toLowerCase();
-    const zip = type === "zip";
-    const reference = document.getElementById(coop ? "empreinte-coop" : (zip ? "zip" : "empreinte"));
-    const size = Number(reference.dataset.size);
-    const expected = reference.querySelector(".cmd code").textContent.trim();
-    localFile.value = "";
-    if (file.size === Number(document.getElementById(coop ? "empreinte" : "empreinte-coop").dataset.size) && type === "exe") {
-      show(coop ? "La taille correspond au solo. Vérifie ce fichier dans la section Solo." : "La taille correspond à la bêta coop. Vérifie ce fichier dans la section Bêta coop.", "stop");
-      return;
-    }
-    if ((coop ? type !== "exe" : !["exe","zip"].includes(type)) || file.size !== size) {
-      show("Ce fichier ne correspond pas à la version proposée. Ne l’ouvre pas. Vérifie le téléchargement.", "stop");
-      return;
-    }
-    localFile.disabled = true;
-    show("Calcul de l’empreinte sur cet appareil…", "wait");
-    try {
-      const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
-      const actual = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, "0")).join("");
-      if (actual === expected) {
-        show(reference.dataset.label + " identique au fichier publié. Cette comparaison ne remplace pas l’antivirus.", "ok");
-      } else {
-        show("Empreinte différente. N’ouvre pas ce fichier.", "stop");
-      }
-    } catch {
-      show("Comparaison impossible ici. Vérifie manuellement l’empreinte avant d’ouvrir le fichier.", "stop");
-    } finally { localFile.disabled = false; }
-  });
+const localFile = $(input);
+if (!(window.crypto?.subtle && window.File && File.prototype.arrayBuffer)) return;
+$(zone).hidden = false;
+const status = $(resultId), clearResult = () => { status.textContent = ""; delete status.dataset.result; };
+localFile.addEventListener("click", clearResult);
+localFile.addEventListener("cancel", clearResult);
+localFile.addEventListener("change", async () => {
+clearResult();
+const file = localFile.files[0];
+if (!file) return;
+const show = (message, result) => {
+const name = document.createElement("bdi"); name.textContent = file.name;
+status.replaceChildren(name, " · " + message); status.dataset.result = result;
+};
+const type = file.name.split(".").pop().toLowerCase();
+const reference = $(coop ? "empreinte-coop" : type === "zip" ? "zip" : "empreinte");
+const expected = reference.querySelector(".cmd code").textContent.trim();
+localFile.value = "";
+if (file.size === Number($(coop ? "empreinte" : "empreinte-coop").dataset.size) && type === "exe") {
+return show(coop ? "La taille correspond au solo. Choisis « Je joue solo » pour vérifier ce fichier." : "La taille correspond à la bêta coop. Choisis « Je joue avec un ami » pour vérifier ce fichier.", "stop");
 }
+if ((coop ? type !== "exe" : !["exe", "zip"].includes(type)) || file.size !== Number(reference.dataset.size)) {
+return show("Ce fichier ne correspond pas à la version proposée. Ne l’ouvre pas. Vérifie le téléchargement.", "stop");
 }
-activerControle("fichier-local","controle","verification",false);
-activerControle("fichier-coop","controle-coop","verification-coop",true);
-const menu = document.getElementById("sommaire");
-const openMenu = document.getElementById("ouvrir-menu");
-menu.classList.add("js");
-openMenu.hidden = false;
-function showMenu(open) {
-  menu.classList.toggle("ouvert", open);
-  openMenu.setAttribute("aria-expanded", String(open));
-  openMenu.querySelector("span").textContent = open ? "×" : "☰";
-}
-openMenu.onclick = () => showMenu(!menu.classList.contains("ouvert"));
-menu.addEventListener("click", e => { if (e.target.closest("a")) showMenu(false); });
-document.addEventListener("keydown", e => {
-  if (e.key === "Escape" && menu.classList.contains("ouvert")) {showMenu(false);openMenu.focus();}
+localFile.disabled = true;
+show("Calcul de l’empreinte sur cet appareil…", "wait");
+try {
+const digest = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+const actual = Array.from(new Uint8Array(digest), n => n.toString(16).padStart(2, "0")).join("");
+if (actual === expected) show(reference.dataset.label + " identique au fichier publié. Cette comparaison ne remplace pas l’antivirus.", "ok");
+else show("Empreinte différente. N’ouvre pas ce fichier.", "stop");
+} catch { show("Comparaison impossible ici. Vérifie manuellement l’empreinte avant d’ouvrir le fichier.", "stop"); }
+finally { localFile.disabled = false; }
 });
-document.addEventListener("click", e => { if (!menu.contains(e.target) && menu.classList.contains("ouvert")) showMenu(false); });
-const viewer = document.getElementById("grand");
-if (typeof viewer.showModal === "function") {
-  for (const link of document.querySelectorAll(".pic a")) {
-    link.addEventListener("click", e => {
-      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
-      e.preventDefault();
-      const image = viewer.querySelector("img");
-      image.src = link.href;
-      image.alt = link.querySelector("img").alt;
-      document.getElementById("legende").textContent = link.dataset.title;
-      viewer.showModal();
-    });
-  }
-  viewer.querySelector("button").onclick = () => viewer.close();
-  viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
 }
-
-const steps = [...document.querySelectorAll(".steps input")];
-const reset = document.getElementById("effacer");
-const key = i => "ce-091-pas-" + (i + 1);
+activerControle("fichier-local", "controle", "verification", false);
+activerControle("fichier-coop", "controle-coop", "verification-coop", true);
+const viewer = $("grand");
+if (viewer.showModal) {
+document.addEventListener("click", e => {
+const link = e.target.closest(".ph a");
+if (!link || e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+e.preventDefault();
+const image = viewer.querySelector("img"); image.src = link.href; image.alt = link.querySelector("img").alt;
+$("legende").textContent = link.closest("figure").querySelector("figcaption").textContent;
+viewer.showModal();
+});
+viewer.querySelector("button").onclick = () => viewer.close();
+viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
+}
+// Les quatre étapes sont partagées avec la page d'accueil.
+const steps = tous(".pas input[type=checkbox]"), reset = $("effacer"), key = i => "ce-091-pas-" + (i + 1);
 function refresh() {
-  const count = steps.filter(c => c.checked).length;
-  document.getElementById("compteur").textContent = count + " sur " + steps.length;
-  document.getElementById("avance").value = count;
-  reset.disabled = !count;
+const count = steps.filter(c => c.checked).length;
+$("compteur").textContent = count + " étape" + (count > 1 ? "s" : "") + " sur " + steps.length;
+$("avance").value = count; reset.disabled = !count;
 }
-function read() {
-  steps.forEach((c,i) => { try { c.checked = localStorage.getItem(key(i)) === "1"; } catch {} });
-  refresh();
-}
-steps.forEach((c,i) => c.addEventListener("change", () => {
-  try { localStorage.setItem(key(i), c.checked ? "1" : "0"); } catch {}
-  refresh();
-}));
-reset.addEventListener("click", () => {
-  steps.forEach((c,i) => { c.checked = false; try { localStorage.removeItem(key(i)); } catch {} });
-  refresh();
-});
+function read() { steps.forEach((c, i) => { c.checked = range(key(i)) === "1"; }); refresh(); }
+steps.forEach((c, i) => c.addEventListener("change", () => { range(key(i), c.checked ? "1" : "0"); refresh(); }));
+reset.onclick = () => { steps.forEach((c, i) => { c.checked = false; range(key(i), "0"); }); refresh(); };
 read();
-window.addEventListener("storage", read);
-window.addEventListener("pageshow", read);
+addEventListener("storage", e => { if (!e.key || e.key.startsWith("ce-091")) read(); });
+addEventListener("pageshow", read);
+// À l'impression, tout s'ouvre, sauf les révélations.
+let fermes = [];
+addEventListener("beforeprint", () => { fermes = tous("details:not([open]):not(.rev)"); fermes.forEach(d => d.open = true); });
+addEventListener("afterprint", () => { fermes.forEach(d => d.open = false); });
+if (location.hash) versAncre();
 }
 </script>
 </body>
