@@ -94,7 +94,7 @@ if (!bulle) { $("#carnet").onclick = () => carnet(!menu.classList.contains("ouve
 let minuterie = 0;
 const annonce = t => { const m = $("#message"); m.textContent = t; m.classList.add("on"); clearTimeout(minuterie); minuterie = setTimeout(() => m.classList.remove("on"), 7000); };
 const surPC = /Windows/.test(navigator.userAgent), AILLEURS = "C’est un fichier pour Windows. Ouvre cette page sur ton PC de jeu.";
-for (const b of tous("[data-coop]")) b.addEventListener("click", e => { if (!clicSimple(e)) return; tell("feu"); annonce(surPC ? "Le téléchargement part. Ton ami doit installer la même bêta, et vous jouez sur une partie d’essai." : AILLEURS); });
+for (const b of tous("[data-coop]")) b.addEventListener("click", e => { if (!clicSimple(e)) return; tell("feu"); annonce(surPC ? "Le téléchargement part. Installez la même bêta et gardez une copie de vos parties." : AILLEURS); });
 for (const b of tous("[data-mod]")) b.addEventListener("click", e => {
   if (!clicSimple(e)) return;
   tell("feu");
