@@ -219,7 +219,10 @@ footer{position:relative;z-index:1;display:grid;gap:1.2rem;background:var(--nuit
   h2{font-size:clamp(2rem,min(10.6vw,8svh),7rem)}.pas h2{font-size:clamp(1.6rem,min(8.9vw,7svh),6rem)}
   #accueil .mot{gap:.9em}.titre{font-size:clamp(2.2rem,min(12.9vw,10svh),9rem);margin-top:.1em}.accroche{font-size:1.1em}
   .cible{position:static;align-self:flex-start;margin-bottom:auto;margin-left:.2rem}
-  .charge #sceau{right:50%;top:40svh}.charge .cible{visibility:hidden}
+  .charge #sceau{position:fixed;inset:0 0 auto;translate:none;height:3px;z-index:6;background:linear-gradient(90deg,var(--or) calc(var(--part,0)*100%),#091c15aa 0)}
+  .charge #sceau :is(svg,span){display:none}
+  html:not(.calme) #sceau.fini{animation:none}
+  .charge .cible{visibility:hidden}
   .rang:has(.btn){width:100%}#accueil .fichiers .btn,.pas .rang .btn{flex:1 1 15em}
   #accueil .mot::before{content:"";position:absolute;inset:0 calc(-1*var(--marge)) auto;height:38svh;z-index:-1;background:linear-gradient(#0b2419c7,#0b2419b8 66%,#0b241900);pointer-events:none}.btn+.key{margin-left:0}.fin{font-size:max(1rem,.94em)}
   #banque{min-height:600svh}#banque .dit{align-content:end}.acte{align-self:end;gap:.9em}.acte h3{font-size:clamp(2rem,9vw,5rem)}.butin{gap:.7em}.butin dt{font-size:1.4em}.butin dd{line-height:1.35}
