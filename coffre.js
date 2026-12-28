@@ -1,12 +1,13 @@
 // Le coffre de la Banque Meridian, mene par le defilement. u va de 0 (la section arrive) a 1 (elle s'en va) :
-// on s'approche, la foreuse traverse la porte, on passe par le trou, puis le butin apparait.
+// on s'approche, Gaston (tres mal deguise) perce la porte a la Milwaukee, on passe par le trou, puis le butin apparait.
 // Le decor fixe finit dans quelques maillages (couleurs aux sommets) ; les images sont peintes ici, rien n'est telecharge.
 import*as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { gaston,index,sacLinge } from "./gaston.js";
 
 export function coffre({ part,flat,paint,ease,rnd,calm,billMat,envelopeArt,boom,hum }) {
   const PI = Math.PI,V = (x = 0,y = 0,z = 0) => new THREE.Vector3(x,y,z);
-  const clamp = (v,a,b) => Math.min(b,Math.max(a,v)),mix = (a,b,k) => a + (b - a)*k,seg = (t,a,b) => ease((t - a)/(b - a));
+  const clamp = (v,a,b) => Math.min(b,Math.max(a,v)),near = (a,b,vite,dt) => a + (b - a)*(1 - Math.exp(-vite*dt)),mix = (a,b,k) => a + (b - a)*k,seg = (t,a,b) => ease((t - a)/(b - a));
   const [DRILL,THROUGH] = window.banque?.forage || [0.2,0.48];
   const Y = 2.7,R = 2.3,HOLE = 1.3,LONG = 3.1,FACE = 0.5,ROOM = { x: 5.5,y: 6.4,front: -0.75,back: -12.75 };
   const root = new THREE.Group(),hall = new THREE.Group(),inside = new THREE.Group(),d = new THREE.Object3D(),M = new THREE.Matrix4(),teinte = new THREE.Color();
@@ -250,6 +251,29 @@ export function coffre({ part,flat,paint,ease,rnd,calm,billMat,envelopeArt,boom,
     hall.add(ecran,plaque,quads([[0,0.02,0.55,7.4,1.5,0,1],...[-1,1].map(s => [s*12,0.02,0.35,17,1.4,0,1]),[-9.9,0.02,0.95,1.6,1.6,0,1],[6,0.02,0.95,1.6,1.6,0,1]],{ map: pied }));
     hall.add(quads([...[-1,1].flatMap(s => [8.78,12.25].map(x => [s*x,4.4,0.36,3.6,4.2,0xa8702c])),...[-5.4,5.4].map(x => [x,7.02,4.7,3.4,3.4,0xb8823a])],ADD));
   }
+  // Le mur de cote, a droite : hautes fenetres sur la nuit, guichets fermes. On ne le voit que lorsqu'on regarde Gaston.
+  {
+    const art = paint(2048,840,(g,w,h) => {
+      const m = h/10.2,y = v => h - v*m; // m : pixels par metre
+      const f = g.createLinearGradient(0,0,0,h); [[0, "#0a1f17"],[0.55, "#143f2e"],[1, "#0d2a1f"]].forEach(([t,c]) => f.addColorStop(t,c)); g.fillStyle = f; g.fillRect(0,0,w,h);
+      veine(g,0,0,w,h, "#7fae90",26,2);
+      for (let i = 0; i < 6; i++) {
+        const x = (i + 0.5)*w/6,l = 1.25*m;
+        const arche = r => { g.beginPath(); g.moveTo(x - l - r,y(2.4) + r); g.lineTo(x - l - r,y(6.4)); g.arc(x,y(6.4),l + r,PI,0); g.lineTo(x + l + r,y(2.4) + r); g.closePath(); g.fill(); };
+        g.fillStyle = "#b98a3a"; arche(13); g.fillStyle = "#3a210f"; arche(8);
+        const c = g.createLinearGradient(0,y(7.7),0,y(2.4)); [[0, "#0d2740"],[0.6, "#23577a"],[0.86, "#6d8f8a"],[1, "#d9a860"]].forEach(([t,k]) => c.addColorStop(t,k)); g.fillStyle = c; arche(0);
+        g.save(); g.beginPath(); g.rect(x - l,y(7.7),l*2,5.3*m); g.clip(); g.fillStyle = "#0c1f2c"; for (let k = 0; k < 7; k++) { const a = alea(30,90),b = alea(0.7,2.6)*m,q = x - l + k*l*0.32; g.fillRect(q,y(2.4) - b,a*0.6,b); g.fillStyle = "#ffd68a"; for (let n = 0; n < 5; n++) if (alea() < 0.6) g.fillRect(q + 5 + (n % 2)*12,y(2.4) - b + 10 + n*17,5,7); g.fillStyle = "#0c1f2c"; } g.restore();
+        g.fillStyle = "#3a210f"; g.fillRect(x - 4,y(7.6),8,5.2*m); for (const v of [3.7,5,6.4]) g.fillRect(x - l,y(v) - 3,l*2,6);
+        // Entre les fenetres : pilastre et lampe.
+        const p = i*w/6; g.fillStyle = "#4a2813"; g.fillRect(p - 24,0,48,h); g.fillStyle = "#6e3c1d"; g.fillRect(p - 17,0,34,h); g.fillStyle = "#d9a441"; g.fillRect(p - 28,y(1.75),56,7); g.fillRect(p - 28,y(9.1),56,9);
+        const r = g.createRadialGradient(p,y(4.6),0,p,y(4.6),150); r.addColorStop(0, "rgba(255,206,128,.75)"); r.addColorStop(0.2, "rgba(255,190,100,.28)"); r.addColorStop(1, "rgba(255,180,90,0)"); g.fillStyle = r; g.fillRect(p - 150,y(4.6) - 150,300,300); g.fillStyle = "#fff0c8"; g.beginPath(); g.ellipse(p,y(4.6),11,19,0,0,7); g.fill();
+      }
+      g.fillStyle = "#43230f"; g.fillRect(0,y(1.6),w,1.6*m); g.fillStyle = "#6e3c1d"; for (let i = 0; i < 24; i++) g.fillRect(i*w/24 + 7,y(1.4),w/24 - 14,1.05*m); g.fillStyle = "#d9a441"; g.fillRect(0,y(1.6),w,6); g.fillStyle = "#1c0e06"; g.fillRect(0,y(0.18),w,0.18*m);
+    });
+    const mur = new THREE.Mesh(new THREE.PlaneGeometry(25,10.2),std(rue,0.7,0,{ map: art,emissive: 0xffffff,emissiveMap: art,emissiveIntensity: 0.42 }));
+    mur.position.set(18.4,5.1,12.5); mur.rotation.y = -PI/2; mur.renderOrder = 2;
+    hall.add(mur);
+  }
   const siren = new THREE.MeshStandardMaterial({ color: 0x5a120b,emissive: 0xff2a14,emissiveIntensity: 0,roughness: 0.25 });
   hall.add(many(new THREE.SphereGeometry(0.21,24,12,0,TAU,0,PI/2).rotateX(PI/2),siren,[[-3.8,5.2,0.46],[3.8,5.2,0.46]],false));
   const rouges = quads([[-3.8,5.2,0.8,3,3,0xff2a14],[3.8,5.2,0.8,3,3,0xff2a14]],ADD);
@@ -326,11 +350,11 @@ export function coffre({ part,flat,paint,ease,rnd,calm,billMat,envelopeArt,boom,
   for (let i = 0; i < 90; i++) gravats.setColorAt(i,teinte.set([0x8d8877,0x6d695d,0xa5672f,0x59665f][i % 4]));
   hall.add(gravats,copeaux);
 
-  // ---- La foreuse : son axe vise le centre de la porte, la pointe du foret est a l'origine ----
+  // ---- La perceuse : une Milwaukee sans fil, une meche bien trop grosse. L'axe vise le centre de la porte, la pointe est a l'origine ----
 
-  const rig = new THREE.Group(),tool = new THREE.Group(),bit = new THREE.Group();
+  const rig = new THREE.Group(),tool = new THREE.Group(),bit = new THREE.Group(),quai = new THREE.Group(),PLANCHE = 0.95;
   {
-    const ORANGE = 0xd9701c,core = new THREE.ConeGeometry(HOLE - 0.13,LONG,48).rotateX(-PI/2);
+    const core = new THREE.ConeGeometry(HOLE - 0.13,LONG,48).rotateX(-PI/2);
     pose("metal",core,0x65716b,0,0,LONG/2);
     const flute = phase => {
       const p = [],ix = [],steps = 260,at = (t,r,z) => { const a = t*4.5*TAU + phase; p.push(Math.cos(a)*r,Math.sin(a)*r,z); };
@@ -341,40 +365,44 @@ export function coffre({ part,flat,paint,ease,rnd,calm,billMat,envelopeArt,boom,
     bit.add(part(mergeGeometries([flute(0),flute(PI)]),std(rue,0.22,0.92,{ color: 0xdde5e0,side: THREE.DoubleSide })));
     // Des plaquettes de carbure sur les deux helices.
     for (const ph of [0,PI]) for (let i = 6; i < 40; i++) { const t = i/40,a = t*4.5*TAU + ph,r = (HOLE - 0.15)*t + Math.min(0.15,t*0.5); pose("metal",boite(0.05,0.1*(0.5 + t),0.07),i % 3 ? OR2 : 0x3a3128,Math.cos(a)*r,Math.sin(a)*r,t*LONG - 0.02,0,0,a); }
-    pose("metal",rond([[0.9,3.05],[1.03,3.12],[1.03,3.5],[0.93,3.56],[0.93,4.0],[1.03,4.06],[1.03,4.4],[0.9,4.45]],48),0x8f9a94);
-    pose("metal",barre(0.99,0.99,1.3,48),0x7c8882,0,0,3.74); for (const z of [3.2,4.22]) pose("metal",tore(1.0,0.05,48,8),0xb9c4be,0,0,z);
-    for (let i = 0; i < 6; i++) { ici.makeRotationZ(i*PI/3); pose("metal",bloc(0.34,0.16,0.66,0.03),0x3b4640,0,1.01,3.72); pose("metal",tube(0.05,0.05,0.05,6),ACIER,0,1.11,3.56); pose("metal",tube(0.05,0.05,0.05,6),ACIER,0,1.11,3.88); }
-    ici.identity(); coule(bit,dehors);
+    pose("metal",rond([[1.14,3.06],[1.19,3.12],[1.19,3.2],[1.05,3.27],[0.5,3.31],[0.3,3.36],[0.17,3.38]],56),0x8f9a94); for (let i = 0; i < 8; i++) { const a = i/8*TAU; pose("metal",barre(0.05,0.05,0.07,6),ACIER,Math.cos(a)*0.8,Math.sin(a)*0.8,3.31); }
+    // Le mandrin tourne avec la meche.
+    pose("metal",barre(0.13,0.13,0.3,6),ACIER,0,0,3.42); pose("metal",rond([[0.15,3.5],[0.24,3.56],[0.26,3.6]],40),0x8f9a94); pose("mat",rond([[0.26,3.6],[0.275,3.64],[0.275,3.88],[0.25,3.92]],40),0x1a1d1c); for (let i = 0; i < 18; i++) { const a = i/18*TAU; pose("mat",boite(0.022,0.03,0.22),0x2c3130,Math.cos(a)*0.276,Math.sin(a)*0.276,3.76,0,0,a + PI/2); }
+    coule(bit,dehors);
 
-    const ruban = carreaux(paint(512,64,(g,w,h) => { g.fillStyle = "#f2c230"; g.fillRect(0,0,w,h); g.fillStyle = "#18211d"; for (let x = -64; x < w; x += 64) { g.beginPath(); g.moveTo(x,h); g.lineTo(x + 32,h); g.lineTo(x + 64,0); g.lineTo(x + 32,0); g.fill(); } nuage(g,0,0,w,h,["#4a3a1a77", "#1a140c66"],26,8,40); for (let i = 0; i < 60; i++) { g.fillStyle = i % 2 ? "#6b655a" : "#2a251d"; g.fillRect(alea()*w,alea()*h,alea(2,16),alea(1,4)); } }),1);
-    tool.add(bit,part(barre(1.26,1.26,0.44,64),std(rue,0.5,0.2,{ map: ruban }),0,0,4.98));
-    pose("mat",rond([[1.1,4.4],[1.26,4.42],[1.26,4.74],[1.1,4.8]],48),NOIR); pose("use",barre(1.2,1.2,0.36,48),0x39433e,0,0,4.6); pose("use",barre(1.17,1.17,1.9,56),ORANGE,0,0,6.1); pose("use",rond([[1.17,7.05],[1.12,7.2],[0.86,7.46],[0.5,7.5],[0.5,7.78],[0.001,7.8]],48),0x39433e);
-    for (const z of [5.24,7.02]) { pose("metal",tore(1.19,0.045,56,8),0x8f9a94,0,0,z); for (let i = 0; i < 14; i++) { const a = i/14*TAU; pose("metal",barre(0.045,0.045,0.1,6),ACIER,Math.cos(a)*1.2,Math.sin(a)*1.2,z); } }
-    for (let i = 0; i < 16; i++) { const a = i/16*TAU; if (Math.sin(a) > 0.72 || Math.sin(a) < -0.72 || Math.cos(a) < -0.9) continue; ici.makeRotationZ(a - PI/2); pose("mat",bloc(0.1,0.16,1.4,0.02),0x1d2622,0,1.2,6.12); }
+    // Le corps : bague de couple, carter, moteur rouge, poignee et batterie.
+    const RM = 0xd3121b,NM = 0x17191a,GM = 0x4b5150;
+    pose("mat",rond([[0.24,3.92],[0.29,3.95],[0.29,4.08],[0.27,4.11]],44),NM); for (let i = 0; i < 20; i++) { const a = i/20*TAU; pose("mat",boite(0.03,0.02,0.1),GM,Math.cos(a)*0.291,Math.sin(a)*0.291,4.015,0,0,a + PI/2); }
+    pose("metal",rond([[0.27,4.1],[0.31,4.15],[0.33,4.3],[0.34,4.34]],44),0x6f7775);
+    pose("laque",rond([[0.34,4.34],[0.36,4.38],[0.365,4.74],[0.35,4.86],[0.29,4.95],[0.001,4.98]],48),RM);
+    pose("mat",rond([[0.372,4.8],[0.36,4.88],[0.3,4.97],[0.2,5],[0.001,5.01]],48),NM); for (let i = 0; i < 9; i++) pose("mat",boite(0.34,0.012,0.014),GM,0,-0.12 + i*0.03,5.008);
+    pose("mat",bloc(0.2,0.07,0.5,0.025),NM,0,0.36,4.52); pose("laque",bloc(0.13,0.03,0.12,0.01),RM,0,0.405,4.45); // selecteur de vitesse
+    for (const s of [-1,1]) { pose("mat",bloc(0.05,0.27,0.62,0.02),NM,s*0.345,0.0,4.55); for (let i = 0; i < 4; i++) pose("mat",boite(0.012,0.13,0.012),GM,s*0.371,0,4.775 + i*0.022); }
+    // Poignee inclinee, gachette, socle, batterie.
+    ici.makeTranslation(0,-0.3,4.6).multiply(M.clone().makeRotationX(-0.16));
+    pose("laque",bloc(0.19,0.74,0.27,0.05),RM,0,-0.3,0); pose("mat",bloc(0.205,0.6,0.17,0.05),NM,0,-0.32,0.07); for (let i = 0; i < 7; i++) pose("mat",boite(0.21,0.014,0.13),GM,0,-0.14 - i*0.055,0.07); pose("mat",bloc(0.12,0.2,0.1,0.03),NM,0,-0.08,-0.15); pose("laque",bloc(0.1,0.17,0.09,0.03),RM,0,-0.09,-0.19);
     ici.identity();
-    // Dessus : poignee, phare de travail. Flanc gauche : boitier, manometre, plaque.
-    pose("metal",cable([[0,1.1,5.5],[0,1.52,5.55],[0,1.6,6.1],[0,1.52,6.65],[0,1.1,6.7]],0.05),0x8f9a94); pose("mat",barre(0.075,0.075,0.6,16),NOIR,0,1.59,6.1);
-    pose("metal",boite(0.08,0.36,0.08),ACIER2,-0.34,1.32,4.62); pose("use",barre(0.13,0.22,0.34,24),ORANGE,-0.34,1.58,4.6); pose("lueur",barre(0.19,0.19,0.02,24),0xfff4d8,-0.34,1.58,4.425);
-    ici.makeRotationZ(PI/2 + 0.16); pose("use",bloc(0.62,0.22,0.9,0.04),0x4a554f,0,1.24,6.1); pose("metal",tube(0.17,0.17,0.08,28),OR,0.12,1.38,5.86); pose("lueur",tube(0.14,0.14,0.085,28),0xf3ead2,0.12,1.38,5.86); pose("mat",boite(0.012,0.02,0.12),ROUGE,0.14,1.425,5.89,0,0.7); for (const [z,h] of [[6.12,0x9e2117],[6.3,0x2f7f4c]]) pose("laque",tube(0.055,0.05,0.08,18),h,0.12,1.38,z); pose("metal",tube(0.02,0.02,0.22,10),ACIER,-0.14,1.42,6.22,0.5); pose("laque",bille(0.045),ROUGE,-0.14,1.52,6.28);
-    ici.identity();
-    // Durites et cables : ils pendent, puis filent au sol.
-    pose("mat",cable([[-0.85,0.7,4.7],[-1.35,0.95,5.1],[-1.5,0.3,5.7],[-1.36,-0.5,6.5],[-0.7,-0.6,7.5]],0.055),NOIR); pose("mat",cable([[-0.95,0.35,4.7],[-1.5,0.35,5.2],[-1.6,-0.35,5.9],[-1.3,-0.95,6.9],[-0.4,-1.4,7.8]],0.045),0x7a1a10);
-    pose("mat",cable([[0,0.1,7.7],[-0.1,0.1,8.3],[-0.2,-1.4,8.9],[0.6,-2.55,9.2],[4,-2.6,8.6],[12,-2.6,9.4]],0.085,60),NOIR); pose("mat",cable([[0.2,-0.1,7.7],[0.3,-0.3,8.2],[0.5,-1.7,8.5],[1.4,-2.58,8.7],[5,-2.62,9.2],[12,-2.62,8.8]],0.06,60),0xc98a1e); for (const [x,y,z] of [[-0.85,0.7,4.66],[-0.95,0.35,4.66],[0,0.1,7.8]]) pose("metal",barre(0.09,0.09,0.14,6),OR,x,y,z);
-    // Le chariot roule sur les rails.
-    for (const z of [5.3,6.9]) { pose("use",bloc(3.44,0.22,0.34,0.03),0x2f3934,0,-0.98,z); for (const x of [-1,1]) { pose("metal",tube(0.15,0.15,0.1,20),ACIER,x*1.73,-1.04,z,0,0,PI/2); pose("metal",bloc(0.16,0.42,0.4,0.02),OR2,x*1.42,-0.8,z); vis(x*1.42,-0.72,z + 0.2,0.04,ACIER); } pose("use",rond([[1.24,-0.12],[1.24,0.12],[1.1,0.12]],40),0x2f3934,0,0,z); }
+    pose("laque",bloc(0.36,0.14,0.66,0.045),RM,0,-1.0,4.7); pose("mat",bloc(0.4,0.09,0.7,0.03),NM,0,-1.09,4.7); pose("mat",bloc(0.44,0.24,0.74,0.05),NM,0,-1.23,4.7); for (const s of [-1,1]) { pose("laque",bloc(0.02,0.05,0.62,0.008),RM,s*0.222,-1.3,4.7); for (let i = 0; i < 4; i++) pose("lueur",boite(0.012,0.022,0.03),i < 3 ? 0x7dff8a : 0x24402a,s*0.226,-1.335 + 0.17,4.92 - i*0.05); }
+    pose("lueur",bloc(0.13,0.05,0.02,0.008),0xfff6dd,0,-1.0,4.362);
     coule(tool,dehors);
-    for (const x of [-1.55,1.55]) {
-      pose("metal",boite(0.24,0.05,7.8),ACIER,x,-1.11,5.4); pose("metal",boite(0.07,0.2,7.8),ACIER2,x,-1.22,5.4); pose("metal",boite(0.24,0.05,7.8),ACIER,x,-1.34,5.4);
-      for (let i = 0; i < 60; i++) pose("metal",boite(0.05,0.05,0.06),0x8f9a94,x*0.88,-1.09,1.7 + i*0.125);
-      for (const z of [1.75,5.4,8.9]) { pose("use",bloc(0.2,1.12,0.2,0.02),ORANGE,x,-1.92,z); pose("metal",tube(0.055,0.055,0.34,14),ACIER,x,-2.5,z); for (let i = 0; i < 4; i++) pose("metal",tore(0.057,0.01,14,5),ACIER2,x,-2.4 - i*0.05,z,PI/2); pose("use",bloc(0.62,0.07,0.62,0.015),0x2f3934,x,-Y + 0.05,z); for (const a of [-0.22,0.22]) for (const b of [-0.22,0.22]) pose("metal",tube(0.04,0.04,0.05,6),ACIER,x + a,-Y + 0.11,z + b); pose("metal",boite(0.3,0.12,0.26),0x2f3934,x,-1.42,z); }
-      pose("use",bloc(0.1,0.1,3.8,0.02),ORANGE,x,-1.92,3.6,0.2); pose("use",bloc(0.1,0.1,3.7,0.02),ORANGE,x,-1.92,7.15,-0.2);
-    }
-    for (const z of [1.75,5.4,8.9]) pose("use",bloc(3,0.12,0.12,0.02),0x2f3934,0,-2.2,z);
-    // Par terre : une caisse a outils et une meche usee.
-    pose("use",bloc(0.9,0.42,0.46,0.03),ROUGE,-2.75,-Y + 0.21,2.5,0,0.5); pose("use",bloc(0.94,0.1,0.5,0.03),0x7d1710,-2.75,-Y + 0.46,2.5,0,0.5); pose("metal",tore(0.16,0.022,20,8,PI),ACIER,-2.75,-Y + 0.5,2.5,0,0.5);
-    pose("metal",new THREE.ConeGeometry(0.2,0.9,20),0x4a4038,-2.4,-Y + 0.2,3.5,PI/2,0,0.7); pose("metal",tube(0.15,0.15,0.4,20),ACIER2,-2.0,-Y + 0.2,3.98,PI/2,0,0.7);
-    coule(rig,dehors);
-    rig.add(tool,quads([[0,-Y + 0.025,5.4,5,10,0,1],[-2.75,-Y + 0.026,2.5,1.5,1.2,0,1]],{ map: pied }));
+    const marque = paint(640,200,(g,w,h) => { g.textAlign = "center"; g.textBaseline = "middle"; g.font = "italic 900 134px 'Arial Black', Barlow, Arial, sans-serif"; g.fillStyle = "#ffffff"; g.fillText("Milwaukee",w/2,h/2,w - 24); }),volts = paint(320,160,(g,w,h) => { g.fillStyle = "#d3121b"; g.fillRect(0,0,w,h); g.textAlign = "center"; g.textBaseline = "middle"; g.font = `700 132px ${TITRE}`; g.fillStyle = "#ffffff"; g.fillText("M18",w/2,h/2 + 6); });
+    for (const s of [-1,1]) for (const [t,l,h,x,y,z] of [[marque,0.5,0.156,0.3715,0.02,4.49],[volts,0.26,0.13,0.2215,-1.19,4.6]]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(l,h),std(rue,0.5,0,{ map: t,transparent: true,emissive: 0xffffff,emissiveMap: t,emissiveIntensity: 0.18 })); m.position.set(s*x,y,z); m.rotation.y = s*PI/2; tool.add(m); }
+    tool.add(bit);
+
+    // Son chariot : des madriers, des tubes, quatre roulettes. Sa caisse a outils le trahit.
+    const H = PLANCHE - Y,CX2 = -0.25,CZ = 5.05;
+    for (let i = 0; i < 6; i++) pose("bois",bloc(1.9,0.07,0.29,0.012),i % 2 ? 0x9a6a38 : 0x8a5a30,CX2,H - 0.035,CZ - 0.76 + i*0.304);
+    for (const x of [-0.88,0.88]) { pose("use",bloc(0.08,0.1,1.86,0.015),0x39433e,CX2 + x,H - 0.12,CZ); for (const z of [-0.85,0.85]) { pose("metal",tube(0.045,0.045,0.66,14),ACIER2,CX2 + x,H - 0.44,CZ + z); pose("mat",tube(0.13,0.13,0.08,22),NOIR,CX2 + x,-Y + 0.13,CZ + z,0,0,PI/2); pose("metal",tube(0.05,0.05,0.1,14),ACIER,CX2 + x,-Y + 0.13,CZ + z,0,0,PI/2); pose("metal",bloc(0.14,0.05,0.16,0.01),OR2,CX2 + x,-Y + 0.27,CZ + z); } pose("use",bloc(0.05,0.05,1.8,0.012),ROUGE,CX2 + x,H - 0.44,CZ,0.33); }
+    for (const z of [-0.85,0.85]) { pose("use",bloc(1.8,0.1,0.08,0.015),0x39433e,CX2,H - 0.12,CZ + z); pose("use",bloc(1.8,0.05,0.05,0.012),0x39433e,CX2,H - 0.58,CZ + z); }
+    { const x = CX2 - 0.52,z = CZ - 0.55,y = H; pose("laque",bloc(0.62,0.3,0.32,0.03),0xb3261a,x,y + 0.15,z,0,0.12); pose("laque",bloc(0.64,0.07,0.34,0.02),0x7d1710,x,y + 0.33,z,0,0.12); pose("metal",tore(0.11,0.016,18,8,PI),ACIER,x,y + 0.36,z,0,0.12);
+      const t = image(0.4,0.16,paint(500,200,(g,w,h) => { g.fillStyle = "#fff6dc"; g.fillRect(0,0,w,h); g.fillStyle = "#14231b"; g.textAlign = "center"; g.font = `700 104px ${TITRE}`; g.fillText("GASTON",w*0.36,134,310); g.strokeStyle = "#c22c1e"; g.lineWidth = 14; g.beginPath(); g.moveTo(18,112); g.lineTo(346,88); g.stroke(); g.fillStyle = "#c22c1e"; g.save(); g.translate(418,132); g.rotate(-0.14); g.fillText("BOB",0,0,130); g.restore(); }),0,0,0,{ transparent: false });
+      for (const s of [-1,1]) { const q = s > 0 ? t : t.clone(); q.position.set(x + s*Math.sin(0.12)*0.166,y + 0.16,z + s*Math.cos(0.12)*0.166); q.rotation.y = 0.12 + (s < 0 ? PI : 0); quai.add(q); }
+      const b = t.clone(); b.scale.set(0.6,0.75,1); b.position.set(x - Math.cos(0.12)*0.316,y + 0.16,z + Math.sin(0.12)*0.316); b.rotation.y = 0.12 - PI/2; quai.add(b); }
+    // Une batterie de secours et son cafe.
+    pose("mat",bloc(0.24,0.16,0.4,0.03),NM,CX2 + 0.62,H + 0.08,CZ + 0.45,0,0.3); pose("laque",bloc(0.25,0.03,0.36,0.01),RM,CX2 + 0.62,H + 0.1,CZ + 0.45,0,0.3); pose("laque",tube(0.055,0.07,0.2),0xf3ead2,CX2 + 0.3,H + 0.1,CZ + 0.62); pose("mat",tube(0.075,0.072,0.03),0x5a2c14,CX2 + 0.3,H + 0.21,CZ + 0.62);
+    coule(quai,dehors);
+    quai.add(quads([[CX2,-Y + 0.025,CZ,2.9,2.9,0,1]],{ map: pied }));
+    rig.add(tool,quai);
     rig.position.y = Y;
     hall.add(rig);
   }
@@ -411,6 +439,7 @@ export function coffre({ part,flat,paint,ease,rnd,calm,billMat,envelopeArt,boom,
   // ---- L'interieur ----
 
   const bag = new THREE.Group(),fan = new THREE.Group(),letters = [];
+  let poignee = null;
   {
     const deep = ROOM.front - ROOM.back,mid = (ROOM.front + ROOM.back)/2,X = ROOM.x,B = ROOM.back;
     const room = part(boite(X*2,ROOM.y,deep),std(salle,0.8,0,{ color: 0x1d4635,side: THREE.BackSide }),0,ROOM.y/2 - 0.02,mid,false);
@@ -496,6 +525,7 @@ export function coffre({ part,flat,paint,ease,rnd,calm,billMat,envelopeArt,boom,
     }),emissive: 0x0d2414 });
     const liasse = new THREE.BoxGeometry(0.5,0.14,0.27);
     { const u = liasse.attributes.uv,zone = f => f < 2 ? [0,0.2,0.02,0.18] : f < 4 ? [0,1,0.396,1] : [0,1,0.2,0.39]; for (let i = 0; i < 24; i++) { const [a,b,c,e] = zone(i >> 2); u.setXY(i,mix(a,b,u.getX(i)),mix(c,e,u.getY(i))); } }
+    poignee = new THREE.Mesh(liasse,cash); poignee.castShadow = true; poignee.scale.setScalar(0.34);
     inside.add(lingots,many(liasse,cash,bricks));
     inside.add(quads([[0,0.03,TZ,5.6,3.2,0,1],...[[-3.5,-5.2],[3.5,-8.8],[3.6,-5.2],[-3.6,-8.8]].map(([x,z]) => [x,0.03,z,4,3.2,0,1]),[-4.7,0.03,mid,1.7,13,0,1],[4.7,0.03,mid,1.7,13,0,1]],{ map: pied }));
     inside.add(quads([...[-1,1].flatMap(s => etage.map(y => [s*3.29,y + 1.05,B + 0.2,3.4,1.5,0x9a5e1c])),[0,3.5,B + 0.2,3.6,3.6,0x8a5a1e],[1.78,1.5,TZ + 0.45,1.3,1.1,0x6a4c1a]],ADD));
@@ -533,7 +563,7 @@ export function coffre({ part,flat,paint,ease,rnd,calm,billMat,envelopeArt,boom,
     pose("mat",bloc(0.26,0.13,0.03,0.01),0x4a2a14,...peau(0,PI*0.56,0.066)); pose("mat",boite(1.5,0.02,0.62),0x070b09,0,0.1,0);
     coule(bag,dedans);
     bag.add(many(liasse,cash,Array.from({ length: 24 },(_,i) => { const x = ((i % 6) - 2.5)*0.225,h = 1 - (x/0.8) ** 2; return [x,0.17 + Math.floor(i/6)*0.075*h + alea(0,0.05),alea(-0.13,0.13),alea(-1,1),0.82,alea(-0.35,0.35),alea(-0.4,0.4)]; })));
-    bag.position.set(0,1.55,TZ);
+    bag.position.set(-0.32,1.55,TZ);
 
     // Chaque enveloppe a son groupe : enveloppeCoffre est la cinquieme, la rouge. On peut changer ce qu'il contient (0,86 sur 0,57).
     for (let i = 0; i < 5; i++) {
@@ -543,33 +573,36 @@ export function coffre({ part,flat,paint,ease,rnd,calm,billMat,envelopeArt,boom,
       letters.push(g);
       fan.add(g);
     }
-    fan.position.set(0,2,-7);
+    fan.position.set(-0.32,2,-7);
     inside.add(bag,fan);
   }
 
   // ---- Le film ----
 
-  // u, position de l'oeil, point vise, place a l'ecran.
-  const keys = [
-    [0,-7.4,1.7,17.5,0,4.1,0,0.17],[0.07,-4,2.1,13,0,3.5,0,0.17],[0.135,-1.9,2.5,9,0,2.75,0,0.16],[0.205,-4.9,3,8.4,0,2.6,1.3,0.13],
-    [0.32,-5.3,3.8,6.1,0,2.6,1.2,0.11],[0.42,-4.9,1.6,5.7,0,2.75,0.9,0.11],[0.475,-5.6,2.2,6.4,0,2.75,0.7,0.1],[0.505,-3.6,2.6,8.4,0,2.7,0.2,0.07],[0.55,-0.4,2.75,6.6,0,2.7,-1,0.03],[0.6,0,2.7,1.9,0,2.5,-5,0],
-    [0.655,-0.9,1.95,-1.7,0.1,2.2,-7.2,0.08],[0.74,-1.3,2.4,-2.7,0,1.95,-7.4,0.19],[0.86,0.5,2.6,-3,0,2.05,-7.4,0.19],[1,1.6,3.05,-2.5,0,2,-7.4,0.19]
-  ];
-  const slope = keys.map((k,i) => k.map((v,c) => i && i < keys.length - 1 ? (keys[i + 1][c] - keys[i - 1][c])/(keys[i + 1][0] - keys[i - 1][0]) : 0));
-  const path = (u,out) => {
+  // u, position de l'oeil, point vise, place a l'ecran. Au milieu : son dos, sa face, la porte, sa face encore, son dos.
+  const debut = [[0,-7.4,1.7,17.5,0,4.1,0,0.17],[0.07,-4,2.1,13.5,0,3.5,0,0.17]];
+  const fin = [[0.55,-0.4,2.75,6.6,0,2.7,-1,0.03],[0.6,0,2.7,1.9,0,2.5,-5,0],[0.655,-0.9,1.95,-1.7,0.1,2.2,-7.2,0.08],[0.74,-1.3,2.4,-2.5,0,1.95,-7.4,0.16],[0.86,0.3,2.6,-2.6,0.05,2.02,-7.4,0.16],[1,1.3,3.05,-2.2,0.05,2,-7.4,0.16]];
+  const pente = keys => ({ keys,slope: keys.map((k,i) => k.map((v,c) => i && i < keys.length - 1 ? (keys[i + 1][c] - keys[i - 1][c])/(keys[i + 1][0] - keys[i - 1][0]) : 0)) });
+  const large = pente([...debut,[0.14,-4.8,2.9,13,0.4,2.7,4,0.14],[0.2,-4.9,3.1,11.4,-0.1,2.5,4.4,0.14],[0.25,-5.7,2.9,5.6,-0.1,2.6,4.2,0.13],[0.27,-4.7,2.75,4,-0.1,2.65,5,0.12],[0.29,-4.6,2.75,3.7,-0.1,2.65,4.9,0.12],
+    [0.325,-6.3,3.4,5.2,0,2.5,2.7,0.13],[0.352,-5.2,2.2,3,-0.1,2.6,3.2,0.12],[0.37,-4.3,1.95,2.3,-0.1,2.65,3.7,0.12],[0.386,-4.3,2.05,2.4,-0.1,2.65,3.6,0.12],[0.43,-4.4,3,7.6,0,2.6,1.8,0.13],[0.476,-4.1,2.7,7.4,0,2.6,1.3,0.12],[0.505,-3.4,2.6,8.2,0.1,2.6,0.8,0.08],...fin]);
+  // Au telephone, on se met derriere lui : la porte, la perceuse et son dos tiennent dans la hauteur.
+  const haut = pente([...debut,[0.14,-2.6,3.2,12.6,0.2,2.5,4,0],[0.2,-2.7,3.3,11.4,-0.2,2.4,4.6,0],[0.25,-4.4,2.9,6.4,-0.3,2.5,4.6,0],[0.27,-4,2.75,4,-0.3,2.5,5.1,0],[0.29,-4,2.75,3.8,-0.3,2.5,5,0],
+    [0.325,-3.4,3.4,7.4,-0.1,2.4,2.9,0],[0.352,-3.9,2.2,3.4,-0.2,2.5,3.4,0],[0.37,-3.6,2,2.4,-0.3,2.5,3.8,0],[0.386,-3.6,2.1,2.5,-0.3,2.5,3.7,0],[0.43,-2.2,3.2,8,-0.1,2.5,2,0],[0.476,-2.2,2.9,7.6,-0.1,2.5,1.4,0],[0.505,-1.8,2.7,8,0,2.6,0.8,0],...fin]);
+  const path = (u,out,{ keys,slope }) => {
     let i = 0;
     while (i < keys.length - 2 && u > keys[i + 1][0]) i++;
     const a = keys[i],b = keys[i + 1],h = b[0] - a[0],t = Math.min(1,Math.max(0,(u - a[0])/h)),t2 = t*t,t3 = t2*t;
     for (let c = 1; c < 8; c++) out[c] = (2*t3 - 3*t2 + 1)*a[c] + (t3 - 2*t2 + t)*h*slope[i][c] + (3*t2 - 2*t3)*b[c] + (t3 - t2)*h*slope[i + 1][c];
     return out;
   };
-  // Trois etapes, comme dans le jeu : la plaque, le mecanisme, les gonds. Entre deux, la meche recule et refroidit.
+  // Trois etapes, comme dans le jeu : la plaque, le mecanisme, les gonds. Entre deux, la meche recule, refroidit, et Gaston nous regarde.
   const depth = [1,-0.2,-1.7,-3.45],STEP = (THROUGH - DRILL)/3;
   function drilling(u) {
     const at = Math.min(2,Math.max(0,Math.floor((u - DRILL)/STEP))),t = (u - DRILL - at*STEP)/STEP;
-    const tip = u < DRILL ? depth[0] : mix(depth[at],depth[at + 1],seg(t,0,0.8));
-    const rest = at < 2 ? Math.sin(Math.min(1,Math.max(0,(t - 0.8)/0.2))*Math.PI)*0.5 : 0;
-    return { tip,back: u < DRILL ? 0 : rest,bite: u >= DRILL && u < THROUGH && t < 0.86 ? 1 : 0,at };
+    const TRAVAIL = at < 2 ? 0.62 : 0.94,pause = u >= DRILL && at < 2 ? clamp((t - TRAVAIL)/(1 - TRAVAIL),0,1) : 0;
+    const tip = u < DRILL ? depth[0] : mix(depth[at],depth[at + 1],seg(t,0,TRAVAIL));
+    const rest = Math.min(1,Math.sin(pause*PI)*1.6)*0.5;
+    return { tip,back: u < DRILL ? 0 : rest,bite: u >= DRILL && u < THROUGH && t < TRAVAIL + 0.04 ? 1 : 0,at,pause };
   }
   const film = { eye: V(),look: V(),popAt: V(),popColor: new THREE.Color(),sx: 0,sy: 0,fov: 38,pop: 0,hemi: 0.5,key: [-5,9,10],gyro: 0,gyroColor: new THREE.Color(),shake: 0 };
   const red = new THREE.Color(0xff2a18),blue = new THREE.Color(0x2a66ff),warm = new THREE.Color(0xffc672),hot = new THREE.Color(0xff8a2e),f = [],to = V(),vise = V(),oeil = V(),but = V(),choc = { v: 0,p: 0 };
@@ -578,7 +611,7 @@ export function coffre({ part,flat,paint,ease,rnd,calm,billMat,envelopeArt,boom,
   inside.traverse(m => { if (m.castShadow) portent.push(m); });
 
   function drive(dt,clock,u,tall,aspect) {
-    const { tip,back,bite,at } = drilling(u),gone = seg(u,THROUGH + 0.012,THROUGH + 0.085),here = seg(u,0.1,0.185);
+    const { tip,back,bite,at,pause } = drilling(u),gone = seg(u,THROUGH + 0.022,THROUGH + 0.09),here = seg(u,0.1,0.185);
     const opened = seg(u,THROUGH - 0.012,THROUGH + 0.05),within = seg(u,0.6,0.67),far = u < DRILL ? (1 - seg(u,0.17,DRILL))*0.9 : 0,saut = Math.abs(u - last) > 0.1;
     if (last < THROUGH && u >= THROUGH) { boom(0.6,34,1.4); if (!calm && !saut) { flash = 1; choc.v = 5; } }
     last = u;
@@ -586,13 +619,14 @@ export function coffre({ part,flat,paint,ease,rnd,calm,billMat,envelopeArt,boom,
     inside.visible = u > 0.43 || vues < 4; hall.visible = u < 0.67 || vues < 4; vues++;
     if (ombres !== within > 0.5) { ombres = within > 0.5; for (const m of portent) m.castShadow = ombres; }
 
-    // La foreuse arrive par la droite, travaille, puis repart.
+    // Il arrive par la droite sur son chariot, perce, puis se sauve.
     power = calm ? 0 : mix(power,bite,1 - Math.exp(-7*dt));
     spin += dt*(calm ? 0 : (here > 0.6 && gone < 0.5 ? 3 : 0) + power*20);
     bit.rotation.z = -spin;
     rig.visible = here > 0.001 && gone < 0.999;
     rig.position.x = (1 - here)*15 + gone*15;
-    tool.position.z = tip + back + far + gone*3.4 + (calm ? 0 : Math.sin(clock*90)*0.012*power);
+    quai.position.z = tip + back + far + gone*3.4;
+    tool.position.z = quai.position.z + (calm ? 0 : Math.sin(clock*90)*0.012*power);
     tool.position.y = calm ? 0 : Math.sin(clock*73)*0.012*power;
     tool.rotation.z = calm ? 0 : (Math.sin(clock*61)*0.004 + Math.sin(clock*7)*0.006)*power;
     cut.tip.value = u < DRILL ? 9 : tip;
@@ -614,6 +648,7 @@ export function coffre({ part,flat,paint,ease,rnd,calm,billMat,envelopeArt,boom,
     force(rue,5,opened*(calm ? 3 : 3 + flash*12));
     for (const c of camerasV) { const cible = Math.atan2(rig.visible ? rig.position.x - c.position.x : Math.sin(clock*0.4 + c.position.x)*3 - c.position.x,4); c.rotation.y += (cible - c.rotation.y)*(calm ? 1 : 1 - Math.exp(-2*dt)); c.rotation.x = 0.42; }
     hum(power);
+    joue(dt,clock,u,{ pause,at,tall,saut });
 
     // Le contact entre le foret et la plaque crache des etincelles, du blanc au rouge.
     const contact = HOLE*Math.min(1,Math.max(0.05,(FACE - tip)/LONG));
@@ -687,7 +722,7 @@ export function coffre({ part,flat,paint,ease,rnd,calm,billMat,envelopeArt,boom,
     bag.scale.setScalar(tall ? 1 : 1.15);
 
     // La camera et la lumiere. L'oeil suit le film avec un peu de retard ; un saut dans la page la recale d'un coup.
-    path(u,f);
+    path(u,f,tall ? haut : large);
     const wide = tall ? 1.62 : Math.min(1.35,Math.max(1,1.7/aspect)),k = mix(wide,1,seg(u,0.47,0.6)) - 1;
     but.set(f[4],f[5],f[6]); to.set(f[1] + (f[1] - f[4])*k,f[2] + (f[2] - f[5])*k,f[3] + (f[3] - f[6])*k);
     if (calm || saut || !cale) { oeil.copy(to); vise.copy(but); cale = true; } else { oeil.lerp(to,1 - Math.exp(-5.5*dt)); vise.lerp(but,1 - Math.exp(-8*dt)); }
@@ -713,5 +748,67 @@ export function coffre({ part,flat,paint,ease,rnd,calm,billMat,envelopeArt,boom,
     film.gyroColor.copy(beat > 0.5 ? red : blue);
     return film;
   }
-  return { root,drive };
+
+  // ---- Gaston. Dehors il perce, dedans il remplit son sac de linge sale. Tout depend de u : remonter la page le fait reculer ----
+
+  let lui = null,gars = null,sac = null,doigt = null,lieu = -1,vuNous = 0,bravo = 0;
+  const eclairage = { k: { value: rue.k.value },p: { value: rue.p.value },c: { value: rue.c.value } },GP = 1.3,cibleG = V(),loc = V();
+  function invite(patron) {
+    lui = gaston(patron,{ paint,habille: m => eclaire(m.clone(),eclairage) });
+    lui.deguise(true);
+    gars = new THREE.Group(); gars.scale.setScalar(GP); gars.add(lui.corps);
+    sac = sacLinge(paint); sac.traverse(m => { if (m.isMesh) m.material = eclaire(m.material,salle); });
+    sac.position.set(0.01,0.93,0.02); poignee.scale.setScalar(0.34/GP);
+    doigt = index(); doigt.material = eclaire(doigt.material,eclairage);
+    gars.add(sac,poignee,doigt);
+    lieu = -1; quai.add(gars); joue(0.05,0,last,{ pause: 0,at: 0,tall: false,saut: true });
+  }
+  // Un point du chantier (repere de la foreuse), vu par lui.
+  const versLui = (x,y,z,out) => out.set((x - gars.position.x)/GP,(tool.position.y + y - gars.position.y)/GP,(tool.position.z + z - quai.position.z - gars.position.z)/GP);
+  function joue(dt,clock,u,{ pause,at,tall,saut }) {
+    if (!lui) return;
+    const { ca,buste,tete,regard,G,D,pieds,etat,squelette } = lui,ici2 = u > 0.578 ? 1 : 0,t = calm ? 0.6 : clock;
+    let net = calm || saut;
+    if (ici2 !== lieu) {
+      lieu = ici2; net = true;
+      (lieu ? inside : quai).add(gars);
+      const L = lieu ? salle : rue; for (const k of ["k","p","c"]) eclairage[k].value = L[k].value;
+      sac.visible = !!lieu; poignee.visible = false;
+      etat.assis = lieu; G.w = D.w = G.vw = D.vw = G.pw = D.pw = 0; G.rou = lieu ? 0 : 1.2; D.rou = lieu ? 0.6 : 0.2;
+      if (lieu) { Object.assign(ca,{ x: 0,z: 0,cap: -0.12,hx: 0,hz: -0.345,hy: 0.475,y: 0.475 }); buste.bp = -0.04; }
+      else { gars.position.set(-0.3,PLANCHE - Y,5.32); Object.assign(ca,{ x: 0,z: 0,cap: PI,hx: 0,hz: 0.05,hy: 0.72,y: 0.72 }); }
+    }
+    if (lieu) {
+      // Assis au bout de la table, il bourre son sac. Les gyrophares arrivent : il fait celui qui n'est pas la.
+      gars.position.set(tall ? 0.98 : 1.4,1.08 - 0.375*GP,-6.15);
+      const fige = seg(u,0.8,0.83),k = calm ? 0.9 : clock*0.75 % 1,va = k < 0.4 ? 1 - ease(k/0.4) : ease((k - 0.4)/0.35);
+      vuNous = near(vuNous,u > 0.78 || Math.sin(t*0.7) > 0.72 ? 1 : 0,5,dt);
+      loc.copy(film.eye); gars.worldToLocal(loc); regard.set(-0.12,0.75,0.5).lerp(loc,net ? 1 : vuNous);
+      G.p.set(0.05,0.965,0.03);
+      cibleG.set(mix(-0.4,-0.03,va),mix(0.56,1.07,va) + Math.sin(va*PI)*0.07,mix(-0.12,0.05,va));
+      if (fige > 0.01) { const a = ca.cap + tete.y; cibleG.lerp(loc.set(Math.sin(a)*0.25 - 0.02,1.06,-0.27 + Math.cos(a)*0.25),fige); }
+      D.p.lerp(cibleG,net ? 1 : 1 - Math.exp(-16*dt));
+      poignee.visible = !calm && fige < 0.5 && k > 0.38 && k < 0.8; poignee.position.copy(D.poing).add(loc.set(-0.02,-0.02,0.07)); poignee.rotation.set(0.3,0.4,0.2);
+      buste.p = 0.13 - fige*0.05; buste.y = -0.05;
+      pieds.forEach((f,i) => Object.assign(f,{ x: f.s*0.11,z: 0.03 + (calm ? 0 : Math.sin(t*2.1 + i*2.2)*0.05*(1 - fige)),cap: f.s*0.12,haut: 0.02 + i*0.015,bas: 0.28 }));
+    } else {
+      const nous = u < DRILL ? 1 : Math.max(Math.min(1,Math.sin(pause*PI)*3),seg(u,THROUGH,THROUGH + 0.008)),force2 = calm ? 0 : power;
+      vuNous = near(vuNous,nous,9,dt); bravo = near(bravo,seg(u,THROUGH - 0.004,THROUGH + 0.004),10,dt);
+      loc.copy(film.eye); gars.worldToLocal(loc);
+      regard.set(0.1,1.15,-2.2).lerp(loc,nous > 0.4 ? 1 : 0);
+      ca.cap = PI + vuNous*0.42; ca.x = -vuNous*0.05 + Math.sin(clock*71)*0.004*force2; ca.hz = 0.05 - force2*0.03; ca.hy = 0.74;
+      buste.p = 0.2 + power*0.1 - vuNous*0.1 - bravo*0.12; buste.y = vuNous*0.12; buste.r = Math.sin(clock*9)*0.03*force2; tete.vr = Math.sin(clock*47)*0.12*force2 + vuNous*0.1;
+      // La main droite reste sur la gachette. La gauche pousse, fait « chut », nous chasse, puis fete ca.
+      versLui(0.02,-0.52,4.66,D.p);
+      versLui(-0.13,0.03,5.06,cibleG);
+      const p = Math.min(1,Math.sin(pause*PI)*2.4);
+      if (p > 0.01) { const a = ca.cap + tete.y; cibleG.lerp(at ? loc.set(-0.62 + Math.sin(t*11)*0.1,1.3,-0.2) : loc.set(Math.sin(a)*0.25 - Math.sin(a + PI/2)*0.03,1.29,Math.cos(a)*0.25 - 0.03),p); }
+      if (bravo > 0.01) cibleG.lerp(loc.set(-0.36,1.66 + Math.sin(t*13)*0.07,-0.08),bravo);
+      G.p.lerp(cibleG,net ? 1 : 1 - Math.exp(-(p > 0.01 || bravo > 0.01 ? 9 : 26)*dt)); G.rou = near(G.rou,p > 0.3 ? 0.2 : 1.2,8,dt);
+      pieds.forEach((f,i) => Object.assign(f,{ x: f.s*-0.15,z: i ? 0.15 : -0.05,cap: PI + f.s*0.2 + vuNous*0.18,haut: 0,bas: 0 }));
+    }
+    squelette(net ? 0.4 : dt,net);
+    const chut = lieu ? seg(u,0.8,0.83) : at ? 0 : Math.min(1,Math.sin(pause*PI)*2.4); doigt.visible = chut > 0.6; doigt.position.copy(lieu ? D.poing : G.poing); doigt.rotation.set(0,0,lieu ? -0.12 : 0.1);
+  }
+  return { root,drive,invite };
 }

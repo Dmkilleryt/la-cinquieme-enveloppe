@@ -7,8 +7,10 @@ import { eclat } from "./eclat.js";
 import { decors, GAP } from "./decors.js";
 import { coffre } from "./coffre.js";
 import { decorRoute } from "./route.js";
+import { chenilles } from "./chenilles.js";
 import { decorGarage } from "./garage.js";
 import { fabrique, rat } from "./enveloppe.js";
+import { patron, gaston } from "./gaston.js";
 
 // Les lettres peintes dans le decor ont besoin de la police du site.
 await Promise.race([Promise.allSettled([document.fonts.load("700 60px 'Barlow Condensed'"), document.fonts.load("600 30px Barlow"), document.fonts.load("400 60px Shrikhand")]), new Promise(r => setTimeout(r, 1500))]);
@@ -339,10 +341,18 @@ function frameFor() {
 const mouse = new THREE.Vector2(0.25, 0.15), ray = new THREE.Raycaster();
 addEventListener("pointermove", e => {
   mouse.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2);
+  viseChaise(e);
   if (drag !== null) { spin = (e.clientX - drag) * 0.012; cars[car].yaw += spin; drag = e.clientX; wake(); }
 });
 addEventListener("pointerdown", e => { if (stage === "garage" && plan === "garage" && !e.target.closest("a,button")) drag = e.clientX; });
 for (const end of ["pointerup", "pointercancel"]) addEventListener(end, () => drag = null);
+// Au casino, la chaise de Gaston se touche. index.html choisit ce qu'il en dit.
+function viseChaise(e) {
+  const oui = stage === "casino" && wantedStage === "casino" && !!salon && !e.target.closest?.("a,button,#haut") && (ray.setFromCamera(mouse, camera), salon.visee(ray.ray));
+  document.documentElement.classList.toggle("vise", oui);
+  return oui;
+}
+addEventListener("click", e => { mouse.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2); if (viseChaise(e)) document.dispatchEvent(new CustomEvent("chaise-touchee")); });
 addEventListener("click", e => {
   if (stage !== "route" || wantedStage !== "route" || e.target.closest("a,button,input,video,summary")) return;
   mouse.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2);
@@ -390,6 +400,7 @@ function driveRoad(dt) {
       if ((dust += dt) > 0.11) { dust = 0; puff(v.set(Math.random() < 0.5 ? -1.4 : 1.4, 0.25, -3.9), new THREE.Vector3(rnd(-0.6, 0.6), rnd(0.4, 1), -4), 1.5, 1.5, 0xc9a87c); }
     }
   }
+  tank.chenilles?.avance(dt, speed);
   for (const m of envelopes) {
     const u = m.userData, s = clock * 1.05 + u.phase, pose = m === envelopes[4] ? mix(0.18, 1, ease((film3 - 2.6) / 2.4)) : 1;
     m.position.set(u.home.x, u.home.y + (calm ? 0 : Math.sin(s) * 0.4 * pose), u.home.z);
@@ -485,28 +496,31 @@ function resize() {
 // Chaque plateau se prepare par petits morceaux, une image ou une matiere a la fois : la page ne fige jamais.
 const prets = new Map(), attends = ms => new Promise(r => setTimeout(r, ms));
 let hate = false; // quelqu'un attend deja devant l'iris
+async function parMorceaux(racine, decor = scene) {
+  const vus = new Set(), taches = [], programmes = [];
+  racine.traverse(o => {
+    for (const m of [o.material].flat()) {
+      if (!m) continue;
+      for (const v of Object.values(m)) if (v?.isTexture && v.image && !vus.has(v)) { vus.add(v); taches.push(() => renderer.initTexture(v)); }
+      const cle = m.uuid + !!o.isInstancedMesh + !!o.instanceColor;
+      if (!vus.has(cle)) { vus.add(cle); taches.push(() => programmes.push(renderer.compileAsync(o, camera, decor))); }
+    }
+  });
+  let debut = performance.now();
+  for (const t of taches) {
+    if (lost) return;
+    t();
+    if (performance.now() - debut > (hate ? 12 : 4)) { await attends(hate ? 0 : 30); debut = performance.now(); }
+  }
+  await Promise.race([Promise.all(programmes), attends(8000)]);
+}
 function prepare(nom) {
   if (prets.has(nom)) return prets.get(nom);
   const suivi = { ok: false };
   prets.set(nom, suivi);
   suivi.fin = (async () => {
-    if (nom !== "banque") await Promise.race([Promise.allSettled(later), attends(5000)]);
-    const vus = new Set(), taches = [], programmes = [];
-    stages[nom].traverse(o => {
-      for (const m of [o.material].flat()) {
-        if (!m) continue;
-        for (const v of Object.values(m)) if (v?.isTexture && v.image && !vus.has(v)) { vus.add(v); taches.push(() => renderer.initTexture(v)); }
-        const cle = m.uuid + !!o.isInstancedMesh + !!o.instanceColor;
-        if (!vus.has(cle)) { vus.add(cle); taches.push(() => programmes.push(renderer.compileAsync(o, camera, scene))); }
-      }
-    });
-    let debut = performance.now();
-    for (const t of taches) {
-      if (lost) return;
-      t();
-      if (performance.now() - debut > (hate ? 12 : 4)) { await attends(hate ? 0 : 30); debut = performance.now(); }
-    }
-    await Promise.race([Promise.all(programmes), attends(8000)]);
+    await Promise.race([nom === "banque" ? invite() : Promise.allSettled(later), attends(5000)]);
+    await parMorceaux(stages[nom]);
   })().catch(() => {}).then(() => { suivi.ok = true; });
   return suivi;
 }
@@ -547,7 +561,7 @@ document.addEventListener("visibilitychange", () => document.hidden ? pause() : 
 addEventListener("blur", pause);
 addEventListener("pagehide", pause);
 addEventListener("resize", () => { if (!lost) { resize(); wake(); } });
-for (const name of ["pageshow", "scroll", "focus", "pointerdown", "voiture", "gaston", "son"])
+for (const name of ["pageshow", "scroll", "focus", "pointerdown", "voiture", "gaston", "chaise", "son"])
   addEventListener(name, wake, { passive: true });
 resize();
 
@@ -597,7 +611,7 @@ function tick(ms) {
     }
   }
   else if (stage === "banque") {
-    heist = window.FIGE?.coffre ?? near(heist, window.banque.lis(), calm ? 60 : 6, dt);
+    heist = near(heist, window.banque.lis(), calm ? 60 : 6, dt);
     window.banque.montre(heist);
     film = bank.drive(dt, clock, heist, tall, camera.aspect);
     hemi.intensity = film.hemi;
@@ -616,7 +630,6 @@ function tick(ms) {
   let r = lens.r * (tall ? ({ garage: 2, atelier: 1.72 }[stage] || 1.55) : clamp(1.7 / camera.aspect, 1, 1.35));
   if (stage === "garage") r *= mix(0.62, 1, clamp((cars[car].long - 2.4) / 2.3, 0, 1));
   if (stage !== "route" || scrollY > innerHeight * 0.4) film3 = DUREE;
-  else if (window.FIGE?.intro !== undefined) film3 = window.FIGE.intro * DUREE;
   else if (film3 < DUREE) film3 = Math.min(DUREE, film3 + dt * (presse ? 4.5 : 1));
   const a = lens.a + sway * 0.05;
   eye.set(lens.x + Math.sin(a) * r, lens.h * (tall ? 1.2 : 1), Math.cos(a) * r + lens.z * 0.3);
@@ -705,6 +718,7 @@ const j = await load("josephine");
 tank.root.add(j.scene);
 j.scene.traverse(o => { if (o.isMesh && o.name.startsWith("Ch") && o.geometry.index) tank.coque = o; });
 if (tank.coque) repeint(tank.coque);
+if (tank.coque) tank.chenilles = chenilles({ tank, coque: tank.coque, paint, rnd, calm });
 tank.turret = find(j.scene, "Tourelle");
 tank.gun = find(j.scene, "Canon");
 if (tank.turret) { let t; tank.turret.traverse(o => { if (!t && o.isMesh && o.name.startsWith("Tour")) t = o; }); if (t?.geometry.index) nettoie(t); }
@@ -723,28 +737,33 @@ const later = cars.map(c => load(c.file).then(g => {
   g.scene.traverse(o => { if (o.isMesh && o.name.startsWith("Roue")) c.wheels.push(o); });
   if (c.file === "micro") plus.park(g.scene);
 }));
-// Le casino : son code et le modele de Gaston, a une section et demie de distance. Un echec se reprend au passage suivant.
+// Gaston sert deux fois : au coffre, puis au casino.
+const vieux = load("gaston").then(g => g.scene);
+let taille = null, invitation = null;
+const gabarit = () => vieux.then(m => taille ||= patron(m));
+const invite = () => invitation ||= gabarit().then(p => { if (!lost) { bank.invite(p); wake(); } }).catch(e => console.warn("Gaston n'est pas venu.", e));
+if (calm) invite();
+// Le casino : son code, a une section et demie de distance. Un echec se reprend au passage suivant.
 let enRoute = false;
 const annonce = detail => document.dispatchEvent(new CustomEvent("gaston-etat", { detail }));
 async function ouvreCasino() {
   if (salon || enRoute || lost) return;
   enRoute = true;
   try {
-    const [module, g] = await Promise.all([import("./casino.js"), load("gaston"), Promise.race([document.fonts.load("400 60px Shrikhand").catch(() => {}), new Promise(r => setTimeout(r, 1500))])]);
+    const [module, p] = await Promise.all([import("./casino.js"), gabarit(), Promise.race([document.fonts.load("400 60px Shrikhand").catch(() => {}), new Promise(r => setTimeout(r, 1500))])]);
     if (lost) return;
-    const neuf = module.casino({ part, paint, ease, rnd, calm, boom, modele: g.scene, annonce });
-    // On prepare les matieres et les images avant d'ouvrir l'iris, avec les lumieres du casino.
-    if (!lost && !calm && scene.fog && stage !== "casino") {
-      neuf.root.traverse(o => { for (const m of [o.material].flat()) for (const k of ["map", "emissiveMap", "normalMap", "roughnessMap"]) if (m?.[k]) renderer.initTexture(m[k]); });
-      const ombre = key.castShadow;
-      key.castShadow = false;
-      const pret = renderer.compileAsync(neuf.root, camera, scene);
-      key.castShadow = ombre;
-      await pret;
+    const neuf = module.casino({ part, paint, ease, rnd, calm, boom, lui: gaston(p, { paint }), annonce });
+    // On prepare les matieres et les images avant d'ouvrir l'iris, avec les lumieres du casino : la lampe de la table fait les ombres, pas la grande.
+    if (!lost && !calm && scene.fog) {
+      const banc = new THREE.Scene(), grande = key.clone();
+      banc.environment = scene.environment; banc.fog = scene.fog; grande.castShadow = false;
+      banc.add(hemi.clone(), grande, pop.clone(), gyro.clone());
+      neuf.root.traverse(o => { if (o.isLight) banc.add(o.clone()); });
+      hate = wantedStage === "casino";
+      await parMorceaux(neuf.root, banc);
     }
     casino.add(neuf.root);
     salon = neuf;
-    window.casinoEssai = neuf.essai;
     wake();
   } catch (e) { console.warn("Le casino n'a pas ouvert.", e); }
   enRoute = false;

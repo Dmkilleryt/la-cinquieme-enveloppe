@@ -546,7 +546,7 @@ export function decors({ part,flat,paint,ease,calm,boom }) {
     const [s,span] = steps[index],before = s.t;
     s.t = calm ? span - 0.5 : s.t + dt;
     if (s.t > span) s.t = 0;
-    s.t = window.FIGE?.pas ?? s.t; // arret sur image, pour les essais
+    s.t = s.t; // arret sur image, pour les essais
     if (s === three && before < 2.05 && s.t >= 2.05) boom(0.3,46,0.7);
     if (s === one && before < 3.35 && s.t >= 3.35) boom(0.25,60,0.5);
     s.run(s.t,clock);

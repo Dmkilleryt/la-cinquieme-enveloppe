@@ -3,8 +3,9 @@
 // Charge par scene.js seulement a l'approche de la section. Tout le temps passe par drive(dt) : rien ne tourne quand la section n'est pas a l'ecran.
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { sacLinge } from "./gaston.js";
 
-export function casino({ part, paint, ease, rnd, calm, boom, modele, annonce }) {
+export function casino({ part, paint, ease, rnd, calm, boom, lui, annonce }) {
   const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), PI = Math.PI;
   const mix = (a, b, k) => a + (b - a) * k, clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const near = (a, b, vite, dt) => mix(a, b, 1 - Math.exp(-vite * dt));
@@ -289,7 +290,7 @@ export function casino({ part, paint, ease, rnd, calm, boom, modele, annonce }) 
 
   // ---- Le fauteuil et son petit mot ----
 
-  const chaise = new THREE.Group(), ASSISE = 0.375;
+  const chaise = new THREE.Group(), fauteuil = new THREE.Group(), ASSISE = 0.375; // le fauteuil bouge dans la chaise quand on y touche
   {
     const rouge = 0x6b0f1a, fonce = 0x470a12, r = 0.29, e = 0.05, a = 1.15, b = 0.03;
     pose("velours", bloc(0.6, 0.13, 0.54, 0.045, 4), rouge, 0, ASSISE - 0.13, 0.01); pose("velours", bloc(0.62, 0.08, 0.57, 0.02), fonce, 0, ASSISE - 0.2, 0);
@@ -299,7 +300,8 @@ export function casino({ part, paint, ease, rnd, calm, boom, modele, annonce }) 
     pose("metal", new THREE.TubeGeometry(new THREE.CatmullRomCurve3(Array.from({ length: 25 }, (_, i) => { const t = PI / 2 - 1.2 + i / 24 * 2.4; return V(Math.cos(t) * 0.325, ASSISE + 0.575, 0.02 - Math.sin(t) * 0.325); })), 40, 0.012, 8), OR);
     for (let y = 0; y < 3; y++) for (let i = 0; i < 5 - y % 2; i++) { const t = PI / 2 + (i - (4 - y % 2) / 2) * 0.42; pose("metal", new THREE.SphereGeometry(0.0105, 8, 6), OR, Math.cos(t) * 0.262, ASSISE + 0.14 + y * 0.15, 0.02 - Math.sin(t) * 0.262); }
     for (const x of [-1, 1]) for (const z of [-1, 1]) pose("metal", tube(0.013, 0.022, ASSISE - 0.19, 12), OR, x * 0.25, (ASSISE - 0.19) / 2, z * 0.22, z * -0.1, 0, x * 0.1);
-    coule(chaise);
+    coule(fauteuil);
+    chaise.add(fauteuil);
     root.add(chaise);
   }
   const mot = new THREE.Group();
@@ -402,145 +404,16 @@ export function casino({ part, paint, ease, rnd, calm, boom, modele, annonce }) 
   const liasse = new THREE.Group();
   { const m = new THREE.MeshStandardMaterial({ map: billetArt, roughness: 0.8 }), t = new THREE.MeshStandardMaterial({ color: 0x9cc79a, roughness: 0.9 }); liasse.add(part(boite(0.168, 0.03, 0.074), [t, t, m, m, t, t]), part(boite(0.03, 0.033, 0.077), new THREE.MeshStandardMaterial({ color: 0xf5dfa0, roughness: 0.7 }))); liasse.visible = false; root.add(liasse); }
 
-  // ---- Le corps : quinze os remis a plat, puis poses par calcul ----
+  // Le sac du coffre, quand il arrive deguise.
+  const sac = sacLinge(paint);
+  sac.position.y = -3;
+  root.add(sac);
 
-  // Ordre des os dans le modele : bassin, dos, tete, bras gauche (3), bras droit (3), jambe gauche (3), jambe droite (3).
-  let peau = null;
-  modele.traverse(o => { if (o.isSkinnedMesh) peau = o; });
-  // Dans le modele, au repos, les mains sont soudees aux hanches : la veste s'etirait des qu'il levait un bras.
-  // Les lambeaux de veste restes avec la main reviennent au corps, puis on coupe la soudure (0,07 m sous l'aisselle et plus bas).
-  function decolle(geo) {
-    const { position: pos, skinIndex: si, skinWeight: sw } = geo.attributes, ix = geo.index.array, n = pos.count, BAS = 1.07;
-    const camp = i => { let m = 0, b = 0; for (let k = 0; k < 4; k++) { const w = sw.getComponent(i, k); if (w > m) { m = w; b = si.getComponent(i, k); } } return b < 3 || b > 8 ? 0 : b < 6 ? 1 : 2; };
-    const camps = Uint8Array.from({ length: n }, (_, i) => camp(i)), par = new Int32Array(n), vus = new Map(), taille = new Int32Array(n);
-    const pont = t => { const [a, b, c] = [ix[t], ix[t + 1], ix[t + 2]]; return (camps[a] !== camps[b] || camps[b] !== camps[c]) && Math.min(pos.getY(a), pos.getY(b), pos.getY(c)) < BAS; };
-    const chef = i => { while (par[i] !== i) i = par[i] = par[par[i]]; return i; };
-    for (let i = 0; i < n; i++) { const c = [pos.getX(i), pos.getY(i), pos.getZ(i)].map(v => Math.round(v * 1e4)).join(); if (!vus.has(c)) vus.set(c, i); par[i] = vus.get(c); }
-    for (let t = 0; t < ix.length; t += 3) if (!pont(t)) for (const k of [1, 2]) par[chef(ix[t + k])] = chef(ix[t]);
-    for (let i = 0; i < n; i++) taille[chef(i)]++;
-    const seuls = [], hanches = [];
-    for (let i = 0; i < n; i++) if (taille[chef(i)] < 200) { if (camps[i]) seuls.push(i); } else if (!camps[i] && pos.getY(i) < BAS && Math.abs(pos.getX(i)) > 0.1) hanches.push(i);
-    for (const i of seuls) {
-      let mieux = -1, dm = 9;
-      for (const j of hanches) { const e = (pos.getX(i) - pos.getX(j)) ** 2 + (pos.getY(i) - pos.getY(j)) ** 2 + (pos.getZ(i) - pos.getZ(j)) ** 2; if (e < dm) { dm = e; mieux = j; } }
-      for (let k = 0; k < 4; k++) { si.setComponent(i, k, si.getComponent(mieux, k)); sw.setComponent(i, k, sw.getComponent(mieux, k)); }
-      camps[i] = 0;
-    }
-    const garde = [];
-    for (let t = 0; t < ix.length; t += 3) if (!pont(t)) garde.push(ix[t], ix[t + 1], ix[t + 2]);
-    geo.setIndex(garde);
-  }
-  decolle(peau.geometry);
-  const corps = new THREE.Group(), O = [], os = [], Q = [], P = [], parent = [-1, 0, 1, 1, 3, 4, 1, 6, 7, 0, 9, 10, 0, 12, 13];
-  peau.skeleton.boneInverses.forEach((m, i) => { O[i] = V().setFromMatrixPosition(poseM.copy(m).invert()); os[i] = new THREE.Bone(); Q[i] = new THREE.Quaternion(); P[i] = V(); });
-  os.forEach((b, i) => { b.position.copy(O[i]); if (i) { b.position.sub(O[parent[i]]); os[parent[i]].add(b); } });
-  peau.removeFromParent();
-  peau.position.set(0, 0, 0); peau.rotation.set(0, 0, 0); peau.scale.setScalar(1);
-  corps.add(os[0], peau);
-  corps.updateMatrixWorld(true);
-  peau.bind(new THREE.Skeleton(os), new THREE.Matrix4());
-  peau.frustumCulled = false; peau.castShadow = peau.receiveShadow = true;
+  // ---- Le corps : voir gaston.js ----
+
+  const { corps, P, ca, buste, tete, oeil, regard, G, D, pieds, etat, squelette, versMonde, deguise } = lui, t1 = V();
+  deguise(true); // cousu d'avance, pour ne pas saccader quand il entre
   root.add(corps); // cache derriere le mur jusqu'a la premiere visite : la carte graphique le connait deja quand il entre
-
-  const POING = 0.082, MAXBRAS = 0.548; // le bras vise le creux du poing, pas le poignet
-  // Le corps : place au sol, direction, puis le bassin par rapport a cette place.
-  const ca = { x: 0, z: -9, cap: 0, hx: 0, hy: 0.75, hz: 0, roul: 0, lace: 0, y: 0.75 };
-  // Chaque valeur visee a sa valeur lissee, en v.
-  const buste = { p: 0.05, y: 0, r: 0, bp: 0, vp: 0.05, vy: 0, vr: 0, vb: 0, plus: 0 };
-  const tete = { p: 0, y: 0, r: 0, vp: 0, vy: 0, vr: 0, penche: 0 };
-  const oeil = V(0, 1.4, 4), regard = V(0, 1.2, 3);
-  // w = 1 : le bras balance avec la marche. w = 0 : le poing est en p, dans le decor.
-  const bras = (nom, s, i) => ({ nom, s, i, p: V(), poing: V(), bal: null, w: 1, vw: 1, pw: 1, rou: 0, n: 0, ep: 0, vep: 0 });
-  const G = bras("G", 1, 3), D = bras("D", -1, 6);
-  const pieds = [1, -1].map(s => ({ s, x: 0, z: 0, cap: 0, haut: 0, bas: 0 }));
-  let assis = 0, souffle = 0, parle = 0, marcheV = 0;
-
-  const e1 = new THREE.Euler(0, 0, 0, "YXZ"), q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), m1 = new THREE.Matrix4(), t1 = V(), t2 = V(), t3 = V(), t4 = V(), t5 = V(), t6 = V(), bas1 = V();
-  const euler = (q, p, y, r) => q.setFromEuler(e1.set(p, y, r, "YXZ"));
-  const repere = (q, dir, axe) => { t5.crossVectors(axe, dir).normalize(); t6.crossVectors(dir, t5).normalize(); return q.setFromRotationMatrix(m1.makeBasis(t6, dir, t5)); };
-  const repos = [];
-  for (const [a, n] of [[3, -1], [6, -1], [9, 1], [12, 1]]) for (const i of [a, a + 1]) { const dir = O[i + 1].clone().sub(O[i]), l = dir.length(); repos[i] = { q: repere(new THREE.Quaternion(), dir.normalize(), V(n, 0, 0)).invert(), l }; }
-  // Deux os vers une cible ; le coude ou le genou pousse vers « pole ». Tout est dans le repere du corps. Rend la direction du second os.
-  function membre(i, but, pole, rallonge) {
-    const l1 = repos[i].l, l2 = repos[i + 1].l + rallonge, st = t1.copy(but).sub(P[i]), loin = clamp(st.length(), Math.abs(l1 - l2) + 0.02, l1 + l2 - 0.002);
-    st.normalize();
-    const pp = t2.copy(pole).addScaledVector(st, -pole.dot(st)).normalize(), x = (l1 * l1 - l2 * l2 + loin * loin) / (2 * loin), h = Math.sqrt(Math.max(0, l1 * l1 - x * x));
-    const axe = t3.crossVectors(pp, st).normalize(), haut = t4.copy(st).multiplyScalar(x).addScaledVector(pp, h), bas = bas1.copy(st).multiplyScalar(loin).sub(haut).normalize();
-    P[i + 1].copy(P[i]).add(haut);
-    Q[i].copy(repere(q1, haut.normalize(), axe)).multiply(repos[i].q);
-    Q[i + 1].copy(repere(q1, bas, axe)).multiply(repos[i + 1].q);
-    P[i + 2].copy(P[i + 1]).addScaledVector(bas, repos[i + 1].l);
-    return bas;
-  }
-  const versCorps = (v, out) => { const c = Math.cos(ca.cap), s = Math.sin(ca.cap), x = v.x - ca.x, z = v.z - ca.z; return out.set(c * x - s * z, v.y, s * x + c * z); };
-  const versMonde = (v, out) => { const c = Math.cos(ca.cap), s = Math.sin(ca.cap), x = v.x, z = v.z; return out.set(ca.x + c * x + s * z, v.y, ca.z - s * x + c * z); };
-  // La cheville, quand le pied roule sur la pointe (bas > 0) ou le talon (bas < 0).
-  const cheville = (f, out) => {
-    const zp = f.bas > 0 ? 0.105 : -0.055, c = Math.cos(f.bas), s = Math.sin(f.bas), y = 0.126 * c + zp * s, z = zp + 0.126 * s - zp * c;
-    return out.set(f.x + Math.sin(f.cap) * z, y + f.haut, f.z + Math.cos(f.cap) * z);
-  };
-  const epaule = V(), but = V(), pole = V(), av = V(), chG = V(), chD = V();
-  const penche = plus => {
-    euler(Q[0], buste.vb + plus * 0.3, ca.lace, ca.roul); P[0].set(ca.hx, ca.y, ca.hz);
-    Q[1].copy(Q[0]).multiply(euler(q2, buste.vp + plus * 0.7 + Math.sin(souffle * 1.7) * 0.008, buste.vy, buste.vr - ca.roul));
-    P[1].copy(O[1]).sub(O[0]).applyQuaternion(Q[0]).add(P[0]);
-  };
-
-  function squelette(dt, net = false) {
-    souffle += dt;
-    const k = net ? 200 : 1, sf = Math.sin(souffle * 1.7);
-    // Le regard : la tete suit un point, le dos l'aide un peu.
-    versCorps(regard, but).sub(P[2]);
-    const ty = Math.atan2(but.x, but.z), tp = -Math.atan2(but.y - 0.12, Math.hypot(but.x, but.z));
-    tete.vy = near(tete.vy, clamp(ty, -1.15, 1.15), 7 * k, dt); tete.y = near(tete.y, tete.vy, 9 * k, dt);
-    tete.vp = near(tete.vp, clamp(tp, -0.5, assis > 0.9 ? 0.36 : 0.5) + tete.penche, 7 * k, dt); tete.p = near(tete.p, tete.vp, 9 * k, dt);
-    tete.r = near(tete.r, tete.vr + (parle > 0 ? Math.sin(souffle * 2.6) * 0.07 : 0), 5 * k, dt);
-    buste.vp = near(buste.vp, buste.p, 6 * k, dt); buste.vy = near(buste.vy, buste.y + tete.y * 0.16, 5 * k, dt); buste.vr = near(buste.vr, buste.r, 5 * k, dt); buste.vb = near(buste.vb, buste.bp, 6 * k, dt);
-
-    corps.position.set(ca.x, 0, ca.z); corps.rotation.y = ca.cap;
-    // Hauteur du bassin : jamais plus haut que ce que les jambes permettent.
-    versCorps(cheville(pieds[0], chG), chG); versCorps(cheville(pieds[1], chD), chD);
-    let hy = ca.hy;
-    if (assis < 0.02) for (const [c, s] of [[chG, 1], [chD, -1]]) { const h = Math.hypot(c.x - s * 0.108 - ca.hx, c.z - ca.hz); hy = Math.min(hy, c.y + Math.sqrt(Math.max(0.01, 0.3937 - h * h)) + 0.006); }
-    ca.y = near(ca.y, hy, (assis > 0.02 ? 60 : 26) * k, dt);
-
-    // Le dos se penche tout seul quand une main va loin.
-    let voulu = 0;
-    for (const m of [G, D]) if (!m.w) for (let e = 0; e < 0.75; e += 0.075) {
-      penche(e); epaule.copy(O[m.i]).sub(O[1]).applyQuaternion(Q[1]).add(P[1]);
-      if (epaule.distanceTo(versCorps(m.p, but)) < MAXBRAS - 0.012) break;
-      voulu = Math.max(voulu, e + 0.075);
-    }
-    buste.plus = near(buste.plus, voulu, 9 * k, dt);
-    penche(buste.plus);
-    P[2].copy(O[2]).sub(O[1]).applyQuaternion(Q[1]).add(P[1]);
-    euler(Q[2], tete.p + (parle > 0 ? Math.sin(souffle * 7.3) * 0.055 + Math.sin(souffle * 4.1) * 0.03 : 0) + sf * 0.006, tete.y, tete.r);
-
-    // Les bras. En marche ils balancent a l'oppose des jambes, sinon le poing va ou on lui dit.
-    for (const m of [G, D]) {
-      const i = m.i;
-      m.vw = near(m.vw, m.w, 7 * k, dt); m.pw = near(m.pw, m.w, 7 * k, dt); m.vep = near(m.vep, m.ep, 9 * k, dt);
-      P[i].copy(O[i]).sub(O[1]).applyQuaternion(Q[1]).add(P[1]); P[i].y += m.vep + sf * 0.003;
-      const oppose = m.s > 0 ? chD : chG, bal = clamp((oppose.z - ca.hz) / 0.24, -1, 1) * 0.42 * clamp(marcheV / 0.5, 0, 1) + 0.07;
-      av.set(m.s * 0.072 + P[i].x, P[i].y - 0.532 * Math.cos(bal), P[i].z + 0.532 * Math.sin(bal) + 0.035);
-      m.bal ||= av.clone(); m.bal.set(av.x, av.y, near(m.bal.z, av.z, 16 * k, dt));
-      versCorps(m.p, but).lerp(m.bal, m.vw);
-      pole.set(m.s * mix(0.62, 0.12, m.pw), mix(-0.62, -0.1, m.pw), mix(-0.5, -1, m.pw)).normalize();
-      const bas = membre(i, but, pole, POING), r = m.rou * (1 - m.pw) * m.s;
-      Q[i + 1].premultiply(q2.setFromAxisAngle(bas, r * 0.45));
-      Q[i + 2].copy(Q[i + 1]).premultiply(q2.setFromAxisAngle(bas, r * 0.55));
-      versMonde(but.copy(P[i + 2]).addScaledVector(bas, POING), m.poing);
-    }
-    // Les jambes.
-    for (const [f, c, i] of [[pieds[0], chG, 9], [pieds[1], chD, 12]]) {
-      const cap = tour(ca.cap, f.cap);
-      P[i].copy(O[i]).sub(O[0]).applyQuaternion(Q[0]).add(P[0]);
-      membre(i, c, pole.set(Math.sin(cap * 0.6) + f.s * 0.1, 0.12, Math.cos(cap * 0.6)).normalize(), 0);
-      euler(Q[i + 2], f.bas, cap, 0);
-    }
-    os[0].position.copy(P[0]); os[0].quaternion.copy(Q[0]);
-    for (let i = 1; i < 15; i++) { os[i].quaternion.copy(Q[parent[i]]).invert().multiply(Q[i]); if (i === 3 || i === 6) os[i].position.copy(P[i]).sub(P[1]).applyQuaternion(q1.copy(Q[1]).invert()); }
-  }
 
   // ---- Le metteur en scene : des generateurs. « yield 0.5 » attend une demi-seconde, « yield » attend une image ----
 
@@ -574,9 +447,9 @@ export function casino({ part, paint, ease, rnd, calm, boom, modele, annonce }) 
       return traces.get(cle);
     };
     for (let s = 0; s < L;) {
-      marcheV = near(marcheV, vite * Math.min(1, 0.32 + s / 0.35, 0.16 + Math.sqrt(L - s) / 0.72), 8, pasT);
-      s = Math.min(L, s + Math.max(0.08, marcheV) * pasT);
-      const amp = clamp(marcheV / 0.55, 0, 1), ph = PI * s / pas;
+      etat.marcheV = near(etat.marcheV, vite * Math.min(1, 0.32 + s / 0.35, 0.16 + Math.sqrt(L - s) / 0.72), 8, pasT);
+      s = Math.min(L, s + Math.max(0.08, etat.marcheV) * pasT);
+      const amp = clamp(etat.marcheV / 0.55, 0, 1), ph = PI * s / pas;
       pieds.forEach((f, i) => {
         const k = Math.floor((s / pas - i) / 2) * 2 + i, r = s - k * pas, dernier = k + 2 > N, debut = k < 0 ? 0 : k * pas + a, fin = dernier ? L : (k + 2) * pas - a;
         let u;
@@ -591,7 +464,7 @@ export function casino({ part, paint, ease, rnd, calm, boom, modele, annonce }) 
       ca.hx = Math.cos(ph) * 0.02 * amp; ca.roul = -Math.cos(ph) * 0.03 * amp; ca.lace = -Math.sin(ph) * 0.09 * amp; buste.r = Math.cos(ph) * 0.025 * amp;
       yield;
     }
-    marcheV = ca.hx = ca.roul = ca.lace = buste.r = 0;
+    etat.marcheV = ca.hx = ca.roul = ca.lace = buste.r = 0;
   }
   // Pietiner jusqu'a une place et une direction, un pied apres l'autre.
   function* tourne(x, z, cap, duree, n = 2) {
@@ -609,7 +482,8 @@ export function casino({ part, paint, ease, rnd, calm, boom, modele, annonce }) 
   // ---- Les objets qu'il manipule ----
 
   const pile = [], mise = [], reserve = jetons.map((_, i) => i);
-  let tenus = [], motEn = null, liasseEn = null, boire = 0, bosse = 0;
+  let tenus = [], motEn = null, motAssis = false, liasseEn = null, sacEn = null, porte = false, sacTour = 0, boire = 0, bosse = 0;
+  let masque = false, touches = 0, appel = false, secousse = 0, secousseV = 0, volte = 0, volteV = 0;
   const placePile = n => { const c = Math.floor(n / 6); return V(-0.6 + (c % 3) * 0.078 + (c > 2 ? 0.04 : 0), H + HJ * (0.5 + n % 6), -0.13 - (c % 2) * 0.05 + (c > 2 ? 0.08 : 0)); };
   const placeMise = n => V(MX + ((n * 7) % 5 - 2) * 0.0016, H + HJ * (0.5 + n), -0.05 + ((n * 3) % 5 - 2) * 0.0016);
   const secoue = f => { bosse = Math.max(bosse, f); elanV += rnd(0.5, 0.9) * f * (Math.random() < 0.5 ? -1 : 1); };
@@ -756,6 +630,36 @@ export function casino({ part, paint, ease, rnd, calm, boom, modele, annonce }) 
     tete.vr = 0; buste.p = 0.1;
     yield* reposD();
   }
+  function* vide() { // il renverse le sac sur la table
+    etape = "sac"; dis(TXT.vide2);
+    vois(0.08, H + 0.2, -0.1);
+    yield* ensemble(va(D, -0.12, H + 0.16, -0.24, 0.4, 0.03, 0.8), va(G, 0.1, H + 0.4, -0.17, 0.4, 0.02, 0.4));
+    buste.p = 0;
+    lance(anime(0.6, k => { sacTour = -2.45 * doux(k); }));
+    yield* ensemble(va(G, 0.12, 1.2, -0.2, 0.6, 0.05, 1), va(D, 0.3, 1.36, -0.3, 0.6, 0.05, 0.6));
+    vois(0, H + 0.1, 0.1);
+    for (let i = 0; i < 15; i++) {
+      for (let j = 0; j < 3; j++) envoie(G.poing.x + rnd(-0.06, 0.03), G.poing.y - 0.05, G.poing.z + rnd(0, 0.06), rnd(0.02, 0.2), rnd(0.6, 1.25));
+      G.p.y = 1.2 + (i % 2) * 0.045; D.p.y = 1.36 + (i % 2) * 0.045;
+      if (i % 3 === 0) boom(0.04, 420, 0.06);
+      yield 0.085;
+    }
+    // Le sac vide vole derriere lui.
+    boom(0.1, 90, 0.2);
+    const a = sac.position.clone(), t = sacTour; sacEn = null;
+    lance(function* () { yield* anime(0.75, k => { sac.position.set(mix(a.x, -0.86, k), mix(a.y, 0.17, k * k) + Math.sin(PI * k) * 0.35, mix(a.z, -1.75, k)); sac.rotation.z = mix(t, -6.6, k); sac.scale.set(1 + 0.12 * k, 1 - 0.55 * seg(k, 0.6, 1), 1 + 0.12 * k); }); boom(0.08, 70, 0.2); }());
+    buste.p = 0.1; voisNous();
+    yield* ensemble(va(G, 0.33, 0.98, -0.32, 0.4, 0.03, 2.2), va(D, -0.33, 0.98, -0.32, 0.4, 0.03, 2.2));
+    yield 0.5;
+    yield* ensemble(reposG(), reposD());
+  }
+  function* frappe() { // on a touche a sa chaise : le poing gauche sur la table
+    yield* va(G, 0.29, 1.13, -0.33, 0.22, 0.02, 0.7);
+    yield* anime(0.09, k => { G.p.set(mix(0.29, 0.24, k), mix(1.13, RY, k * k), mix(-0.33, -0.2, k)); });
+    secoue(1); boom(0.24, 62, 0.4);
+    yield 0.9;
+    yield* reposG();
+  }
   function* boit() {
     vois(VERRE.x, H + 0.1, VERRE.z);
     yield* va(G, VERRE.x, H + 0.055, VERRE.z, 0.5, 0.05, 0);
@@ -786,6 +690,14 @@ export function casino({ part, paint, ease, rnd, calm, boom, modele, annonce }) 
     entre: ["Il vient d’entrer.", "Tiens, le v’là.", "La porte bouge. C’est lui."],
     mot: ["Il ramasse son mot. Personne a touché à sa chaise."],
     assis: ["Il s’installe. Ça commence.", "Il s’assoit. Le portefeuille a peur."],
+    entre2: ["Un inconnu entre. Masqué. Personne dit rien.", "La porte bouge. C’est sûrement pas Gaston."],
+    assis2: ["Il s’assoit sur son propre mot."],
+    vide2: ["Il vide le sac sur la table. Du linge, qu’il dit."],
+    mise2: ["Il mise le coffre. Au complet.", "Encore une brique de la banque sur le tapis."],
+    perdu2: ["La Meridian vient de perdre encore. Lui aussi."],
+    rince2: ["Tout le coffre y a passé."],
+    parti2: ["Parti. « Bob », qu’il a signé."],
+    chaise: ["La chaise a bougé. La porte aussi."],
     pluie: ["Il sort une liasse. Fallait s’y attendre.", "Il arrose la table. C’est pas de l’eau."],
     claque: ["Il claque sa paye d’un coup.", "Une autre liasse. C’est la dernière, qu’il dit."],
     mise: ["Il mise. Il le sent bien, celui-là.", "Il mise encore. Rien pour l’arrêter.", "Cinquante mille sur le tapis. Un mardi normal."],
@@ -796,7 +708,7 @@ export function casino({ part, paint, ease, rnd, calm, boom, modele, annonce }) 
     remet: ["Il remet son mot. La chaise est réservée."]
   };
   let la = false, texte = "", muet = false;
-  const dis = l => { texte = typeof l === "string" ? l : pige(l.length > 1 ? l.filter(x => x !== texte) : l); if (!muet) annonce({ la, texte }); };
+  const dis = l => { texte = typeof l === "string" ? l : pige(l.length > 1 ? l.filter(x => x !== texte) : l); if (!muet) annonce({ la, texte, masque, chaise: appel }); };
 
   // ---- La soiree ----
 
@@ -810,11 +722,11 @@ export function casino({ part, paint, ease, rnd, calm, boom, modele, annonce }) 
   const plie = (duree, sens, fin = 0.03) => anime(duree, k => { const e = sens ? doux(k) : 1 - doux(k); buste.bp = mix(fin, 0.55, e); ca.hy = mix(0.75, 0.62, e); ca.hz = -0.13 * e; });
 
   function* seLeve(sens) { // 1 : il s'assoit, 0 : il se leve. Les pieds restent en place, le bassin fait le chemin.
-    const de = assis;
+    const de = etat.assis;
     yield* anime(sens ? 1.05 : 0.95, k => {
-      assis = mix(de, sens, doux(k));
-      ca.hz = -0.345 * ease(assis * 1.15); ca.hy = mix(0.75, 0.475, ease((assis - 0.1) / 0.9));
-      buste.bp = Math.sin(PI * assis) * 0.42 - assis * 0.07; buste.p = 0.06 + Math.sin(PI * assis) * 0.3 + assis * 0.04;
+      etat.assis = mix(de, sens, doux(k));
+      ca.hz = -0.345 * ease(etat.assis * 1.15); ca.hy = mix(0.75, 0.475, ease((etat.assis - 0.1) / 0.9));
+      buste.bp = Math.sin(PI * etat.assis) * 0.42 - etat.assis * 0.07; buste.p = 0.06 + Math.sin(PI * etat.assis) * 0.3 + etat.assis * 0.04;
     });
   }
   function* tireChaise(z1) { // il avance ou recule son siege par petits coups, les pieds suivent
@@ -827,10 +739,37 @@ export function casino({ part, paint, ease, rnd, calm, boom, modele, annonce }) 
   }
   const bord = (t, arc) => ensemble(va(G, 0.25, H + 0.075, -0.42, t, arc, 1.1), va(D, -0.25, H + 0.075, -0.42, t, arc, 1.1));
 
+  // Le soir du coffre : il entre vite, le sac dans les bras, et s'assoit sans lire son mot.
+  function* arriveMasque() {
+    etape = "entree"; la = true; corps.visible = true; etat.assis = 0; deguise(true);
+    place(PORTE.x, MUR - 0.8, 0); buste.p = 0.13; buste.bp = 0.04; lache(); G.vw = D.vw = G.pw = D.pw = 1;
+    sac.scale.setScalar(1); sacTour = 0; sacEn = G; porte = true; G.w = G.vw = G.pw = 0;
+    appel = false; dis(TXT.entre2); vois(-1, 1.2, -1);
+    squelette(0.05, true);
+    lance(function* () { yield 0.9; etape = "marche"; voisNous(); yield 0.8; vois(-2.4, 1.3, -2); yield 0.6; voisNous(); yield 0.7; vois(0, 0.5, -1.1); }());
+    yield* marche([[PORTE.x, MUR - 0.8], [PORTE.x, MUR + 0.35], [1.28, -2.75], [0.95, -1.75], COTE], 1.25);
+    etape = "mot"; vois(0.02, ASSISE + 0.4, CHAISE.z);
+    yield* tourne(...COTE, -PI / 2, 0.5, 2);
+    yield* va(D, 0.27, ASSISE + 0.6, CHAISE.z - 0.17, 0.4, 0.02, 0.6);
+    motAssis = true; boom(0.05, 95, 0.12);
+    yield* deplace(0, 1, 0.6);
+    D.n++; D.w = 1;
+    etape = "assoit"; vois(0, 0.9, 0.2);
+    yield* marche([COTE, [0.52, -0.86], [0.24, -0.69], [0.02, DEBOUT]], 0.75);
+    yield* tourne(0, DEBOUT, 0, 0.55, 2);
+    dis(TXT.assis2);
+    porte = false;
+    lance(va(G, 0.1, H + 0.385, -0.3, 0.7, 0.08, 0.4)); lance(va(D, -0.25, H + 0.075, -0.42, 0.7, 0.06, 1.1));
+    yield* seLeve(1);
+    mot.visible = false; motAssis = false;
+    yield* tireChaise(-0.375);
+    buste.p = 0.1; buste.bp = -0.04;
+    yield* vide();
+  }
   function* arrive() {
-    etape = "entree"; la = true; corps.visible = true; assis = 0;
+    etape = "entree"; la = true; corps.visible = true; etat.assis = 0; deguise(false);
     place(PORTE.x, MUR - 1.15, 0); buste.p = 0.09; buste.bp = 0.03; lache(); G.vw = D.vw = G.pw = D.pw = 1;
-    dis(TXT.entre); vois(0, 0.6, -1);
+    dis(appel ? TXT.chaise : TXT.entre); appel = false; vois(0, 0.6, -1);
     squelette(0.05, true);
     lance(function* () { yield 1.6; etape = "marche"; voisNous(); yield 1.5; vois(0, 0.45, -1.1); }());
     yield* marche([[PORTE.x, MUR - 1.15], [PORTE.x, MUR + 0.35], [1.28, -2.75], [0.95, -1.75], COTE], 0.92);
@@ -863,8 +802,8 @@ export function casino({ part, paint, ease, rnd, calm, boom, modele, annonce }) 
   }
 
   function* partie(gagne) {
-    etape = "mise"; dis(TXT.mise);
-    yield* mises(2 + Math.floor(rnd(0, 4)));
+    etape = "mise"; dis(masque ? TXT.mise2 : TXT.mise);
+    yield* mises(masque ? 7 : 2 + Math.floor(rnd(0, 4)));
     etape = "cartes";
     const { moi, lui, creve } = donne(gagne);
     vois(0.2, H, 0.05);
@@ -902,19 +841,19 @@ export function casino({ part, paint, ease, rnd, calm, boom, modele, annonce }) 
     } else {
       yield 0.45;
       yield* encaisse();
-      if (creve && Math.random() < 0.6) dis(TXT.perdu);
+      if (creve && Math.random() < 0.6) dis(masque ? TXT.perdu2 : TXT.perdu);
     }
     while (!reaction.fini) yield;
     yield* ramasseCartes();
   }
   function* achete(premier) {
     etape = "billets";
-    yield* (premier || Math.random() < 0.55 ? pluie(premier ? 17 : 13) : claque(16));
+    if (!(premier && masque)) yield* (premier || Math.random() < 0.55 ? pluie(premier ? 17 : 13) : claque(16));
     vois(0.3, H, 0.2);
     while (billets.some(b => b.mode === 1)) yield;
     yield 0.35;
     yield* avale();
-    yield* livre(9 + Math.floor(rnd(0, 7)));
+    yield* livre(premier && masque ? 20 : 9 + Math.floor(rnd(0, 7)));
     yield 0.2;
   }
   function* repart() {
@@ -953,25 +892,31 @@ export function casino({ part, paint, ease, rnd, calm, boom, modele, annonce }) 
     lance(function* () { yield 0.9; voisNous(); yield 0.9; vois(PORTE.x, 1.4, MUR - 2); }());
     yield* marche([COTE, [0.95, -1.75], [1.3, -2.9], [PORTE.x, MUR + 0.45], [PORTE.x, MUR - 1.2]], 0.9);
     yield 0.5;
-    corps.visible = false; la = false; etape = "vide"; dis(TXT.parti);
+    corps.visible = false; la = false; etape = "vide"; touches = 0; appel = false; dis(masque ? TXT.parti2 : TXT.parti); masque = false;
   }
   function* soirees() {
     place(0, -9, 0); chaise.position.set(CHAISE.x, 0, CHAISE.z); chaise.rotation.y = CHAISE.cap; poseMot(); dis(TXT.vide);
-    for (let attente = rnd(3, 7); ; attente = rnd(12, 35)) {
-      yield attente * 0.6;
-      if (soir++) dis(TXT.vide);
-      yield attente * 0.4;
-      yield* arrive();
+    // La chaise touchee trois fois ecourte l'attente.
+    function* attends(s) { const fin = T + s; while (T < fin && !appel) yield; }
+    for (let attente = 1.4; ; attente = rnd(12, 35)) {
+      yield* attends(attente * 0.6);
+      if (soir++ && !appel) dis(TXT.vide);
+      yield* attends(attente * 0.4);
+      // Le premier soir, il arrive droit de la banque. Les autres soirs, des fois.
+      masque = !calm && (soir === 1 || !appel && Math.random() < 0.25);
+      sac.visible = masque;
+      yield* (masque ? arriveMasque() : arrive());
       // Il joue tant qu'il a des jetons, puis decide : une autre liasse, ou la porte.
       const fin = 3 + Math.floor(rnd(0, 5));
       let liasses = pige([1, 1, 2, 2, 3]);
+      if (masque) liasses = 1;
       yield* achete(true);
       for (let n = 0; n < fin; n++) {
         if (!pile.length) { if (--liasses <= 0) break; yield* achete(false); }
-        yield* partie(Math.random() < 0.2);
+        yield* partie(!masque && Math.random() < 0.2);
         yield rnd(0.2, 0.9);
       }
-      if (!pile.length) { etape = "rince"; dis(TXT.rince); yield* hausse(); yield 0.4; }
+      if (!pile.length) { etape = "rince"; dis(masque ? TXT.rince2 : TXT.rince); yield* hausse(); yield 0.4; }
       yield* repart();
     }
   }
@@ -979,10 +924,32 @@ export function casino({ part, paint, ease, rnd, calm, boom, modele, annonce }) 
   // Le bouton « Lui parler » : il leve la tete vers le visiteur, et une main accompagne si elle est libre.
   addEventListener("gaston", () => {
     if (!la || calm) return;
-    parle = 3.4;
-    if (assis < 0.98 || liasseEn || boire || !["mise", "cartes", "perd", "gagne"].includes(etape) || Math.hypot(G.p.x - 0.2, G.p.y - RY) > 0.02) return;
+    etat.parle = 3.4;
+    if (etat.assis < 0.98 || liasseEn || boire || !["mise", "cartes", "perd", "gagne"].includes(etape) || Math.hypot(G.p.x - 0.2, G.p.y - RY) > 0.02) return;
     lance(function* () { yield* va(G, 0.33, 0.93, -0.3, 0.35, 0.03, 1.9); yield* va(G, 0.36, 0.88, -0.24, 0.25, 0, 1.9); yield* va(G, 0.33, 0.95, -0.3, 0.3, 0, 1.9); yield 0.5; yield* reposG(); }());
   });
+
+  // La chaise : un clic dessus, ou le bouton. Vide, elle se balance ; au troisieme coup, il debarque. Assis, il le prend mal.
+  addEventListener("chaise", () => {
+    if (calm) return;
+    const dessus = etat.assis > 0.5;
+    secousseV += (Math.random() < 0.5 ? -1 : 1) * (dessus ? 0.7 : 1.7); boom(0.09, 105, 0.16);
+    if (!dessus && !motAssis && etape !== "mot" && etape !== "depart") { volteV += (Math.random() < 0.5 ? -1 : 1) * rnd(3, 5); if (++touches >= 3 && etape === "vide") { appel = true; touches = 0; } }
+    if (!la) return;
+    etat.parle = 2.2;
+    if (etat.assis < 0.98 || liasseEn || sacEn || boire || !["mise", "cartes", "perd", "gagne"].includes(etape) || Math.hypot(G.p.x - 0.2, G.p.y - RY) > 0.02) return;
+    lance(frappe());
+  });
+  // Le rayon de la souris touche-t-il la chaise ?
+  const boiteC = new THREE.Box3(), rayon = new THREE.Ray(), inverse = new THREE.Matrix4(), touche = V();
+  let survol = 0;
+  function visee(r) {
+    boiteC.min.set(chaise.position.x - 0.4, 0, chaise.position.z - 0.4); boiteC.max.set(chaise.position.x + 0.4, ASSISE + 0.66, chaise.position.z + 0.42);
+    const oui = !calm && !!rayon.copy(r).applyMatrix4(inverse.copy(root.matrixWorld).invert()).intersectBox(boiteC, touche);
+    if (oui && !survol) secousseV += 0.35;
+    survol = oui;
+    return oui;
+  }
 
   // ---- Image par image ----
 
@@ -992,13 +959,21 @@ export function casino({ part, paint, ease, rnd, calm, boom, modele, annonce }) 
     T += dt; pasT = dt;
     tisse();
     garde.copy(regard);
-    if (parle > 0) { parle -= dt; regard.copy(oeil); }
+    if (etat.parle > 0) { etat.parle -= dt; regard.copy(oeil); }
+    // Le sac dans les bras : la main suit le corps.
+    if (porte) { versMonde(t1.set(0.1, 1.0 + Math.sin(T * 7) * 0.006 * etat.marcheV, 0.27), G.p); G.rou = 0.4; }
     if (corps.visible) squelette(dt);
     regard.copy(garde);
 
     // Ce qu'il tient suit sa main.
     for (const { id, dx, dy } of tenus) jetons[id].p.set(D.poing.x + dx, D.poing.y + dy, D.poing.z + 0.02);
     if (motEn) { mot.position.set(motEn.poing.x - 0.03, motEn.poing.y - 0.13, motEn.poing.z + 0.01); mot.rotation.y += tour(mot.rotation.y, ca.cap + PI) * (1 - Math.exp(-6 * dt)); }
+    if (sacEn) { sac.position.copy(sacEn.poing); sac.rotation.set(0, ca.cap * (porte ? 1 : 0), sacTour); }
+    // Le fauteuil : un ressort pour le balancement, un autre pour le quart de tour.
+    secousseV += (-secousse * 90 - secousseV * 5.5) * dt; secousse += secousseV * dt; volteV += (-volte * 16 - volteV * 4.5) * dt; volte += volteV * dt;
+    fauteuil.rotation.set(secousse * 0.35, volte * 0.5, secousse); fauteuil.position.y = Math.abs(secousse) * 0.24;
+    if (motAssis) { mot.position.set(0.02, ASSISE + 0.004, 0.04).applyEuler(chaise.rotation).add(chaise.position); mot.rotation.y = chaise.rotation.y - 0.6; }
+    else if (!motEn && mot.visible) { mot.position.y = ASSISE + 0.004 + Math.abs(secousse) * 0.75; mot.rotation.set(secousse * 0.8, -0.12 + volte * 0.5, secousse * 1.6); }
     if (liasseEn) { liasse.position.copy(liasseEn.poing).add(t1.set(0, 0.018, 0.045)); liasse.rotation.set(-0.25, liasseEn.s * 0.25, 0); }
     const saut = i => bosse > 0 ? Math.abs(Math.sin(bosse * 9 + i)) * 0.022 * bosse : 0;
     bosse = Math.max(0, bosse - dt * 3.2);
@@ -1051,7 +1026,7 @@ export function casino({ part, paint, ease, rnd, calm, boom, modele, annonce }) 
   const film = { eye: V(), look: V(), fov: 34, sx: -0.235, sy: -0.2, shake: 0, pop: 5, popAt: V(-1.6, 1.75, -3.1), popColor: new THREE.Color(0xff9a4a), gyro: 3, gyroAt: V(PORTE.x, 1.9, MUR - 0.8), gyroColor: new THREE.Color(0xffb060) };
   let pres = 0;
   function cadrage(dt, tall, aspect, net) {
-    const veut = assis > 0.9 && etape !== "depart" ? 1 : 0;
+    const veut = etat.assis > 0.9 && etape !== "depart" ? 1 : 0;
     pres = net ? veut : near(pres, veut, 0.9, dt);
     if (tall) { film.eye.set(mix(-0.5, -0.55, pres), mix(2.62, 2.45, pres), mix(6.2, 5.35, pres)); film.look.set(mix(0.3, 0.02, pres), mix(1.1, 0.96, pres), -0.6); film.fov = 35; }
     else { const r = clamp(1.7 / aspect, 1, 1.4); film.eye.set(mix(-0.5, -0.62, pres), mix(2.4, 2.12, pres), mix(4.1, 3.15, pres) * r); film.look.set(mix(0.14, 0.04, pres), mix(1.08, 1.02, pres), -0.6); film.fov = 34; }
@@ -1079,11 +1054,9 @@ export function casino({ part, paint, ease, rnd, calm, boom, modele, annonce }) 
 
   function drive(dt, tall, aspect) {
     cadrage(dt, tall, aspect, calm);
-    if (!calm && !window.FIGE?.casino) avance(dt);
+    if (!calm) avance(dt);
     film.gyro = 2 + Math.abs(battants[0].userData.a) * 9;
     return film;
   }
-  // Essais, dans la console : casinoEssai("billets", 1.5) avance jusqu'a 1,5 s apres le debut de l'etape. FIGE = { casino: true } arrete le temps.
-  const essai = (nom, plus = 0) => { let t = 0; saute(() => etape === nom && (t += 1 / 30) > plus); pres = assis > 0.9 && etape !== "depart" ? 1 : 0; return { etape, texte, T: Math.round(T * 10) / 10 }; };
-  return { root, drive, essai };
+  return { root, drive, visee };
 }

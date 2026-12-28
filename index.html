@@ -95,9 +95,9 @@ section{position:relative}#garage{touch-action:pan-y;cursor:grab}
 .onglets button:hover{box-shadow:inset 0 0 0 2px var(--paper)}.onglets [aria-pressed=true]{background:var(--sand);color:var(--ink);box-shadow:none}
 
 blockquote{margin:0;font:400 clamp(28px,3vw,44px)/1.18 var(--titre);min-height:3.6em;max-width:19ch;text-shadow:0 .03em .4em #091c15b3}
-#presence{display:flex;gap:11px;align-items:baseline;min-height:3.1em;font-weight:600}#presence::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#8b9a8c;transition:background .4s}#presence.la::before{background:#7fdc9d}
+#presence{display:flex;gap:11px;align-items:baseline;min-height:3.1em;font-weight:600}#presence::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#8b9a8c;transition:background .4s}#presence.la::before{background:#7fdc9d}.vise,.vise #gaston{cursor:pointer}
 
-#banque{min-height:600svh}#banque .mot{display:grid;align-content:center;max-width:min(500px,38vw)}
+#banque{min-height:680svh}#banque .mot{display:grid;align-content:center;max-width:min(500px,38vw)}
 .acte{grid-area:1/1;align-self:center;display:grid;gap:24px;justify-items:start;opacity:0;transform:translateY(26px);transition:opacity .4s,transform .4s;pointer-events:none}.acte.on{opacity:1;transform:none;pointer-events:auto}.acte.passe{transform:translateY(-26px)}
 .acte h3{font-size:clamp(32px,3.6vw,54px)}.jauge{width:100%;height:12px;border-radius:6px;overflow:hidden;background:#fff6dc33}.jauge i{display:block;height:100%;background:var(--sand);transform:scaleX(0);transform-origin:left}
 .butin{margin:0;display:grid;gap:22px}.butin div{opacity:0;transform:translateX(-22px);transition:opacity .4s,transform .4s}.butin .on{opacity:1;transform:none}dt{font:400 27px/1.1 var(--titre);color:var(--sand)}dd{margin:4px 0 0;max-width:38ch}
@@ -131,7 +131,7 @@ footer{position:relative;z-index:1;display:grid;gap:18px;background:var(--deep);
   #accueil .mot,.droite .mot,#banque .mot,.pas .mot{margin:0;max-width:none}#accueil .mot{gap:18px;padding-bottom:64px}.titre{font-size:min(62px,12.5vw)}.accroche{font-size:18.5px}
   #accueil .rang .btn{flex:1 1 100%}.cible{right:auto;left:var(--marge);top:25svh;padding:8px 12px;font-size:15px;gap:12px}.cible li{width:25px;height:18px}
   blockquote{min-height:4.8em}.rang .key{margin-left:0}
-  #banque{min-height:520svh}#banque .mot{align-content:end}.acte{align-self:end;gap:14px}.butin{gap:12px}dt{font-size:22px}dd{font-size:16px;line-height:1.35;margin-top:2px}
+  #banque{min-height:600svh}#banque .mot{align-content:end}.acte{align-self:end;gap:14px}.butin{gap:12px}dt{font-size:22px}dd{font-size:16px;line-height:1.35;margin-top:2px}
   .onglets{display:grid;grid-template-columns:1fr 1fr;width:100%}.pas .rang .btn{flex:1 1 100%}.pas .mot>.btn{align-self:stretch}.plein{padding-top:104px}
   #vignettes div{grid-template-columns:repeat(4,1fr);gap:8px}#grande{overflow:visible;background:none}#grande img{border-radius:6px}figcaption{position:static;display:flex;align-items:center;min-height:64px;padding:8px 116px 4px 0;background:none;font-size:22px}.fleches{right:0;bottom:4px}
   #telecharger .mot{gap:18px;min-height:112svh}.editions{grid-template-columns:1fr;gap:20px}.editions>div{padding:0;gap:9px}.editions>div+div{border:0;border-top:2px solid #fff6dc33;padding-top:18px}.editions .btn{width:100%}#telecharger .mot::before{background:linear-gradient(#0b241900 12%,#0b2419f0 34%)}
@@ -154,7 +154,7 @@ html:not(.pret) :is(#son,.cible){visibility:hidden}
 .sans3d #josephine{--fond:url(img/josephine.jpg)}.sans3d #gaston{--fond:url(img/gaston.jpg);background-position:16% 50%}.sans3d #telecharger{--fond:url(img/accueil.jpg)}
 .sans3d .pas{padding-bottom:105px}
 </style>
-<noscript><style>#parler,.fleches,#terminer,#etapes{display:none}</style></noscript>
+<noscript><style>#parler,#toucher,.fleches,#terminer,#etapes{display:none}</style></noscript>
 </head>
 <body>
 <div id="fond"></div><canvas id="scene" aria-hidden="true"></canvas><div id="voile"></div>
@@ -189,7 +189,7 @@ html:not(.pret) :is(#son,.cible){visibility:hidden}
 <div class="acte" id="forage">
 <h3 id="etape">Étape 1 · la plaque</h3>
 <div class="jauge"><i id="mords"></i></div>
-<p id="alerte">La perceuse part. L’alarme aussi.</p>
+<p id="alerte">Ça, c’est Gaston. Il jure que non.</p>
 </div>
 <div class="acte">
 <h2>T’es dedans</h2>
@@ -212,7 +212,7 @@ html:not(.pret) :is(#son,.cible){visibility:hidden}
 <h2>Gaston</h2>
 <blockquote id="replique" aria-live="polite">«&#8239;Je perds pas. Je surveille. C’est plus cher.&#8239;»</blockquote>
 <p id="presence">Des soirs il est là, des soirs non. Ça dépend de lui.</p>
-<button class="btn clair" id="parler">Lui parler</button>
+<div class="rang"><button class="btn clair" id="parler">Lui parler</button><button class="btn clair" id="toucher">Toucher à sa chaise</button></div>
 </div></section>
 
 <section class="plein" data-plan="" id="captures">
@@ -329,21 +329,33 @@ pick(0);
 const mots = ["T’es dans ma lumière.", "Trois mains d’affilée. Cinquante mille la main. Les égalités comptent pas.", "Une égratignure, pis tu repars à pied.", "Prends soin d’elle. Elle tire un peu à gauche. Comme ma femme.", "Je perds pas. Je surveille. C’est plus cher."];
 // casino.js dit s'il est la. Tant qu'il n'a rien dit (sans 3D, par exemple), Gaston repond comme d'habitude.
 const absent = ["Sa chaise répond pas. Gaston est pas là.", "Y a personne. Les machines jasent toutes seules.", "Il est pas là. Attends un peu, il finit toujours par revenir perdre."];
-let mot = 0, vain = 0, gaston = null;
+const bob = ["Moi, c’est pas Gaston. C’est écrit dans mon dos.", "Gaston ? Connais pas. Bel homme, par exemple.", "C’est du linge sale. Touche pas.", "Quel coffre ?"];
+const chaiseVide = ["La chaise a bougé. Il va le savoir.", "Elle craque. Lui aussi, il va craquer.", "Trois fois. Là, t’as fait exprès."];
+const chaisePrise = ["Hé. C’est MA chaise.", "Touche encore, pour voir.", "Tu veux t’asseoir ? Gagne-la.", "J’ai percé un coffre pour m’asseoir ici."], chaiseBob = ["Hé. C’est la chaise à… à Gaston. Un ami.", "Touche pas. Gaston aimerait pas ça, qu’on m’a dit.", "J’ai une drill, tu sais."];
+let mot = 0, vain = 0, gaston = null, essais = 0, colere = 0;
 const dit = t => { $("#replique").textContent = `«\u202f${t}\u202f»`; };
 document.addEventListener("gaston-etat", e => {
   const avant = gaston;
   gaston = e.detail;
   $("#presence").textContent = gaston.texte;
   $("#presence").classList.toggle("la", gaston.la);
-  if (avant && !avant.la && gaston.la) dit("Tasse-toi. T’es dans ma lumière.");
+  if (avant && !avant.la && gaston.la) { essais = 0; dit(gaston.chaise ? "J’AI DIT : touche pas à ma chaise." : gaston.masque ? "Bonsoir. Moi, c’est Bob. Je viens pour la plomberie." : "Tasse-toi. T’es dans ma lumière."); }
   if (!gaston.la && (!avant || avant.la)) dit("Touche pas à ma chaise. Je reviens.");
 });
 $("#parler").onclick = () => {
   if (gaston && !gaston.la) { $("#replique").textContent = absent[vain++ % absent.length]; return; }
-  dit(mots[mot++ % mots.length]);
+  const l = gaston?.masque ? bob : mots;
+  dit(l[mot++ % l.length]);
   tell("gaston");
 };
+// Sa chaise : le bouton, ou un clic dessus dans le decor.
+const touche = () => {
+  if (gaston && !gaston.la) $("#replique").textContent = chaiseVide[essais++ % chaiseVide.length];
+  else { const l = gaston?.masque ? chaiseBob : chaisePrise; dit(l[colere++ % l.length]); }
+  tell("chaise");
+};
+$("#toucher").onclick = touche;
+document.addEventListener("chaise-touchee", touche);
 
 // La section au milieu de l'ecran allume son lien, et la barre des etapes pendant l'installation.
 const liens = [...document.querySelectorAll('nav a[href^="#"]:not(.btn,.marque)')], pas = ["installer", "pas2", "pas3", "pas4"];
@@ -380,7 +392,7 @@ document.addEventListener("click", e => { const a = e.target.closest('a[href="#i
 
 // Le coffre suit le defilement : u va de 0 a 1 pendant que la section passe. coffre.js lit la meme valeur.
 const salle = $("#banque"), actes = [...salle.querySelectorAll(".acte")], lignes = [...salle.querySelectorAll(".butin div")], forage = [0.2, 0.48];
-const etages = [["la plaque", "La perceuse part. L'alarme aussi."], ["le mécanisme", "La mèche fume. Change-la, puis repars."], ["les gonds", "Reste proche de la perceuse. La police arrive."]];
+const etages = [["la plaque", "Ça, c’est Gaston. Il jure que non."], ["le mécanisme", "La mèche fume. Change-la, puis repars."], ["les gonds", "Reste proche de la perceuse. La police arrive."]];
 let vuActe = 0, vuEtage = 0, vuLignes = 0;
 window.banque = {
   forage,
@@ -404,7 +416,7 @@ addEventListener("blur", arreterFilm);
 document.addEventListener("visibilitychange", () => { if (document.hidden) arreterFilm(); });
 $("#percer").onclick = () => {
   const de = scrollY, a = salle.offsetTop + salle.offsetHeight * 0.87 - innerHeight / 2, t0 = performance.now();
-  const avance = t => { const k = Math.min(1, (t - t0) / 13000); scrollTo({ top: de + (a - de) * k, behavior: "instant" }); if (k < 1) film = requestAnimationFrame(avance); };
+  const avance = t => { const k = Math.min(1, (t - t0) / 21000); scrollTo({ top: de + (a - de) * k, behavior: "instant" }); if (k < 1) film = requestAnimationFrame(avance); };
   film = requestAnimationFrame(avance);
 };
 
