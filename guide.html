@@ -96,7 +96,7 @@
 <p>Le Solo 0.9.1 et la Coop bêta 2 sont inclus. <strong>Si tu as la 1.0.0, quitte-la puis télécharge la 1.0.1 une fois.</strong> Tu recevras les prochaines mises à jour directement dans le lanceur.</p>
 <p><a class="b1" href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/download/lanceur-v1.0.1/Lanceur-CinquiemeEnveloppe-1.0.1.exe">Télécharger le lanceur</a></p>
 <p class="meta"><code>Lanceur-CinquiemeEnveloppe-1.0.1.exe</code><br>350 Mo, sans signature numérique, <a href="https://github.com/Dmkilleryt/la-cinquieme-enveloppe/releases/tag/lanceur-v1.0.1">notes de version</a></p>
-<ol><li>Ferme Schedule I et ouvre le fichier téléchargé.</li><li>Le raccourci sur le Bureau et le démarrage avec Windows sont activés par défaut. Décoche ce que tu ne veux pas et clique sur <strong>Installer le lanceur</strong>.</li><li>Choisis <strong>Solo</strong> ou <strong>Coop</strong>, puis clique sur <strong>Installer le mod</strong>.</li><li>Clique sur <strong>Jouer</strong> et suis le <a href="#premier-lancement">premier lancement</a>.</li></ol>
+<ol><li>Ferme Schedule I et ouvre le fichier téléchargé.</li><li>Si « Windows a protégé votre ordinateur » s’affiche, c’est normal. <a href="#smartscreen">Voir pourquoi et quoi faire</a>.</li><li>Le raccourci sur le Bureau et le démarrage avec Windows sont activés par défaut. Décoche ce que tu ne veux pas et clique sur <strong>Installer le lanceur</strong>.</li><li>Choisis <strong>Solo</strong> ou <strong>Coop</strong>, puis clique sur <strong>Installer le mod</strong>.</li><li>Clique sur <strong>Jouer</strong> et suis le <a href="#premier-lancement">premier lancement</a>.</li></ol>
 </div><div><figure class="ph"><a href="img/lanceur-101-installation.jpg" aria-label="Agrandir la première ouverture"><img src="img/lanceur-101-installation.jpg" width="940" height="600" alt="Installer le lanceur avec un raccourci sur le Bureau et le démarrage avec Windows." loading="lazy" decoding="async"></a><figcaption>Ces deux options restent modifiables dans Réglages.</figcaption></figure><figure class="ph" style="margin-top:1rem"><a href="img/lanceur-101-accueil.jpg" aria-label="Agrandir le choix du mode"><img src="img/lanceur-101-accueil.jpg" width="1180" height="720" alt="Sur l’accueil, Installer le mod se trouve à gauche du choix Solo ou Coop." loading="lazy" decoding="async"></a><figcaption>Choisis ton mode avant d’installer le mod.</figcaption></figure></div></div>
 <div class="note"><p><strong>Si .NET 6 manque, le lanceur s’en occupe.</strong> Il le télécharge chez Microsoft (28 Mo), vérifie le fichier, puis l’installe. Windows demande alors ton accord : clique sur <strong>Oui</strong> seulement si l’éditeur affiché est Microsoft.</p><p>Microsoft ne publie plus de correctifs pour .NET 6 depuis novembre 2024, mais le chargeur du mod en a encore besoin.</p></div>
 <details class="plus" data-size="349915608"><summary>Vérifier le lanceur</summary><div>
@@ -151,7 +151,7 @@
 <div class="cmd"><code>9924d4f23156c8c32baf3b2a1469a88949e4801810b77c7315290dc7ad03a554</code><button class="lien" type="button" aria-label="Copier l’empreinte de la bêta coop">Copier</button></div>
 </div></details>
 </div>
-<p>« Windows a protégé votre ordinateur » ou « Éditeur inconnu » ? <a href="#securite">Reconnais l’alerte</a> avant de cliquer.</p>
+<p>« Windows a protégé votre ordinateur » ou « Éditeur inconnu » ? C’est normal ici. <a href="#securite">Reconnais l’écran</a> avant de cliquer.</p>
 <nav class="pied" aria-label="Avant et après le chapitre Télécharger"><a class="b2" href="#avant">Précédent : Avant de commencer</a><span>Page 2 sur 17</span><a class="b2" href="#installer">Suivant : Installer</a></nav>
 </section>
 
@@ -693,11 +693,15 @@
 
 <section class="ch" id="securite" aria-labelledby="t-securite">
 <h2 id="t-securite" tabindex="-1"><i aria-hidden="true">16</i> <span>Alertes Windows</span></h2>
-<p class="intro">L’installateur est récent et <strong>sans signature numérique</strong>. Windows peut manquer d’informations sur son origine. Le titre de la fenêtre te dit dans quel cas tu es.</p>
-<div class="note"><p><strong>En cas de blocage, arrête l’installation.</strong> Garde tes protections actives. Une empreinte identique confirme que tu as le fichier publié, sans garantir son innocuité.</p></div>
+<p class="intro">Le lanceur et les installateurs sont récents et <strong>sans signature numérique</strong>. Windows ne les connaît pas encore, alors il te demande de confirmer. Le titre de la fenêtre te dit dans quel cas tu es.</p>
+<div class="note"><p><strong>Garde ton antivirus et tes protections actifs.</strong> Tu n’as rien à désactiver pour installer le mod. Si Windows donne un nom de menace, arrête-toi et lis <a href="#antivirus">Menace détectée</a>.</p></div>
 <details class="plus" id="smartscreen" open><summary>« Windows a protégé votre ordinateur »</summary><div>
-<p>SmartScreen tient compte de la réputation du fichier et de son éditeur. Cette version peut encore être peu connue. Cet avertissement seul ne permet pas de conclure à une infection.</p>
-<p>Ferme l’alerte. Vérifie la <a href="#fichiers">source et l’empreinte du fichier</a>. Si le doute persiste, attends une version vérifiée par ton système.</p>
+<div class="cote"><div>
+<p><strong>Cet écran est normal à la première ouverture.</strong> Sa couleur change selon les réglages de Windows.</p>
+<p><strong>Pourquoi il s’affiche :</strong> le lanceur vient de sortir et peu de gens l’ont téléchargé. Il n’a pas non plus de signature d’éditeur, un certificat payant. Windows écrit donc « Éditeur inconnu ». L’écran dit que Windows ne connaît pas le fichier, pas qu’il y a trouvé un virus.</p>
+<ol><li>Vérifie que tu as pris le fichier sur ce site.</li><li>Clique sur <strong>Informations complémentaires</strong>.</li><li>Vérifie le nom à côté de « Application ». Pour le lanceur, c’est <code>Lanceur-CinquiemeEnveloppe-1.0.1.exe</code>.</li><li>Clique sur <strong>Exécuter quand même</strong>.</li></ol>
+<p>Le nom est différent, ou le fichier vient d’ailleurs ? Clique sur <strong>Ne pas exécuter</strong> et reprends-le ici. En cas de doute, <a href="#fichiers">compare aussi son empreinte</a>.</p>
+</div><figure class="ph"><a href="img/guide-windows-alerte.png" aria-label="Agrandir l’écran de Windows"><img src="img/guide-windows-alerte.png" width="529" height="495" alt="Écran « Windows a protégé votre ordinateur » avec le nom du lanceur, la mention Éditeur inconnu et les boutons Exécuter quand même et Ne pas exécuter." loading="lazy" decoding="async"></a><figcaption>L’écran après un clic sur Informations complémentaires.</figcaption></figure></div>
 <p><a href="https://support.microsoft.com/fr-fr/windows/security/windows-security/app-browser-control-in-the-windows-security-app">Comprendre SmartScreen chez Microsoft</a></p></div></details>
 <details class="plus" id="editeur"><summary>« Éditeur inconnu »</summary><div>
 <p>Le contrôle de compte d’utilisateur peut apparaître si le dossier Steam exige des droits supplémentaires. Sans signature, Windows ne peut pas certifier qui a publié ce programme.</p>
