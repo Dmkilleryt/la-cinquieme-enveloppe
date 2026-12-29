@@ -148,6 +148,13 @@ figcaption{grid-area:mot;display:flex;flex-wrap:wrap;align-items:center;justify-
 #vignettes a:is(:hover,:focus-visible,[aria-current]) img{opacity:1}#vignettes [aria-current]{box-shadow:0 0 0 3px var(--vert),0 0 0 6px var(--or)}
 
 
+/* La suite : la ville se rallume pendant que la section passe, puis la liste de ce qui arrive. */
+.longue{min-height:230svh}.attente{padding:.55em 1em;border-left:3px solid var(--or);background:#091c15d9;color:var(--sable)}#gens blockquote{min-height:3.6em;max-width:22ch}#villes #vtexte{min-height:3em}
+#suite{min-height:0;padding-bottom:clamp(4rem,12svh,9rem)}.ajouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:0 clamp(1.6rem,4vw,5rem);margin:0}
+.ajouts div{padding:1.1em 0 1.3em;border-top:1.5px solid #fff6dc33}.ajouts dt{font:400 1.45em/1.15 var(--titre);color:var(--or)}.ajouts dd{margin:.4em 0 0;max-width:36ch}
+
+@media(max-aspect-ratio:9/10){#habitants button:last-child{grid-column:1/-1}#villes #vtexte{min-height:0}}
+
 /* Deux dossiers : le solo d'abord, la bêta à côté. */
 #telecharger{min-height:135svh}#telecharger::before{background:linear-gradient(#0b241900 22%,#0b241999 48%,#0b2419e6 74%);mask:none;transform:none}
 #telecharger .mot{justify-content:flex-end;padding-bottom:max(28px,3svh)}#telecharger .dit{max-width:min(66em,100%);margin-inline:auto;align-items:center;gap:1em}
@@ -188,7 +195,7 @@ body:not([data-pas]) #etapes{translate:-50% calc(100% + 20px);visibility:hidden}
   #carnet{display:grid}.marque span{display:none}
   #larmes:popover-open,#larmes.ouvert{position:fixed;inset:64px var(--marge) auto auto;display:block;width:min(19rem,calc(100vw - 2*var(--marge)));max-height:calc(100svh - 80px);overflow:auto;overscroll-behavior:contain;padding:.6rem 1.2rem;border-radius:12px;background:var(--nuit);box-shadow:0 0 0 1px #fff6dc33,0 18px 50px #04100bcc}
   #larmes.ouvert{z-index:7}#larmes a,#pli{gap:1rem;min-height:48px;width:100%}#larmes [aria-current]{color:var(--or)}
-  #larmes .plus{display:flex;margin-top:.4rem;border-top:1px solid #fff6dc33}
+  #larmes .plus{display:flex;margin-top:.4rem;border-top:1px solid #fff6dc33}#larmes .plus+.plus{margin:0;border:0}
 }
 
 /* Voir une capture en grand, et le mot dans la cinquième enveloppe. */
@@ -249,7 +256,7 @@ html:not(.pret) :is(#son,.cible){visibility:hidden}
 .sans3d :is(.vue,.vue.pas,#banque,#telecharger,#accueil){min-height:min(100svh,75rem)}
 .sans3d :is(.mot,#banque .mot){position:relative;top:0;min-height:min(100svh,75rem)}.sans3d .titre{margin-bottom:0}
 .sans3d .vue{background:var(--fond,url(img/decor.jpg)) var(--ou,50% 50%)/cover no-repeat}.sans3d .vue::before{mask:none}
-.sans3d #accueil{--ou:72% 50%}.sans3d #josephine{--fond:url(img/josephine.jpg);--ou:20% 50%}.sans3d #banque{--fond:url(img/banque.jpg)}.sans3d #garage{--fond:url(img/garage.jpg);--ou:76% 50%}.sans3d #gaston{--fond:url(img/gaston.jpg);--ou:16% 50%}.sans3d #telecharger{--fond:url(img/accueil.jpg);--ou:50% 20%}
+.sans3d #accueil{--ou:72% 50%}.sans3d #josephine{--fond:url(img/josephine.jpg);--ou:20% 50%}.sans3d #banque{--fond:url(img/banque.jpg)}.sans3d #garage{--fond:url(img/garage.jpg);--ou:76% 50%}.sans3d #gaston{--fond:url(img/gaston.jpg);--ou:16% 50%}.sans3d #autre-rive{--fond:url(img/autre-rive.jpg);--ou:80% 50%}.sans3d #gens{--fond:url(img/quai.jpg);--ou:70% 50%}.sans3d #villes{--fond:url(img/ville-alma.jpg);--ou:75% 50%}.sans3d #telecharger{--fond:url(img/accueil.jpg);--ou:50% 20%}
 @media(max-aspect-ratio:9/10){.sans3d #accueil .dit{margin-top:auto}.sans3d #garage{--ou:85% 50%}}
 
 @media(forced-colors:active){#etapes a[aria-current],.onglets [aria-pressed=true]{outline:2px solid}.liens [aria-current]::after{background:Highlight}}

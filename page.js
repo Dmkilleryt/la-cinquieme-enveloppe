@@ -199,6 +199,31 @@ autos.forEach(([nom, court, texte, cout], i) => {
   $("#choix").append(b);
 });
 
+// ---- L'Autre-Rive : les gens du quai et le tour des villes. Les phrases et les prix viennent du mod. ----
+
+const gens = [["Basile", "Monte. Je compte mes passagers, c’est une vieille habitude.", "Il conduit le traversier. Quand tu sonnes la cloche, il vient te chercher."], ["Lucienne", "Je ferme pas. Quelqu’un arrive toujours en retard.", "Elle tient la cantine du port. La soupe est prête à six heures."], ["Volt", "J’ai branché six lampes sur un fil fait pour deux. Ça va tenir, je l’ai flatté.", "Électricienne. Les lumières qui reviennent, c’est elle."], ["Dédé", "Un camion, ça parle. Celui-là, y se plaint. C’est le différentiel.", "Il construit les machines de tes bâtiments, avec leurs défauts."], ["Ninon", "Fermé. Pour toi, c’est entrouvert.", "Elle vend ta marchandise au marché et garde tous les reçus."]];
+const villes = [["autrerive", "L’Autre-Rive", "Port en ruine qui se rallume. Les Dormants y traînent encore.", 27160000], ["alma", "Puerto Alma", "Côte chaude, plantations et maisons de couleur. Les Marées rouges tiennent la place.", 45000000], ["nordhavn", "Nordhavn", "De la neige, des nuits longues et des serres éclairées. C’est chez Les Boréaux.", 90000000], ["marsa", "El Marsa", "Ville blanche en escaliers, avec ses marchés et ses toits. Les Passeurs la connaissent mieux que toi.", 180000000], ["jade", "Port-Jade", "Des tours, des néons et des ruelles sur plusieurs étages. Le Syndicat Zéro surveille.", 350000000], ["argent", "Val-Argent", "Des montagnes, des banques et des villas trop calmes. Les Actionnaires y dorment bien.", 650000000]];
+const choix = (boite, noms, premier, montre) => {
+  noms.forEach((nom, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = nom; b.setAttribute("aria-pressed", i === premier);
+    b.onclick = () => { [...boite.children].forEach(x => x.setAttribute("aria-pressed", x === b)); montre(i); };
+    boite.append(b);
+  });
+};
+choix($("#habitants"), gens.map(g => g[0]), 0, i => {
+  const [nom, phrase, role] = gens[i];
+  $("#hnom").textContent = nom; $("#hmot").textContent = `«\u202f${phrase}\u202f»`; $("#hrole").textContent = role; $("#hdit").textContent = `${nom}. ${phrase}`;
+  tell("habitant", i);
+});
+addEventListener("habitant-touche", e => $("#habitants").children[e.detail]?.click());
+choix($("#tour"), villes.map(v => v[1]), 1, i => {
+  const [code, nom, texte, cout] = villes[i];
+  $("#vnom").textContent = nom; $("#vtexte").textContent = texte; $("#vprix").textContent = argent(cout); $("#vdit").textContent = `${nom}, ${argent(cout)}`;
+  if (plat()) $("#villes").style.setProperty("--fond", `url(img/ville-${code}.jpg)`);
+  tell("ville", code);
+});
+
 // ---- Gaston ----
 
 const mots = ["T’es dans ma lumière.", "Trois mains d’affilée. Cinquante mille la main. Les égalités comptent pas.", "Une égratignure, pis tu repars à pied.", "Prends soin d’elle. Elle tire un peu à gauche. Comme ma femme.", "Je perds pas. Je surveille. C’est plus cher."];

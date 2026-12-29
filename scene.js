@@ -94,8 +94,8 @@ const kit = { souffle, renderer, scene, camera, calm, leger, tactile, etat, sour
 
 // ---- Les lieux ----
 
-const LIEUX = { route: "./voyage.js", garage: "./vitrine.js", banque: "./banque.js", casino: "./salon.js", atelier: "./atelier.js" };
-const CARTE = { accueil: "route", josephine: "route", telecharger: "route", garage: "garage", banque: "banque", gaston: "casino", pas1: "atelier", pas2: "atelier", pas3: "atelier", pas4: "atelier" };
+const LIEUX = { route: "./voyage.js", garage: "./vitrine.js", banque: "./banque.js", casino: "./salon.js", atelier: "./atelier.js", rive: "./rive.js", villes: "./villes.js" };
+const CARTE = { accueil: "route", josephine: "route", telecharger: "route", garage: "garage", banque: "banque", gaston: "casino", "autre-rive": "rive", gens: "rive", villes: "villes", pas1: "atelier", pas2: "atelier", pas3: "atelier", pas4: "atelier" };
 const plateaux = {}, enRoute = new Map(), rates = {};
 const TRACK = ["x", "a", "r", "h", "y", "z", "sx", "sy", "fov"], REPOS = { x: 0, a: 0, r: 10, h: 2, y: 1, z: 0, sx: 0, sy: 0, fov: 38 };
 
@@ -182,6 +182,7 @@ addEventListener("pointerdown", e => { situe(e); if (libre(e) && ici()?.prend?.(
 for (const fin of ["pointerup", "pointercancel"]) addEventListener(fin, () => { if (tient) ici()?.lache?.(); tient = false; });
 addEventListener("click", e => { situe(e); if (libre(e)) ici()?.clic?.(e); });
 addEventListener("son", e => son(e.detail));
+addEventListener("ville", e => { kit.partage.ville = e.detail; });
 addEventListener("voiture", e => { kit.partage.voiture = e.detail; }); // choisie avant meme que le garage soit charge
 
 // ---- Nettete ----
@@ -313,7 +314,7 @@ document.addEventListener("visibilitychange", () => document.hidden ? pause() : 
 addEventListener("blur", pause);
 addEventListener("pagehide", pause);
 addEventListener("resize", () => { if (!lost) { resize(); wake(); } });
-for (const name of ["pageshow", "scroll", "focus", "pointerdown", "voiture", "gaston", "chaise", "son", "feu"])
+for (const name of ["pageshow", "scroll", "focus", "pointerdown", "voiture", "gaston", "chaise", "son", "feu", "habitant", "ville"])
   addEventListener(name, () => wake(), { passive: true });
 resize();
 
@@ -412,6 +413,6 @@ sections.forEach(s => guette.observe(s));
 // Apres l'ouverture, les autres lieux se preparent en silence, dans l'ordre de la page. Pas sur un petit appareil.
 if (!calm && !leger) (async () => {
   await route.libre?.();
-  for (const nom of ["banque", "garage", "casino", "atelier"]) if (!lost) await prepare(nom).fin;
+  for (const nom of ["banque", "garage", "casino", "atelier", "rive", "villes"]) if (!lost) await prepare(nom).fin;
 })();
 

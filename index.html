@@ -47,7 +47,7 @@
 <a class="saut" href="#accueil">Passer au contenu</a>
 <nav id="haut" aria-label="Principale">
 <a class="marque" href="#accueil" aria-label="La cinquième enveloppe · Accueil"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-cire" fill="#c22c1e"/><use href="#i-cinq" class="cinq"/></svg><span>La cinquième enveloppe</span></a>
-<div class="liens"><a href="#banque">Le coffre</a><a href="#captures">Captures</a><a href="#installer">Installer</a><a href="guide.html">Guide</a></div>
+<div class="liens"><a href="#banque">Le coffre</a><a href="#captures">Captures</a><a href="#autre-rive">L’Autre-Rive</a><a href="#installer">Installer</a><a href="guide.html">Guide</a></div>
 <button id="carnet" type="button" popovertarget="larmes"><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#i-larme"/></svg><span aria-hidden="true">0/7</span><span class="sr">Menu et lieux visités</span></button>
 <button id="son" type="button" aria-pressed="false" aria-label="Son" title="Son"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="onde" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="muet" d="m17 9.5 5 5m0-5-5 5"/></svg></button>
 <a class="btn" href="#telecharger">Télécharger</a>
@@ -134,6 +134,46 @@
 </div>
 </section>
 
+<section class="vue longue" data-plan="autre-rive" id="autre-rive" aria-labelledby="t-rive"><div class="mot"><div class="dit">
+<h2 id="t-rive">L’Autre-Rive</h2>
+<p>Après Les Sept Larmes, un traversier t’attend. En face, il y a un port que la guerre a éteint. Rachète-le quartier par quartier, et ses lumières reviennent.</p>
+<p class="prix">27 160 000 $</p>
+<p>C’est le prix de la ville au complet : six quartiers, leurs bâtiments et leurs commerces.</p>
+<p class="attente">Cette suite est en préparation. Elle n’est pas encore dans le fichier à télécharger.</p>
+</div></div></section>
+
+<section class="vue" data-plan="gens" id="gens" aria-labelledby="hnom"><div class="mot"><div class="dit">
+<h2 id="hnom">Basile</h2>
+<blockquote id="hmot">«&#8239;Monte. Je compte mes passagers, c’est une vieille habitude.&#8239;»</blockquote>
+<p id="hrole">Il conduit le traversier. Quand tu sonnes la cloche, il vient te chercher.</p>
+<div class="onglets" id="habitants" role="group" aria-label="Choisir une personne du quai"></div>
+<p class="sr" id="hdit" role="status"></p>
+</div></div></section>
+
+<section class="vue" data-plan="villes" id="villes" aria-labelledby="vnom"><div class="mot"><div class="dit">
+<h2 id="vnom">Puerto Alma</h2>
+<p id="vtexte">Côte chaude, plantations et maisons de couleur. Les Marées rouges tiennent la place.</p>
+<p class="prix" id="vprix">45 000 000 $</p>
+<div class="onglets" id="tour" role="group" aria-label="Choisir une ville"></div>
+<p class="attente">En préparation. Les villes s’ouvrent une à la fois, après l’histoire de L’Autre-Rive.</p>
+<p class="sr" id="vdit" role="status"></p>
+</div></div></section>
+
+<section class="plein" data-plan="" id="suite" aria-labelledby="t-suite">
+<div class="tete"><h2 id="t-suite">Ce que la suite ajoute</h2>
+<p>Tout ça est construit. Les essais dans le jeu ne sont pas finis, alors rien n’est encore dans le fichier à télécharger.</p></div>
+<dl class="ajouts">
+<div><dt>Des bâtiments à toi</dt><dd>Six par ville, avec quais de livraison. Tu y embauches les employés du jeu, comme dans tes autres propriétés.</dd></div>
+<div><dt>Du jus à vapoter</dt><dd>Brume a le nez, toi t’as la cuve. Mélange, remplis, emballe et vends.</dd></div>
+<div><dt>Les machines de Dédé</dt><dd>Chacune a un avantage et un défaut. Il te dit les deux.</dd></div>
+<div><dt>De l’argent propre</dt><dd>Achète un commerce de blanchiment en cinq parts égales. La buanderie d’abord, la banque privée un jour.</dd></div>
+<div><dt>Des bateaux</dt><dd>Envoie des conteneurs d’une ville à l’autre. Trois en mer au maximum, et la douane regarde.</dd></div>
+<div><dt>Des gangs qui répondent</dt><dd>Barrages, camions, sièges et abordages. Ils volent tes clients aussi. Une perte se rattrape.</dd></div>
+<div><dt>Des contrats</dt><dd>On t’en confie. D’autres portent ton nom.</dd></div>
+<div><dt>Le Palais</dt><dd>Dix étapes à bâtir au-dessus du port, avec ton garage, ton bureau et ta grande salle.</dd></div>
+</dl>
+</section>
+
 <section class="vue" data-plan="telecharger" id="telecharger" aria-labelledby="t-telecharger"><div class="mot"><div class="dit">
 <h2 id="t-telecharger">Joséphine t’attend</h2>
 <div class="dossiers fichiers">
@@ -190,7 +230,7 @@
 <li><a href="#gaston"><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#i-larme"/><use class="or" href="#i-larme"/></svg><span>Gaston</span></a></li>
 <li><a href="#captures"><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#i-larme"/><use class="or" href="#i-larme"/></svg><span>Dans le jeu</span></a></li>
 <li><a href="#installer"><svg viewBox="0 0 24 30" aria-hidden="true"><use href="#i-larme"/><use class="or" href="#i-larme"/></svg><span>L’installation</span></a></li>
-</ol><button type="button" id="pli" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-cire" fill="#c22c1e"/><use href="#i-cinq" class="cinq"/></svg><span>Une enveloppe pour toi</span></button><a class="plus" href="guide.html">Guide complet</a></nav>
+</ol><button type="button" id="pli" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-cire" fill="#c22c1e"/><use href="#i-cinq" class="cinq"/></svg><span>Une enveloppe pour toi</span></button><a class="plus" href="#autre-rive">L’Autre-Rive, la suite</a><a class="plus" href="guide.html">Guide complet</a></nav>
 
 <footer><div class="rang"><a class="key" href="guide.html">Guide complet</a><a class="key" href="guide.html#gestion">Mise à jour et retrait</a><a class="key" href="guide.html#aide">Aide</a><button class="key" type="button" id="figer" data-anime="0">Couper les animations</button></div><p>Mod de fans gratuit et non officiel, conçu avec l’aide d’outils d’IA. Schedule I appartient à TVGS. MelonLoader est de LavaGang, S1API est de ifBars. Ni TVGS, ni les constructeurs, ni les personnes évoquées ne l’ont approuvé. Modèles 3D générés avec Meshy.</p></footer>
 <div id="message" role="status"></div>
